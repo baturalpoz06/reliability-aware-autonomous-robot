@@ -1,0 +1,32 @@
+from glob import glob
+
+from setuptools import find_packages, setup
+
+package_name = 'rar_sim_bringup'
+
+setup(
+    name=package_name,
+    version='0.1.0',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages', ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
+        ('share/' + package_name + '/models', glob('models/*.sdf.xacro')),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='Baturalp Oz',
+    maintainer_email='baturalpoz2606@gmail.com',
+    description='Headless TurtleBot3 simulation baseline and smoke tests.',
+    license='Apache-2.0',
+    tests_require=['pytest'],
+    entry_points={
+        'console_scripts': [
+            'rar_imu_scenarios = rar_sim_bringup.scenario_probe:main',
+            'rar_move = rar_sim_bringup.manual_motion:main',
+            'rar_baseline_experiments = rar_sim_bringup.baseline_experiments:main',
+            'rar_wheelsep_ab = rar_sim_bringup.wheel_separation_ab:main',
+        ],
+    },
+)

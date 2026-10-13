@@ -1,0 +1,43 @@
+# Manual motion demo 2026-10-12T17:49:06+03:00; launch pgid=88898; domain=215
+[1]+  Done                    setsid timeout 150 ros2 launch rar_sim_bringup sim_headless.launch.py > "${OUT%.txt}_launch.log" 2>&1
+## wait for clock
+5
+---
+## odom before
+Could not determine the type for the passed topic
+WARNING: topic [/odom] does not appear to be published yet 
+## forward 0.1 m/s for 2 s
+rar_move: sent zero velocity
+rc=0
+## odom after forward
+x: 0.19710022368023838 y: 5.857078245793797e-10 z: 0.0 --- 
+## rotate 0.5 rad/s for 2 s
+rar_move: sent zero velocity
+rc=0
+## odom yaw (quaternion z,w)
+x: 0.0 y: 0.0 z: 0.47371116559912596 w: 0.8806802663774848 --- 
+## explicit stop
+rar_move: sent zero velocity
+rc=0
+## rejected request (|v| too large)
+rar_move: rejected: |linear| 0.500 exceeds 0.20 m/s
+[ros2run]: Process exited with failure 2
+rc=2
+## ground truth model pose (gz)
+  name: "turtlebot3_waffle"
+  id: 43
+  position {
+    x: -1.8083791626963754
+    y: -0.50207217208122734
+    z: 0.010007490110984021
+  }
+  orientation {
+    x: 0.0013439829706347114
+    y: -0.0025089347486383028
+    z: 0.47219673061029255
+    w: 0.88148859695242376
+  }
+## cmd_vel publishers after helper exit
+Type: geometry_msgs/msg/Twist
+Publisher count: 0
+Subscription count: 1

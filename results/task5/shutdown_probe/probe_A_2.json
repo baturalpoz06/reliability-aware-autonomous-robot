@@ -1,0 +1,193 @@
+{
+  "run_id": "probe_A_2",
+  "config": "A",
+  "wheel_separation_plugin": 0.287,
+  "model_file": "/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_imu_fixed.sdf.xacro",
+  "model_sha256": "c3422fccbc00339a2504d3178368661e9eb1f5cb58adc778be7fc15f7d6ad43b",
+  "prereg_sha256": "4e22452cc1e17dfc86dc17c03cd1fdd8d5390426357d57be6546ae6028403b31",
+  "loadavg_at_start": "0.48 1.12 0.92 1/475 23490",
+  "package_versions": [
+    "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+    "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+    "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+    "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+  ],
+  "domain_id": 202,
+  "launch_cmd": [
+    "ros2",
+    "launch",
+    "rar_sim_bringup",
+    "sim_headless.launch.py",
+    "ground_truth:=true",
+    "x_pose:=0.55",
+    "y_pose:=0.55",
+    "yaw:=0.0",
+    "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_imu_fixed.sdf.xacro"
+  ],
+  "started": "2026-10-13T10:18:44.397700",
+  "noise_seed": "not configured (Gazebo sensor noise uses its default generator)",
+  "tolerances": {
+    "rho_B": 0.0005,
+    "d_odom_gt_B": 0.005,
+    "rho_sym": 0.0005,
+    "improvement": 0.2,
+    "rho_A": 0.0005,
+    "speed_ab": 0.001,
+    "speed_cmd": 0.01,
+    "arc_w": 0.0005,
+    "rot_disp": 0.005,
+    "imu_vs_gt": 0.002,
+    "settle_s": 1.0,
+    "rest_m": 0.005,
+    "rest_rad": 0.005,
+    "g_norm": 0.05,
+    "ax_ab": 0.005
+  },
+  "error": null,
+  "launch_pid": 23492,
+  "ready_after_s": 4.253685437000058,
+  "phases": {
+    "straight": {
+      "cmd": [
+        0.1,
+        0.0
+      ],
+      "gt_v": 0.10000000001120464,
+      "gt_w": 2.755896038738078e-13,
+      "imu_wz": -5.187538615585668e-06,
+      "odom_v": 0.10000000000049103,
+      "odom_w": 1.542121632283742e-14,
+      "rho": null,
+      "dyaw_gt": 1.4787057522474704e-10,
+      "dyaw_odom": 2.846157051229848e-13,
+      "d_odom_gt": 1.4758595951962406e-10,
+      "gt_disp": 0.1961999983026237,
+      "settle_s": 0.15600000000000058,
+      "rest_m": 0.0,
+      "rest_rad": 0.0,
+      "times": [
+        6.237,
+        8.277,
+        8.277,
+        9.777
+      ]
+    },
+    "arc_left": {
+      "cmd": [
+        0.1,
+        0.2
+      ],
+      "gt_v": 0.09822238773472991,
+      "gt_w": 0.19930557104277816,
+      "imu_wz": 0.19929583634356682,
+      "odom_v": 0.09999999999998722,
+      "odom_w": 0.20000000000031393,
+      "rho": 0.9965278552138908,
+      "dyaw_gt": 0.40658336461565603,
+      "dyaw_odom": 0.4080000000006443,
+      "d_odom_gt": 0.001416635384988263,
+      "gt_disp": 0.1995202996736439,
+      "settle_s": 0.16499999999999915,
+      "rest_m": 2.606311573675822e-05,
+      "rest_rad": 5.512518219674689e-11,
+      "times": [
+        9.777,
+        11.814,
+        11.814,
+        13.314
+      ]
+    },
+    "arc_right": {
+      "cmd": [
+        0.1,
+        -0.2
+      ],
+      "gt_v": 0.10179991877555623,
+      "gt_w": -0.19930557244184685,
+      "imu_wz": -0.19930729279726145,
+      "odom_v": 0.09999999999997593,
+      "odom_w": -0.20000000000033857,
+      "rho": 0.9965278622092342,
+      "dyaw_gt": -0.40658336623439967,
+      "dyaw_odom": -0.40800000000067504,
+      "d_odom_gt": 0.001416633766275377,
+      "gt_disp": 0.20677231447293562,
+      "settle_s": 0.15899999999999892,
+      "rest_m": 2.8134525947325353e-05,
+      "rest_rad": 5.969707797110456e-11,
+      "times": [
+        13.314,
+        15.351,
+        15.351,
+        16.851
+      ]
+    },
+    "rot_pos": {
+      "cmd": [
+        0.0,
+        0.5
+      ],
+      "gt_v": 0.0044755539842380905,
+      "gt_w": 0.498263888976276,
+      "imu_wz": 0.4982622859689801,
+      "odom_v": -8.246229135263475e-14,
+      "odom_w": 0.5000000000000062,
+      "rho": 0.996527777952552,
+      "dyaw_gt": 4.015010422223281,
+      "dyaw_odom": 4.02899999999998,
+      "d_odom_gt": 0.013989577776698958,
+      "gt_disp": 0.009799926710033852,
+      "settle_s": 0.3240000000000016,
+      "rest_m": 0.00012009698355405826,
+      "rest_rad": 2.497806406154268e-10,
+      "times": [
+        16.851,
+        24.906,
+        24.906,
+        26.406
+      ]
+    },
+    "rot_neg": {
+      "cmd": [
+        0.0,
+        -0.5
+      ],
+      "gt_v": 0.004471708490331053,
+      "gt_w": -0.4982638889566754,
+      "imu_wz": -0.49825293609579346,
+      "odom_v": -8.787670463591936e-14,
+      "odom_w": -0.5000000000000078,
+      "rho": 0.9965277779133508,
+      "dyaw_gt": -3.989598962405947,
+      "dyaw_odom": -4.003500000000139,
+      "d_odom_gt": 0.013901037594192367,
+      "gt_disp": 0.022902302188799198,
+      "settle_s": 0.3240000000000052,
+      "rest_m": 0.00012316640599038383,
+      "rest_rad": 2.5382215079750026e-10,
+      "times": [
+        26.406,
+        34.41,
+        34.41,
+        35.91
+      ]
+    }
+  },
+  "stationary": {
+    "acc_mean": [
+      0.05558663610082271,
+      0.0005883634413819015,
+      9.800639974773972
+    ],
+    "acc_norm": 9.80079762751084,
+    "n": 800,
+    "gt_pitch": -0.005692338904764821
+  },
+  "stop_result": "sigint",
+  "shutdown_ok": true,
+  "leftover_processes": 0,
+  "stray_world_files": [],
+  "log_errors": 0,
+  "log_error_first": [],
+  "launch_log": "results/task5/shutdown_probe/raw/launch_probe_A_2.log"
+}

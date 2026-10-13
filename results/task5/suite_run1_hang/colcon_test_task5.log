@@ -1,0 +1,64 @@
+Starting >>> rar_sim_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/.pytest_cache
+rootdir: /home/user/projects/reliability-aware-autonomous-robot/src/rar_sim_bringup
+configfile: setup.cfg
+plugins: ament-lint-0.17.5, ament-xmllint-0.17.5, ament-flake8-0.17.5, ament-copyright-0.17.5, launch-testing-ros-0.26.13, ament-pep257-0.17.5, launch-testing-3.4.12, typeguard-4.1.5, colcon-core-0.21.3
+collected 59 items
+
+test/test_baseline_regression.py ....                                    [  6%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_manual_motion_ownership.py ..                                  [ 10%]
+[Processing: rar_sim_bringup]
+test/test_model_override.py ......                                       [ 20%]
+test/test_motion_geometry.py ................                            [ 47%]
+test/test_motion_stats.py .........                                      [ 62%]
+test/test_sim_process.py ....                                            [ 69%]
+[Processing: rar_sim_bringup]
+test/test_sim_smoke.py ........                                          [ 83%]
+test/test_wheel_separation_ab.py .........                               [ 98%]
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test/test_wheel_separation_regression.py F                               [100%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+
+=================================== FAILURES ===================================
+________ test_default_model_rotation_matches_command_in_both_directions ________
+test/test_wheel_separation_regression.py:48: in test_default_model_rotation_matches_command_in_both_directions
+    assert r['shutdown_ok'] and r['log_errors'] == 0
+E   assert (True and 3 == 0)
+- generated xml file: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/pytest.xml -
+=========================== short test summary info ============================
+FAILED test/test_wheel_separation_regression.py::test_default_model_rotation_matches_command_in_both_directions
+============= 1 failed, 58 passed, 3 warnings in 247.84s (0:04:07) =============
+--- stderr: rar_sim_bringup
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---
+Finished <<< rar_sim_bringup [3min 50s]	[ with test failures ]
+
+Summary: 1 package finished [3min 50s]
+  1 package had stderr output: rar_sim_bringup
+  1 package had test failures: rar_sim_bringup

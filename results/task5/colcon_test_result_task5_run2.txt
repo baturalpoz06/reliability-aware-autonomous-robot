@@ -1,0 +1,14 @@
+build/rar_sim_bringup/pytest.xml: 59 tests, 0 errors, 2 failures, 0 skipped
+- rar_sim_bringup.test.test_baseline_regression test_startup_repeatability[1]
+  <<< failure message
+    AssertionError: assert [('imu_stamp_...01137], 0.01)] == []
+      Left contains one more item: ('imu_stamp_lag', [-0.0030000000000001137, 0.0030000000000001137], 0.01)
+      Use -v to get more diff
+  >>>
+- rar_sim_bringup.test.test_wheel_separation_regression test_default_model_rotation_matches_command_in_both_directions
+  <<< failure message
+    assert (True and 3 == 0)
+  >>>
+
+Summary: 59 tests, 0 errors, 2 failures, 0 skipped
+test-result exit: 1

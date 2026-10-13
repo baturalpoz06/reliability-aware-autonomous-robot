@@ -1,0 +1,41 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0 -- /usr/bin/python3
+cachedir: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/.pytest_cache
+rootdir: /home/user/projects/reliability-aware-autonomous-robot/src/rar_sim_bringup
+configfile: setup.cfg
+plugins: ament-lint-0.17.5, ament-xmllint-0.17.5, ament-flake8-0.17.5, ament-copyright-0.17.5, launch-testing-ros-0.26.13, ament-pep257-0.17.5, launch-testing-3.4.12, typeguard-4.1.5, colcon-core-0.21.3
+collecting ... collected 19 items
+
+test/test_model_override.py::test_override_only_adds_imu_joint_inertial_and_comments PASSED [  5%]
+test/test_model_override.py::test_override_imu_link_attached_with_small_inertial PASSED [ 10%]
+test/test_motion_stats.py::test_quaternion_roundtrip[rpy0] PASSED        [ 15%]
+test/test_motion_stats.py::test_quaternion_roundtrip[rpy1] PASSED        [ 21%]
+test/test_motion_stats.py::test_quaternion_roundtrip[rpy2] PASSED        [ 26%]
+test/test_motion_stats.py::test_unwrap_continuous_rotation PASSED        [ 31%]
+test/test_motion_stats.py::test_unwrap_negative_rotation PASSED          [ 36%]
+test/test_motion_stats.py::test_slope_linear_and_errors PASSED           [ 42%]
+test/test_motion_stats.py::test_window_and_mean_std PASSED               [ 47%]
+test/test_motion_stats.py::test_strictly_increasing PASSED               [ 52%]
+test/test_motion_stats.py::test_expected_specific_force_level_and_pitched PASSED [ 57%]
+test/test_sim_smoke.py::test_1_simulation_startup PASSED                 [ 63%]
+test/test_sim_smoke.py::test_2_clock_progression PASSED                  [ 68%]
+test/test_sim_smoke.py::test_3_lidar_message_validity PASSED             [ 73%]
+test/test_sim_smoke.py::test_4_odometry_and_motion_response PASSED       [ 78%]
+test/test_sim_smoke.py::test_5_imu_physical_response PASSED              [ 84%]
+test/test_sim_smoke.py::test_6_tf_connectivity_and_frame_ids PASSED      [ 89%]
+test/test_sim_smoke.py::test_7_velocity_command_type PASSED              [ 94%]
+
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test/test_sim_smoke.py::test_8_clean_shutdown PASSED                     [100%]
+- generated xml file: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/pytest.xml -
+======================= 19 passed, 3 warnings in 30.87s ========================

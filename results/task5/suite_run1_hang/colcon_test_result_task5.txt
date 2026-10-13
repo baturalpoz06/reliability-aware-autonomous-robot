@@ -1,0 +1,8 @@
+build/rar_sim_bringup/pytest.xml: 59 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_wheel_separation_regression test_default_model_rotation_matches_command_in_both_directions
+  <<< failure message
+    assert (True and 3 == 0)
+  >>>
+
+Summary: 59 tests, 0 errors, 1 failure, 0 skipped
+test-result exit: 1

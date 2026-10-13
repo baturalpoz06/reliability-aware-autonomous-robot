@@ -1,0 +1,8 @@
+# orphan check 2026-10-12T18:05:09+03:00: runner SIGKILLed 12 s after starting the real launch tree
+launch pid 92583
+/bin/bash: line 55: 92581 Killed                  timeout 60 python3 "$S/orphan_driver.py" "$PART" "$S/orphan_launch.log"
+driver rc=137 (-9 expected)
+processes of this launch right after the kill: 4
+t+2 s: 0 alive
+RESULT: whole launch tree terminated without any cleanup by the runner
+world files left: 0

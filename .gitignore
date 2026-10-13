@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# ROS 2 / colcon
+build/
+install/
+log/
+*.bag
+*.db3
+
+# Gazebo / simulation scratch
+*.sdf.bak
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Experiment evidence is tracked, including raw series and launch logs under results/ (about 6 MB for Tasks 3-4).
+# Bag recordings stay ignored (*.bag, *.db3 above).
+rosbags/

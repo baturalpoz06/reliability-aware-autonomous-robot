@@ -1,0 +1,903 @@
+{
+  "run_id": "motion_20261012T172959_yaw-1.5708",
+  "kind": "motion",
+  "spawn_yaw": -1.5708,
+  "spawn_xy": [
+    0.55,
+    0.55
+  ],
+  "domain_id": 143,
+  "launch_cmd": [
+    "ros2",
+    "launch",
+    "rar_sim_bringup",
+    "sim_headless.launch.py",
+    "ground_truth:=true",
+    "x_pose:=0.55",
+    "y_pose:=0.55",
+    "yaw:=-1.5708"
+  ],
+  "started": "2026-10-12T17:31:48.779568",
+  "tolerances": {
+    "ready_s_max": 45.0,
+    "rtf": [
+      0.95,
+      1.05
+    ],
+    "rate_rel": 0.03,
+    "nominal_rate_hz": {
+      "clock": 333.3333333333333,
+      "scan": 5.0,
+      "odom": 27.77777777777778,
+      "imu": 200.0
+    },
+    "max_gap_s": {
+      "clock": 0.0031,
+      "scan": 0.25,
+      "odom": 0.075,
+      "imu": 0.0065
+    },
+    "lag_s_max": {
+      "clock": 0.0005,
+      "scan": 0.05,
+      "odom": 0.01,
+      "imu": 0.01
+    },
+    "steady_start_s": 0.7,
+    "gt_speed": 0.01,
+    "gt_yawrate": 0.01,
+    "imu_vs_gt_yawrate": 0.002,
+    "imu_dyaw_vs_gt": 0.02,
+    "init_yaw": 0.02,
+    "heading_dir": 0.03,
+    "odom_path_err": 0.03,
+    "tf_yaw": 0.01,
+    "settle_s_max": 1.0,
+    "settle_v": 0.01,
+    "settle_w": 0.02,
+    "rest_drift_m": 0.005,
+    "rest_drift_rad": 0.005,
+    "odom_twist_rest": 0.005,
+    "plan_clearance_min": 0.06,
+    "helper_min_disp": 0.07,
+    "helper_max_disp": 0.14
+  },
+  "launch_pid": 81345,
+  "ready_after_s": 4.01338781800041,
+  "error": null,
+  "stop_result": "sigint",
+  "shutdown": {
+    "stop_result": "sigint",
+    "group_alive": false,
+    "leftover_processes": 0,
+    "stray_world_files": []
+  },
+  "log_errors": {
+    "count": 0,
+    "first": []
+  },
+  "launch_log": "results/raw/task4/launch_motion_20261012T172959_yaw-1.5708.log",
+  "baseline_dump": {
+    "odom_first": {
+      "pose_cov": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "twist_cov": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "odom_last": {
+      "pose_cov": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "twist_cov": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "imu_first": {
+      "orientation_covariance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_covariance": [
+        3.999999975690116e-08,
+        0.0,
+        0.0,
+        0.0,
+        3.999999975690116e-08,
+        0.0,
+        0.0,
+        0.0,
+        3.999999975690116e-08
+      ],
+      "linear_acceleration_covariance": [
+        0.00028899998869746923,
+        0.0,
+        0.0,
+        0.0,
+        0.00028899998869746923,
+        0.0,
+        0.0,
+        0.0,
+        0.00028899998869746923
+      ]
+    },
+    "imu_last": {
+      "orientation_covariance": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "angular_velocity_covariance": [
+        3.999999975690116e-08,
+        0.0,
+        0.0,
+        0.0,
+        3.999999975690116e-08,
+        0.0,
+        0.0,
+        0.0,
+        3.999999975690116e-08
+      ],
+      "linear_acceleration_covariance": [
+        0.00028899998869746923,
+        0.0,
+        0.0,
+        0.0,
+        0.00028899998869746923,
+        0.0,
+        0.0,
+        0.0,
+        0.00028899998869746923
+      ]
+    },
+    "scan": {
+      "angle_min": 0.0,
+      "angle_max": 6.28000020980835,
+      "angle_increment": 0.01749303564429283,
+      "time_increment": 0.0,
+      "scan_time": 0.0,
+      "range_min": 9.999999747378752e-06,
+      "range_max": 20.0
+    },
+    "scan_n": 360,
+    "gt_entries": [
+      [
+        "turtlebot3_waffle",
+        0.5500000000763878,
+        0.5499998352954306,
+        0.010000071100789017,
+        -2.082649413583283e-06,
+        -2.0825333878831543e-06,
+        -0.7071080788095899,
+        0.7071054835549903
+      ],
+      [
+        "base_footprint",
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        "base_link",
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        0.0,
+        0.0,
+        -2.117582368135751e-22,
+        1.6653345369377348e-16,
+        0.9999999999999998
+      ],
+      [
+        "imu_link",
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        0.0,
+        0.0,
+        -2.117582368135751e-22,
+        3.885780586188048e-16,
+        0.9999999999999996
+      ],
+      [
+        "base_scan",
+        -1.1102230246251565e-16,
+        -1.1102230246251565e-16,
+        0.0,
+        0.0,
+        -2.117582368135751e-22,
+        3.885780586188048e-16,
+        0.9999999999999996
+      ],
+      [
+        "wheel_left_link",
+        -1.5482343540540455e-07,
+        -4.440892098500626e-16,
+        5.237060785034942e-13,
+        -1.138200522872966e-21,
+        3.382591436829574e-06,
+        2.6936491370754823e-09,
+        0.9999999999942787
+      ],
+      [
+        "wheel_right_link",
+        -1.5697225441702045e-07,
+        -5.551115123125783e-16,
+        5.329989921643019e-13,
+        -1.2970192004831474e-21,
+        3.395511312991661e-06,
+        2.703937629355835e-09,
+        0.999999999994235
+      ],
+      [
+        "caster_back_right_link",
+        -0.17700000000000005,
+        -0.06400000000000011,
+        -0.004000000000000001,
+        7.663334424830123e-11,
+        2.9452290039612414e-06,
+        -1.4804253933853317e-09,
+        0.9999999999956624
+      ],
+      [
+        "caster_back_left_link",
+        -0.17700000000000005,
+        0.06399999999999961,
+        -0.004,
+        7.663334424830123e-11,
+        2.9452290039612414e-06,
+        -1.4804253933853317e-09,
+        0.9999999999956624
+      ],
+      [
+        "camera_link",
+        0.06899999999999995,
+        -0.047000000000000264,
+        0.10699999999999997,
+        0.0,
+        -2.117582368135751e-22,
+        3.885780586188048e-16,
+        0.9999999999999996
+      ]
+    ]
+  },
+  "metrics": {
+    "spawn_yaw": -1.5708,
+    "init": {
+      "gt_xy": [
+        0.5499998772504213,
+        0.5505142095893979
+      ],
+      "gt_yaw": -1.570806230966705,
+      "gt_yaw_err": -6.230966705045304e-06,
+      "odom_xy": [
+        2.2367746168101613e-07,
+        3.322865360083111e-16
+      ],
+      "odom_yaw": 2.97112228346542e-09,
+      "imu_yaw": -6.23392795479393e-06,
+      "imu_convention": "odom",
+      "imu_minus_gt_yaw": 1.5707999970387503,
+      "forward_scan_min_m": 1.6345795392990112
+    },
+    "plan": {
+      "clearance": 0.10186580573923085,
+      "ideal_length": 0.5999999999999953
+    },
+    "phases": {
+      "straight": {
+        "cmd": [
+          0.1,
+          0.0
+        ],
+        "times": [
+          2.121,
+          4.161,
+          4.161,
+          5.661
+        ],
+        "gt_v": 0.10000000001958319,
+        "gt_w": -4.94949655145347e-13,
+        "imu_wz": 6.176302336162643e-06,
+        "imu_wz_std": 0.00019589970602518602,
+        "odom_v": 0.10000000003124765,
+        "odom_w": -7.285871271171072e-13,
+        "gt_disp": 0.2039999984957408,
+        "gt_dir_err": 4.551011359987811e-06,
+        "odom_dir": 2.959639559701729e-09,
+        "gt_cum_dyaw_phase": 1.312843167511346e-10,
+        "gt_cum_yaw": 1.312843167511346e-10,
+        "imu_cum_yaw": 1.0338487203969017e-10,
+        "settle_s": 0.15300000000000047,
+        "rest_drift_m": 0.0,
+        "rest_drift_rad": 0.0,
+        "odom_v_end": 0.0,
+        "odom_w_end": 0.0
+      },
+      "arc_left": {
+        "cmd": [
+          0.1,
+          0.2
+        ],
+        "times": [
+          5.661,
+          7.698,
+          7.698,
+          9.198
+        ],
+        "gt_v": 0.0982224722972263,
+        "gt_w": 0.19930557103816796,
+        "imu_wz": 0.19929937565425382,
+        "imu_wz_std": 0.00020427387575727138,
+        "odom_v": 0.09999999999998721,
+        "odom_w": 0.20000000000031398,
+        "gt_disp": 0.19952037346593524,
+        "gt_dir_err": null,
+        "odom_dir": null,
+        "gt_cum_dyaw_phase": 0.40658336460620226,
+        "gt_cum_yaw": 0.4065833647374866,
+        "imu_cum_yaw": 0.40658335148400077,
+        "settle_s": 0.16199999999999992,
+        "rest_drift_m": 2.7525431018201556e-05,
+        "rest_drift_rad": 5.8203664110578757e-11,
+        "odom_v_end": 0.0,
+        "odom_w_end": 0.0
+      },
+      "arc_right": {
+        "cmd": [
+          0.1,
+          -0.2
+        ],
+        "times": [
+          9.198,
+          11.235,
+          11.235,
+          12.735
+        ],
+        "gt_v": 0.1017999486665704,
+        "gt_w": -0.19930557244908328,
+        "imu_wz": -0.19931337369445273,
+        "imu_wz_std": 0.00020873114949001483,
+        "odom_v": 0.09999999999997487,
+        "odom_w": -0.20000000000033882,
+        "gt_disp": 0.2067723144066712,
+        "gt_dir_err": null,
+        "odom_dir": null,
+        "gt_cum_dyaw_phase": -0.4065833662440703,
+        "gt_cum_yaw": -1.5065837466465837e-09,
+        "imu_cum_yaw": -1.5087146167153305e-09,
+        "settle_s": 0.17100000000000115,
+        "rest_drift_m": 2.5201400921090104e-05,
+        "rest_drift_rad": 5.351030729627837e-11,
+        "odom_v_end": 0.0,
+        "odom_w_end": 0.0
+      },
+      "rotate": {
+        "cmd": [
+          0.0,
+          0.5
+        ],
+        "times": [
+          12.735,
+          20.739,
+          20.739,
+          22.239
+        ],
+        "gt_v": 0.004475553708780129,
+        "gt_w": 0.49826388897676216,
+        "imu_wz": 0.49824796939400257,
+        "imu_wz_std": 0.00020800746773477844,
+        "odom_v": -8.264803729190782e-14,
+        "odom_w": 0.5000000000000042,
+        "gt_disp": 0.009860878799188169,
+        "gt_dir_err": null,
+        "odom_dir": null,
+        "gt_cum_dyaw_phase": 3.9895989638832456,
+        "gt_cum_yaw": 3.989598962376662,
+        "imu_cum_yaw": 3.9895989875369207,
+        "settle_s": 0.3329999999999984,
+        "rest_drift_m": 0.00010759743642993227,
+        "rest_drift_rad": 2.2660184839651265e-10,
+        "odom_v_end": 0.0,
+        "odom_w_end": 0.0
+      }
+    },
+    "odom_path_err": 0.014380376635171235,
+    "tf_yaw_err": 0.0,
+    "wrap": {
+      "gt_total": 3.989598962132987,
+      "imu_total": 3.9895989875369207,
+      "gt_wraps": 0,
+      "imu_wraps": 1
+    },
+    "release": {
+      "publishers_after": 0,
+      "drift_m": 0.0
+    },
+    "helper": null,
+    "ready_after_s": 4.01338781800041,
+    "shutdown": {
+      "stop_result": "sigint",
+      "group_alive": false,
+      "leftover_processes": 0,
+      "stray_world_files": []
+    },
+    "log_errors": {
+      "count": 0,
+      "first": []
+    }
+  },
+  "checks": [
+    {
+      "name": "plan_clearance",
+      "pass": true,
+      "value": 0.10186580573923085,
+      "limit": 0.06
+    },
+    {
+      "name": "init_gt_yaw",
+      "pass": true,
+      "value": -6.230966705045304e-06,
+      "limit": 0.02
+    },
+    {
+      "name": "init_odom_yaw_zero",
+      "pass": true,
+      "value": 2.97112228346542e-09,
+      "limit": 0.02
+    },
+    {
+      "name": "init_imu_convention_known",
+      "pass": true,
+      "value": "odom",
+      "limit": "world|odom"
+    },
+    {
+      "name": "forward_dir_gt_world",
+      "pass": true,
+      "value": 4.551011359987811e-06,
+      "limit": 0.03
+    },
+    {
+      "name": "forward_dir_odom_frame",
+      "pass": true,
+      "value": 2.959639559701729e-09,
+      "limit": 0.03
+    },
+    {
+      "name": "straight_gt_speed",
+      "pass": true,
+      "value": 0.10000000001958319,
+      "limit": 0.1
+    },
+    {
+      "name": "straight_gt_yawrate",
+      "pass": true,
+      "value": -4.94949655145347e-13,
+      "limit": 0.0
+    },
+    {
+      "name": "straight_imu_vs_gt_yawrate",
+      "pass": true,
+      "value": [
+        6.176302336162643e-06,
+        -4.94949655145347e-13
+      ],
+      "limit": 0.002
+    },
+    {
+      "name": "straight_imu_cum_yaw_vs_gt",
+      "pass": true,
+      "value": [
+        1.0338487203969017e-10,
+        1.312843167511346e-10
+      ],
+      "limit": 0.02
+    },
+    {
+      "name": "straight_settles",
+      "pass": true,
+      "value": 0.15300000000000047,
+      "limit": 1.0
+    },
+    {
+      "name": "straight_rest_drift",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": [
+        0.005,
+        0.005
+      ]
+    },
+    {
+      "name": "straight_odom_twist_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": 0.005
+    },
+    {
+      "name": "arc_left_gt_speed",
+      "pass": true,
+      "value": 0.0982224722972263,
+      "limit": 0.1
+    },
+    {
+      "name": "arc_left_gt_yawrate",
+      "pass": true,
+      "value": 0.19930557103816796,
+      "limit": 0.19930555555555557
+    },
+    {
+      "name": "arc_left_imu_vs_gt_yawrate",
+      "pass": true,
+      "value": [
+        0.19929937565425382,
+        0.19930557103816796
+      ],
+      "limit": 0.002
+    },
+    {
+      "name": "arc_left_imu_cum_yaw_vs_gt",
+      "pass": true,
+      "value": [
+        0.40658335148400077,
+        0.4065833647374866
+      ],
+      "limit": 0.02
+    },
+    {
+      "name": "arc_left_settles",
+      "pass": true,
+      "value": 0.16199999999999992,
+      "limit": 1.0
+    },
+    {
+      "name": "arc_left_rest_drift",
+      "pass": true,
+      "value": [
+        2.7525431018201556e-05,
+        5.8203664110578757e-11
+      ],
+      "limit": [
+        0.005,
+        0.005
+      ]
+    },
+    {
+      "name": "arc_left_odom_twist_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": 0.005
+    },
+    {
+      "name": "arc_right_gt_speed",
+      "pass": true,
+      "value": 0.1017999486665704,
+      "limit": 0.1
+    },
+    {
+      "name": "arc_right_gt_yawrate",
+      "pass": true,
+      "value": -0.19930557244908328,
+      "limit": -0.19930555555555557
+    },
+    {
+      "name": "arc_right_imu_vs_gt_yawrate",
+      "pass": true,
+      "value": [
+        -0.19931337369445273,
+        -0.19930557244908328
+      ],
+      "limit": 0.002
+    },
+    {
+      "name": "arc_right_imu_cum_yaw_vs_gt",
+      "pass": true,
+      "value": [
+        -1.5087146167153305e-09,
+        -1.5065837466465837e-09
+      ],
+      "limit": 0.02
+    },
+    {
+      "name": "arc_right_settles",
+      "pass": true,
+      "value": 0.17100000000000115,
+      "limit": 1.0
+    },
+    {
+      "name": "arc_right_rest_drift",
+      "pass": true,
+      "value": [
+        2.5201400921090104e-05,
+        5.351030729627837e-11
+      ],
+      "limit": [
+        0.005,
+        0.005
+      ]
+    },
+    {
+      "name": "arc_right_odom_twist_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": 0.005
+    },
+    {
+      "name": "rotate_gt_speed",
+      "pass": true,
+      "value": 0.004475553708780129,
+      "limit": 0.0
+    },
+    {
+      "name": "rotate_gt_yawrate",
+      "pass": true,
+      "value": 0.49826388897676216,
+      "limit": 0.4982638888888889
+    },
+    {
+      "name": "rotate_imu_vs_gt_yawrate",
+      "pass": true,
+      "value": [
+        0.49824796939400257,
+        0.49826388897676216
+      ],
+      "limit": 0.002
+    },
+    {
+      "name": "rotate_imu_cum_yaw_vs_gt",
+      "pass": true,
+      "value": [
+        3.9895989875369207,
+        3.989598962376662
+      ],
+      "limit": 0.02
+    },
+    {
+      "name": "rotate_settles",
+      "pass": true,
+      "value": 0.3329999999999984,
+      "limit": 1.0
+    },
+    {
+      "name": "rotate_rest_drift",
+      "pass": true,
+      "value": [
+        0.00010759743642993227,
+        2.2660184839651265e-10
+      ],
+      "limit": [
+        0.005,
+        0.005
+      ]
+    },
+    {
+      "name": "rotate_odom_twist_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0.0
+      ],
+      "limit": 0.005
+    },
+    {
+      "name": "arc_left_turns_left",
+      "pass": true,
+      "value": 0.40658336460620226,
+      "limit": "> 0.2 rad"
+    },
+    {
+      "name": "arc_right_turns_right",
+      "pass": true,
+      "value": -0.4065833662440703,
+      "limit": "< -0.2 rad"
+    },
+    {
+      "name": "odom_path_vs_gt",
+      "pass": true,
+      "value": 0.014380376635171235,
+      "limit": 0.03
+    },
+    {
+      "name": "tf_odom_base_yaw",
+      "pass": true,
+      "value": 0.0,
+      "limit": 0.01
+    },
+    {
+      "name": "imu_yaw_unwrapped_matches_gt",
+      "pass": true,
+      "value": [
+        3.9895989875369207,
+        3.989598962132987
+      ],
+      "limit": 0.02
+    },
+    {
+      "name": "imu_wrap_observed",
+      "pass": true,
+      "value": 1,
+      "limit": ">= 1"
+    },
+    {
+      "name": "no_cmd_vel_publisher_after_release",
+      "pass": true,
+      "value": 0,
+      "limit": 0
+    },
+    {
+      "name": "stays_stopped_after_release",
+      "pass": true,
+      "value": 0.0,
+      "limit": 0.005
+    }
+  ]
+}

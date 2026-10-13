@@ -1,0 +1,12 @@
+test/test_sim_smoke.py::test_1_simulation_startup PASSED                 [ 12%]
+test/test_sim_smoke.py::test_2_clock_progression PASSED                  [ 25%]
+test/test_sim_smoke.py::test_3_lidar_message_validity PASSED             [ 37%]
+test/test_sim_smoke.py::test_4_odometry_and_motion_response PASSED       [ 50%]
+test/test_sim_smoke.py::test_5_imu_physical_response FAILED              [ 62%]
+test/test_sim_smoke.py::test_6_tf_connectivity_and_frame_ids PASSED      [ 75%]
+test/test_sim_smoke.py::test_7_velocity_command_type PASSED              [ 87%]
+test/test_sim_smoke.py::test_8_clean_shutdown PASSED                     [100%]
+        failed = {n: run['checks'][n] for n in names if not run['checks'][n]['pass']}
+>       assert not failed, failed
+FAILED test/test_sim_smoke.py::test_5_imu_physical_response - AssertionError:...
+=================== 1 failed, 7 passed, 3 warnings in 30.46s ===================

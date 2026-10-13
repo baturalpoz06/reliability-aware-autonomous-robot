@@ -1,0 +1,23 @@
+ab_20261013T100526_A_01 rc=0 ab_20261013T100526_A_01 error=None -> results/task5/ab_20261013T100526_A_01.json 
+ab_20261013T100526_B_01 rc=0 ab_20261013T100526_B_01 error=None -> results/task5/ab_20261013T100526_B_01.json 
+ab_20261013T100526_A_02 rc=0 ab_20261013T100526_A_02 error=None -> results/task5/ab_20261013T100526_A_02.json 
+ab_20261013T100526_B_02 rc=0 ab_20261013T100526_B_02 error=None -> results/task5/ab_20261013T100526_B_02.json 
+ab_20261013T100526_A_03 rc=0 ab_20261013T100526_A_03 error=None -> results/task5/ab_20261013T100526_A_03.json 
+ab_20261013T100526_B_03 rc=0 ab_20261013T100526_B_03 error=None -> results/task5/ab_20261013T100526_B_03.json 
+ab_20261013T100526_A_04 rc=0 ab_20261013T100526_A_04 error=None -> results/task5/ab_20261013T100526_A_04.json 
+ab_20261013T100526_B_04 rc=0 ab_20261013T100526_B_04 error=None -> results/task5/ab_20261013T100526_B_04.json 
+PASS repetitions                                      value=[4, 4] limit=>= 3 each
+PASS R1_A_reproduces_0.287_over_0.288                 value=1.7575785271617406e-10 limit=0.0005
+PASS P1_B_rho_within_tol_all_runs_both_signs          value=1.7911983007934396e-10 limit=0.0005
+PASS P2_B_odom_vs_gt_cumulative_yaw                   value=5.615008014103751e-09 limit=0.005
+PASS P3_B_rotation_sign_symmetry                      value=4.3291592533023504e-11 limit=0.0005
+PASS P4_B_bias_at_most_0.2x_A                         value=[1.5747605996985214e-10, 0.003472222066922784] limit=0.2
+PASS G1a_translational_speed_unchanged                value=[('straight', 7.316369732279782e-14), ('arc_left', 6.160553507966737e-06), ('arc_right', 6.365806607067093e-06)] limit=0.001
+PASS G1b_B_speed_vs_command                           value=[('straight', 9.43188582791521e-12), ('arc_left', 0.0017837451976259328), ('arc_right', 0.0018063223066680234)] limit=0.01
+PASS G2_B_arc_yaw_rate_vs_command                     value=1.7032821458817793e-08 limit=0.0005
+PASS G3_rotation_origin_displacement_unchanged        value=5.552051393861723e-05 limit=0.005
+PASS G4_B_imu_vs_gt_yaw_rate                          value=3.411453903473527e-05 limit=0.002
+PASS G5_settle_and_rest_drift_all_runs                value=[] limit=[1.0, 0.005, 0.005]
+PASS G6_stationary_gravity_and_pitch_proxy            value=[0.0007068974495059166, 0.00011889295868220545] limit=[0.05, 0.005]
+PASS G7_clean_logs_and_shutdown                       value=[] limit=none
+ALL PASS unusable runs: []
