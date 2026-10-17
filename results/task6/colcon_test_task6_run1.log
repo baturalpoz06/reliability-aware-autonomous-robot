@@ -1,0 +1,61 @@
+Starting >>> rar_sim_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/.pytest_cache
+rootdir: /home/user/projects/reliability-aware-autonomous-robot/src/rar_sim_bringup
+configfile: setup.cfg
+plugins: ament-lint-0.17.5, ament-xmllint-0.17.5, ament-flake8-0.17.5, ament-copyright-0.17.5, launch-testing-ros-0.26.13, ament-pep257-0.17.5, launch-testing-3.4.12, typeguard-4.1.5, colcon-core-0.21.3
+collected 75 items
+
+test/test_baseline_regression.py ....                                    [  5%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_manual_motion_ownership.py ...                                 [  9%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_model_override.py ......                                       [ 17%]
+test/test_motion_geometry.py ................                            [ 38%]
+test/test_motion_stats.py .........                                      [ 50%]
+test/test_nav2_bringup.py .                                              [ 52%]
+[Processing: rar_sim_bringup]
+test/test_nav2_config.py .............                                   [ 69%]
+test/test_sim_process.py ....                                            [ 74%]
+test/test_sim_smoke.py ........                                          [ 85%]
+[Processing: rar_sim_bringup]
+test/test_wheel_separation_ab.py ..........                              [ 98%]
+
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test/test_wheel_separation_regression.py .                               [100%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+- generated xml file: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/pytest.xml -
+================== 75 passed, 3 warnings in 309.97s (0:05:09) ==================
+--- stderr: rar_sim_bringup
+
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---
+Finished <<< rar_sim_bringup [4min 39s]
+
+Summary: 1 package finished [4min 39s]
+  1 package had stderr output: rar_sim_bringup

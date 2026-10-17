@@ -6,6 +6,23 @@ Evidence labels: **proposed**, **implemented**, **tested**, **experimentally dem
 Week 1 acceptance text (`docs/PROJECT_PLAN.md`): "The simulation launches consistently, the robot can be controlled, and its
 sensor measurements are observable and valid."
 
+> **Status note (added in Task 6, 2026-10-13).** This review is kept as written for Task 5. Since then: the project became a
+> Git repository in Task 5.8 (initial commit `b7e5b41`, pushed to a private GitHub repository), so rows below that say
+> "no Git" describe the state at review time; this does not retroactively establish earlier pre-registration dates.
+> Nav2 was first launched in Task 6 (`docs/NAV2_BRINGUP.md`), and a delivery defect of `rar_move --stop` under Nav2 load was
+> found and fixed there. The open items of §2 otherwise stand.
+>
+> **Task 6.1 (2026-10-16):** item 5's "no command watchdog exists" is superseded for the default model: an actuator-side
+> watchdog in the Gazebo server now zeroes DiffDrive after 0.25 s of simulation time without a command, and
+> `rar_move --stop` reports success only after wheel odometry shows the robot stationary (`docs/CMD_WATCHDOG.md`). The
+> no-watchdog models still hold the last command. Items 3 (failed 50 ms LiDAR criterion), 7 (shutdown hang) and 8
+> (post-hoc IMU stamp tolerance) are unchanged.
+>
+> **Task 6.2 (2026-10-17):** item 7's `gz sim` shutdown hang was captured with gdb. SIGINT interrupted the simulation
+> thread inside `malloc`, and gz-common's signal handler then joined the render thread, which waits in `free()`. The
+> project now stops Gazebo through its `/server_control` service. A second, rarer upstream gz teardown hang remains
+> (`docs/STABILITY.md`). Items 3 and 8 are unchanged.
+
 ## 1. Installed versus launched and tested
 
 | Component | Installed | Launched | Tested | Notes |

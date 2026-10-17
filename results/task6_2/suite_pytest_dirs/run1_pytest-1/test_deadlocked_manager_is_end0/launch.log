@@ -1,0 +1,3 @@
+[lifecycle_manager-18] [INFO] [1792225680.872450] [lifecycle_manager_navigation]: Managed nodes are active
+[lifecycle_manager-18] [INFO] [1792225685.872450] [lifecycle_manager_navigation]: Resetting managed nodes...
+[lifecycle_manager-18] [INFO] [1792225685.872450] [lifecycle_manager_navigation]: [34m[1mDeactivating velocity_smoother[0m[0m

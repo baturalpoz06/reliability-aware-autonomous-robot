@@ -1,8 +1,14 @@
 """Bounded manual motion for the simulated robot: one command, limited duration, zero velocity on exit.
 
-Simulation convenience only. This is NOT a real-world safety mechanism: it does not detect obstacles,
-and the Gazebo DiffDrive plugin keeps executing the last command until another one arrives. If this process is
-SIGKILLed (or the machine dies) no zero command is sent and the robot keeps moving: there is no watchdog.
+Simulation convenience only. This is NOT a real-world safety mechanism: it does not detect obstacles.
+If this process is SIGKILLed (or the machine dies) it sends no zero command; with the default robot model the
+actuator-side watchdog (rar_gz_watchdog, 0.25 s of simulation time) then zeroes the drive. With a model without the
+watchdog, DiffDrive keeps executing the last command until another one arrives.
+
+--stop succeeds (exit 0) only if every matched /cmd_vel subscriber acknowledged the zeros AND wheel odometry
+(/odom twist, computed by DiffDrive from wheel joint motion) then shows the robot stationary for 0.5 s of simulation
+time within 3 s. Exit 7: delivery not confirmed; exit 8: delivered but the robot was not confirmed stationary
+(e.g. another publisher overrides the zero, or no odometry). Another /cmd_vel publisher is reported, not refused.
 
   ros2 run rar_sim_bringup rar_move --linear 0.1 --duration 3     # forward
   ros2 run rar_sim_bringup rar_move --angular 0.5 --duration 3    # rotate left in place
@@ -20,6 +26,28 @@ MAX_DURATION = 10.0   # s
 MIN_DURATION = 0.1
 RATE_HZ = 20.0
 ZERO_REPEATS = 5
+MATCH_TIMEOUT = 2.0  # s (wall) to wait until the /cmd_vel publisher has matched a subscriber
+ACK_TIMEOUT = 2.0    # s (wall) to wait until every RELIABLE subscriber acknowledged the zeros
+STOP_CONFIRM_TIMEOUT = 3.0  # s (sim) after the zeros to see the robot stationary in wheel odometry
+STOP_STILL_SPAN = 0.5       # s (sim) of consecutive stationary /odom messages required
+STOP_STILL_V = 0.005        # m/s
+STOP_STILL_W = 0.01         # rad/s
+
+
+def stationary_since(odom, t_from, span=STOP_STILL_SPAN, v_tol=STOP_STILL_V, w_tol=STOP_STILL_W):
+    """True if the /odom samples (stamp, v, w) stamped at or after t_from end in a run of stationary samples that
+    spans at least `span` seconds. Any moving sample restarts the run."""
+    run_start = None
+    last = None
+    for stamp, v, w in odom:
+        if stamp < t_from:
+            continue
+        if abs(v) <= v_tol and abs(w) <= w_tol:
+            run_start = stamp if run_start is None else run_start
+        else:
+            run_start = None
+        last = stamp
+    return run_start is not None and last - run_start >= span
 
 
 def validate(linear, angular, duration):
@@ -65,6 +93,7 @@ def main(argv=None):
 
     import rclpy
     from geometry_msgs.msg import Twist
+    from nav_msgs.msg import Odometry
     from rclpy.executors import SingleThreadedExecutor
     from rclpy.parameter import Parameter
     from rclpy.signals import SignalHandlerOptions
@@ -75,6 +104,10 @@ def main(argv=None):
     pub = node.create_publisher(Twist, '/cmd_vel', 10)
     clock = {'t': None}
     node.create_subscription(Clock, '/clock', lambda m: clock.update(t=m.clock.sec + m.clock.nanosec * 1e-9), 10)
+    odom = []
+    if args.stop:
+        node.create_subscription(Odometry, '/odom', lambda m: odom.append(
+            (m.header.stamp.sec + m.header.stamp.nanosec * 1e-9, m.twist.twist.linear.x, m.twist.twist.angular.z)), 50)
     ex = SingleThreadedExecutor()
     ex.add_node(node)
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
@@ -84,6 +117,8 @@ def main(argv=None):
         ex.spin_once(timeout_sec=timeout)
 
     status = 0
+    delivery_unconfirmed = False  # --stop: zeros sent but not matched/acknowledged -> exit 7, never a silent success
+    stop_unconfirmed = False      # --stop: delivered, but the robot was not seen stationary -> exit 8
     publish_zero = args.stop  # only a run that may have commanded motion (or an explicit --stop) sends zeros
     try:
         wait_end = time.monotonic() + 10.0
@@ -102,6 +137,28 @@ def main(argv=None):
             print('rar_move: refusing: /cmd_vel already has publisher(s) %s (single command owner)' % others,
                   file=sys.stderr)
             return 4
+        if others and args.stop:
+            print('rar_move: warning: other /cmd_vel publisher(s) %s may override the zero' % others,
+                  file=sys.stderr)
+        # A freshly created publisher drops messages to subscribers it has not matched yet (VOLATILE QoS). Observed
+        # in Task 6 with Nav2 running: `--stop` reported success, but the bridge never received the zeros. Wait,
+        # bounded, until every /cmd_vel subscriber known in the graph is matched (at least one).
+        def all_matched():
+            known = len(node.get_subscriptions_info_by_topic('/cmd_vel'))
+            return known > 0 and pub.get_subscription_count() >= known
+        match_end = time.monotonic() + MATCH_TIMEOUT
+        while not all_matched() and time.monotonic() < match_end and _stop['signal'] is None:
+            spin_once(0.05)
+        if _stop['signal'] is not None and not args.stop:
+            print('rar_move: interrupted (%s) before any command was sent' % _stop['signal'], file=sys.stderr)
+            return 130
+        if not all_matched():
+            if not args.stop:
+                print('rar_move: refusing: no /cmd_vel subscriber matched within %.1f s (commands would be lost)'
+                      % MATCH_TIMEOUT, file=sys.stderr)
+                return 6
+            print('rar_move: warning: no /cmd_vel subscriber matched; sending zeros anyway', file=sys.stderr)
+            delivery_unconfirmed = True
         tw = Twist()
         tw.linear.x, tw.angular.z = linear, angular
         t_start = clock['t']
@@ -129,11 +186,42 @@ def main(argv=None):
                 for _ in range(ZERO_REPEATS):
                     pub.publish(Twist())
                     time.sleep(0.05)
-                print('rar_move: sent zero velocity')
+                # Keep the writer alive until every RELIABLE reader acknowledged; destroying it earlier can discard
+                # zeros a slowly-discovering reader (the bridge) never received (observed in Task 6).
+                from rclpy.duration import Duration
+                t_zero = clock['t']
+                if pub.wait_for_all_acked(Duration(seconds=ACK_TIMEOUT)) and not delivery_unconfirmed:
+                    if not args.stop:
+                        print('rar_move: sent zero velocity')
+                    elif t_zero is None:      # no /clock (e.g. the bridge is down): a stop cannot be verified
+                        stop_unconfirmed = True
+                        print('rar_move: warning: no /clock, robot stop not verified', file=sys.stderr)
+                    else:
+                        # Delivery to the bridge is not a stop: confirm in wheel odometry (bounded, sim time).
+                        guard = time.monotonic() + 4.0 * STOP_CONFIRM_TIMEOUT + 5.0
+                        while (not stationary_since(odom, t_zero) and clock['t'] < t_zero + STOP_CONFIRM_TIMEOUT
+                               and time.monotonic() < guard):
+                            spin_once(0.05)
+                        if stationary_since(odom, t_zero):
+                            print('rar_move: sent zero velocity; robot stationary in wheel odometry')
+                        else:
+                            stop_unconfirmed = True
+                            print('rar_move: warning: zero velocity delivered but the robot was not confirmed '
+                                  'stationary within %.1f s (%d odometry messages)' % (
+                                      STOP_CONFIRM_TIMEOUT, sum(1 for o in odom if o[0] >= t_zero)),
+                                  file=sys.stderr)
+                else:
+                    delivery_unconfirmed = True
+                    print('rar_move: warning: zero velocity sent but delivery not confirmed (unmatched or not '
+                          'acknowledged within %.1f s)' % ACK_TIMEOUT, file=sys.stderr)
         finally:
             ex.shutdown()
             node.destroy_node()
             rclpy.shutdown()
+    if args.stop and delivery_unconfirmed and status == 0:
+        return 7
+    if args.stop and stop_unconfirmed and status == 0:
+        return 8
     return status
 
 

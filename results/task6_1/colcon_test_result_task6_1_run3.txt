@@ -1,0 +1,9 @@
+build/rar_sim_bringup/pytest.xml: 91 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_watchdog_sim test_nav2_velocity_smoother_crash_stops_the_robot
+  <<< failure message
+    AssertionError: RuntimeError('not ready within 120 s')
+    assert "RuntimeError('not ready within 120 s')" is None
+  >>>
+
+Summary: 103 tests, 0 errors, 1 failure, 0 skipped
+test-result exit 1

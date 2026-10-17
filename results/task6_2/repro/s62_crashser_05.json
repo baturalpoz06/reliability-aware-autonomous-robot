@@ -1,0 +1,309 @@
+{
+ "run_id": "s62_crashser_05",
+ "mode": "nav2",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "crash": "velocity_smoother",
+ "cmd": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro",
+  "sigterm_timeout:=25"
+ ],
+ "domain_id": 194,
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "7906025c8b36b8356e4e8f9ac2869d32aa9f2f296ae01637556133104b042758",
+  "src_files": 44,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "ld_preload": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/tools/ptrace_any.so",
+ "loadavg_start": "0.70 1.31 0.99 1/464 16847",
+ "udp_start": {
+  "InDatagrams": 783459,
+  "NoPorts": 114380,
+  "InErrors": 3233,
+  "OutDatagrams": 880666,
+  "RcvbufErrors": 3233,
+  "SndbufErrors": 0,
+  "InCsumErrors": 0,
+  "IgnoredMulti": 12,
+  "MemErrors": 0
+ },
+ "ready_s": 8.015329865000012,
+ "udp_at_ready": {
+  "InDatagrams": 27641,
+  "NoPorts": 2200,
+  "InErrors": 32,
+  "OutDatagrams": 29325,
+  "RcvbufErrors": 32
+ },
+ "udp_socket_drops_at_ready": {
+  "meta_unicast": 32
+ },
+ "killed": [
+  "16897"
+ ],
+ "t_kill": 11.030709939999952,
+ "t_sigint": 19.0308588339999,
+ "stop_result": "sigint",
+ "stop_wall_s": 30.42059873800008,
+ "change_state_drops": [],
+ "managers_active": 2,
+ "last_manager_transition": [
+  "[lifecycle_manager-18] [INFO] [1792223673.995516491] [lifecycle_manager_navigation]: Activating waypoint_follower",
+  "[lifecycle_manager-18] [INFO] [1792223674.114114289] [lifecycle_manager_navigation]: Activating docking_server"
+ ],
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 15,
+  "died": [
+   {
+    "pid": 16897,
+    "code": -9,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 16858,
+    "code": -2,
+    "exe": "map_server"
+   },
+   {
+    "pid": 16915,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "died_sigint": 1,
+  "unexpected_exits": [
+   {
+    "pid": 16915,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "hang_lines": [
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '25' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '30.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+  ],
+  "ok": false
+ },
+ "escalations": [
+  "lifecycle_manager SIGINT",
+  "lifecycle_manager SIGTERM"
+ ],
+ "leftovers": [],
+ "stray_worlds": [],
+ "udp_total": {
+  "InDatagrams": 39640,
+  "NoPorts": 5518,
+  "InErrors": 32,
+  "OutDatagrams": 43815,
+  "RcvbufErrors": 32
+ },
+ "loadavg_samples": [
+  [
+   0.0,
+   "0.70"
+  ],
+  [
+   1.0,
+   "0.73"
+  ],
+  [
+   2.0,
+   "0.73"
+  ],
+  [
+   3.0,
+   "0.73"
+  ],
+  [
+   4.0,
+   "0.73"
+  ],
+  [
+   5.0,
+   "0.73"
+  ],
+  [
+   6.0,
+   "0.67"
+  ],
+  [
+   7.0,
+   "0.67"
+  ],
+  [
+   8.0,
+   "0.67"
+  ],
+  [
+   9.0,
+   "0.67"
+  ],
+  [
+   10.0,
+   "0.67"
+  ],
+  [
+   11.0,
+   "0.70"
+  ],
+  [
+   12.0,
+   "0.70"
+  ],
+  [
+   13.0,
+   "0.70"
+  ],
+  [
+   14.0,
+   "0.70"
+  ],
+  [
+   15.0,
+   "0.70"
+  ],
+  [
+   16.0,
+   "1.76"
+  ],
+  [
+   17.0,
+   "1.76"
+  ],
+  [
+   18.0,
+   "1.76"
+  ],
+  [
+   19.0,
+   "1.76"
+  ],
+  [
+   20.0,
+   "1.76"
+  ],
+  [
+   21.0,
+   "1.70"
+  ],
+  [
+   22.0,
+   "1.70"
+  ],
+  [
+   23.0,
+   "1.70"
+  ],
+  [
+   24.0,
+   "1.70"
+  ],
+  [
+   25.0,
+   "1.70"
+  ],
+  [
+   26.0,
+   "1.56"
+  ],
+  [
+   27.0,
+   "1.56"
+  ],
+  [
+   28.0,
+   "1.56"
+  ],
+  [
+   29.0,
+   "1.56"
+  ],
+  [
+   30.0,
+   "1.56"
+  ],
+  [
+   31.0,
+   "1.44"
+  ],
+  [
+   32.0,
+   "1.44"
+  ],
+  [
+   33.0,
+   "1.44"
+  ],
+  [
+   34.0,
+   "1.44"
+  ],
+  [
+   35.0,
+   "1.44"
+  ],
+  [
+   36.0,
+   "1.32"
+  ],
+  [
+   37.0,
+   "1.32"
+  ],
+  [
+   38.0,
+   "1.32"
+  ],
+  [
+   39.0,
+   "1.32"
+  ],
+  [
+   40.0,
+   "1.32"
+  ],
+  [
+   41.0,
+   "1.22"
+  ],
+  [
+   42.0,
+   "1.22"
+  ],
+  [
+   43.0,
+   "1.22"
+  ],
+  [
+   44.0,
+   "1.22"
+  ],
+  [
+   45.0,
+   "1.22"
+  ],
+  [
+   46.0,
+   "1.20"
+  ],
+  [
+   47.0,
+   "1.20"
+  ],
+  [
+   48.0,
+   "1.20"
+  ],
+  [
+   49.0,
+   "1.20"
+  ]
+ ],
+ "hang_diag": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/repro/hang_launch_s62_crashser_05.txt"
+}

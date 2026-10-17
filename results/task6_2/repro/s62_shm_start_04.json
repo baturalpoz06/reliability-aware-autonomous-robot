@@ -1,0 +1,165 @@
+{
+ "run_id": "s62_shm_start_04",
+ "mode": "nav2",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "crash": null,
+ "cmd": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "domain_id": 193,
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "7906025c8b36b8356e4e8f9ac2869d32aa9f2f296ae01637556133104b042758",
+  "src_files": 44,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "ld_preload": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/tools/ptrace_any.so",
+ "loadavg_start": "3.42 1.73 0.84 1/465 11851",
+ "udp_start": {
+  "InDatagrams": 443694,
+  "NoPorts": 64592,
+  "InErrors": 2511,
+  "OutDatagrams": 500875,
+  "RcvbufErrors": 2511,
+  "SndbufErrors": 0,
+  "InCsumErrors": 0,
+  "IgnoredMulti": 12,
+  "MemErrors": 0
+ },
+ "ready_s": 8.215935918000014,
+ "udp_at_ready": {
+  "InDatagrams": 28296,
+  "NoPorts": 2187,
+  "InErrors": 172,
+  "OutDatagrams": 30096,
+  "RcvbufErrors": 172
+ },
+ "udp_socket_drops_at_ready": {
+  "meta_unicast": 168
+ },
+ "t_sigint": 9.216739834000009,
+ "stop_result": "sigint",
+ "stop_wall_s": 2.5009692409998934,
+ "change_state_drops": [],
+ "managers_active": 2,
+ "last_manager_transition": [
+  "[lifecycle_manager-18] [INFO] [1792223258.467928771] [lifecycle_manager_navigation]: Activating waypoint_follower",
+  "[lifecycle_manager-18] [INFO] [1792223258.583356297] [lifecycle_manager_navigation]: Activating docking_server"
+ ],
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 10,
+  "died": [
+   {
+    "pid": 11910,
+    "code": -2,
+    "exe": "collision_monitor"
+   },
+   {
+    "pid": 11897,
+    "code": -2,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 11885,
+    "code": -2,
+    "exe": "route_server"
+   },
+   {
+    "pid": 11882,
+    "code": -2,
+    "exe": "smoother_server"
+   },
+   {
+    "pid": 11864,
+    "code": -2,
+    "exe": "lifecycle_manager"
+   },
+   {
+    "pid": 11863,
+    "code": -2,
+    "exe": "amcl"
+   },
+   {
+    "pid": 11862,
+    "code": -2,
+    "exe": "map_server"
+   },
+   {
+    "pid": 11861,
+    "code": -2,
+    "exe": "robot_state_publisher"
+   }
+  ],
+  "died_sigint": 8,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true
+ },
+ "escalations": [],
+ "leftovers": [],
+ "stray_worlds": [],
+ "udp_total": {
+  "InDatagrams": 36488,
+  "NoPorts": 4478,
+  "InErrors": 172,
+  "OutDatagrams": 40786,
+  "RcvbufErrors": 172
+ },
+ "loadavg_samples": [
+  [
+   0.0,
+   "3.42"
+  ],
+  [
+   1.0,
+   "3.42"
+  ],
+  [
+   2.0,
+   "3.62"
+  ],
+  [
+   3.0,
+   "3.62"
+  ],
+  [
+   4.0,
+   "3.62"
+  ],
+  [
+   5.0,
+   "3.62"
+  ],
+  [
+   6.0,
+   "3.62"
+  ],
+  [
+   7.0,
+   "3.33"
+  ],
+  [
+   8.0,
+   "3.33"
+  ],
+  [
+   9.0,
+   "3.33"
+  ],
+  [
+   10.0,
+   "3.33"
+  ],
+  [
+   11.0,
+   "3.33"
+  ]
+ ],
+ "hang_diag": null
+}

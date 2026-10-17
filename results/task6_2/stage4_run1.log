@@ -1,0 +1,40 @@
+=== 11:14:19 focused: 20 normal Nav2 start/stop (diagnostic shim on)
+s4_start_01 ready=8.4 mgr=2 drops=0 stop=sigterm 41.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.69} mgrkill=False udp=22 left=0 hang=False
+s4_start_02 ready=7.8 mgr=2 drops=0 stop=sigint 3.5s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.49} mgrkill=False udp=1163 left=0 hang=True
+s4_start_03 ready=8.4 mgr=2 drops=0 stop=sigint 3.2s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.6} mgrkill=False udp=None left=0 hang=False
+s4_start_04 ready=8.2 mgr=2 drops=0 stop=sigint 3.2s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.64} mgrkill=False udp=27 left=0 hang=False
+s4_start_05 ready=8.4 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.6} mgrkill=False udp=254 left=0 hang=False
+s4_start_06 ready=8.4 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.6} mgrkill=False udp=331 left=0 hang=False
+s4_start_07 ready=8.4 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.62} mgrkill=False udp=125 left=0 hang=False
+s4_start_08 ready=8.2 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.59} mgrkill=False udp=67 left=0 hang=False
+s4_start_09 ready=8.0 mgr=2 drops=0 stop=sigint 3.2s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.59} mgrkill=False udp=454 left=0 hang=False
+s4_start_10 ready=8.2 mgr=2 drops=0 stop=sigint 3.2s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.63} mgrkill=False udp=45 left=0 hang=False
+s4_start_11 ready=8.2 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.61} mgrkill=False udp=28 left=0 hang=False
+s4_start_12 ready=8.6 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.6} mgrkill=False udp=155 left=0 hang=False
+s4_start_13 ready=8.0 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.59} mgrkill=False udp=94 left=0 hang=False
+s4_start_14 ready=8.0 mgr=2 drops=0 stop=sigint 4.8s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.61} mgrkill=False udp=440 left=0 hang=True
+s4_start_15 ready=8.2 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.59} mgrkill=False udp=26 left=0 hang=False
+s4_start_16 ready=8.4 mgr=2 drops=0 stop=sigint 3.0s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.5} mgrkill=False udp=99 left=0 hang=False
+s4_start_17 ready=8.4 mgr=2 drops=0 stop=sigint 3.2s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.71} mgrkill=False udp=284 left=0 hang=False
+s4_start_18 ready=9.0 mgr=2 drops=0 stop=sigint 20.5s esc=['gz SIGINT', 'gz SIGTERM'] unexp=[('gz', -9)] gz={'attempted': True, 'reply': 'data: true', 'exited': False, 'seconds': 10.07} mgrkill=False udp=378 left=0 hang=True
+s4_start_19 ready=8.2 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.62} mgrkill=False udp=81 left=0 hang=False
+s4_start_20 ready=8.6 mgr=2 drops=0 stop=sigint 3.1s esc=[] unexp=[] gz={'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 0.62} mgrkill=False udp=7 left=0 hang=False
+=== 11:20:05 watchdog core + goal (final binaries)
+run=s4_wd_plant mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_2/stage4_core/s4_wd_plant.json
+run=s4_wd_smoother mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_2/stage4_core/s4_wd_smoother.json
+run=s4_wd_chain mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_2/stage4_core/s4_wd_chain.json
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task6_2/stage4_core/s4_goal.json
+=== 11:23:43 full suite 1
+Summary: 107 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0
+=== 11:31:09 full suite 2
+Summary: 107 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0
+=== 11:38:35 full suite 3
+Summary: 107 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0
+=== 11:46:00 stage 4 done

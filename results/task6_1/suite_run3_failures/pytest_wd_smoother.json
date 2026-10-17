@@ -1,0 +1,182 @@
+{
+ "run_id": "pytest_wd_smoother",
+ "mode": "smoother",
+ "variant": null,
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "model_sha256": "3233f654d0b84f92dc7d56c54d2c2554539a5c484410a02ffc4ec32dc5ad6de9",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "started": "2026-10-16T11:55:25.450270",
+ "domain_id": 199,
+ "prereg_sha256": "f442ad29e2ceafd497481450f61b9b047e514fc1dcb1df10364e233a76b72477",
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "827df7c2ee29873abcd78f0c3729cc955c29e965621b27f66d310fcb32ff1fae",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "1.21 1.72 1.75 1/567 47639",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": "RuntimeError('not ready within 120 s')",
+ "trials": [],
+ "stop_result": "sigint",
+ "stop_wall_s": 10.406421203999344,
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 3,
+  "died": [
+   {
+    "pid": 47727,
+    "code": -2,
+    "exe": "collision_monitor"
+   },
+   {
+    "pid": 47732,
+    "code": -2,
+    "exe": "opennav_docking"
+   },
+   {
+    "pid": 47725,
+    "code": -2,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 47723,
+    "code": -2,
+    "exe": "waypoint_follower"
+   },
+   {
+    "pid": 47713,
+    "code": -2,
+    "exe": "bt_navigator"
+   },
+   {
+    "pid": 47712,
+    "code": -2,
+    "exe": "behavior_server"
+   },
+   {
+    "pid": 47710,
+    "code": -2,
+    "exe": "route_server"
+   },
+   {
+    "pid": 47707,
+    "code": -2,
+    "exe": "planner_server"
+   },
+   {
+    "pid": 47705,
+    "code": -2,
+    "exe": "smoother_server"
+   },
+   {
+    "pid": 47672,
+    "code": -2,
+    "exe": "lifecycle_manager"
+   },
+   {
+    "pid": 47673,
+    "code": -2,
+    "exe": "controller_server"
+   },
+   {
+    "pid": 47671,
+    "code": -2,
+    "exe": "amcl"
+   },
+   {
+    "pid": 47670,
+    "code": -2,
+    "exe": "map_server"
+   },
+   {
+    "pid": 47669,
+    "code": -2,
+    "exe": "robot_state_publisher"
+   },
+   {
+    "pid": 47735,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "died_sigint": 14,
+  "unexpected_exits": [
+   {
+    "pid": 47735,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "hang_lines": [
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+  ],
+  "ok": false,
+  "expected_kill": [],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": false,
+ "watchdog_log_lines": [
+  "[gz-1] [Msg] [CmdVelWatchdog] /cmd_vel -> /cmd_vel_guarded, timeout 0.25 s (sim), zero repeat 0.1 s, status on /cmd_vel_watchdog/status"
+ ],
+ "run_checks": [
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": true,
+   "limit": true,
+   "info": false
+  }
+ ]
+}

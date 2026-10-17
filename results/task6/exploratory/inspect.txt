@@ -1,0 +1,280 @@
+== nodes
+/bt_navigator
+/bt_navigator_navigate_through_poses_rclcpp_node
+/bt_navigator_navigate_to_pose_rclcpp_node
+/collision_monitor
+/docking_server
+/map_server
+/ros_gz_bridge
+/route_server
+/smoother_server
+
+== lifecycle
+map_server: ?
+amcl: active [3]
+controller_server: active [3]
+smoother_server: active [3]
+planner_server: active [3]
+route_server: active [3]
+behavior_server: active [3]
+bt_navigator: active [3]
+waypoint_follower: active [3]
+velocity_smoother: active [3]
+collision_monitor: active [3]
+docking_server: active [3]
+
+== actions
+/assisted_teleop
+/backup
+/compute_and_track_route
+/compute_path_through_poses
+/compute_path_to_pose
+/compute_route
+/dock_robot
+/drive_on_heading
+/follow_gps_waypoints
+/follow_path
+/follow_waypoints
+/navigate_through_poses
+/navigate_to_pose
+/smooth_path
+/spin
+/undock_robot
+/wait
+
+== /cmd_vel
+Type: geometry_msgs/msg/Twist
+
+Publisher count: 2
+
+Node name: collision_monitor
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Topic type hash: RIHS01_9c45bf16fe0983d80e3cfe750d6835843d265a9a6c46bd2e609fcddde6fb8d2a
+Endpoint type: PUBLISHER
+GID: 01.0f.a5.76.84.30.bd.ca.00.00.00.00.00.00.25.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Node name: docking_server
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Topic type hash: RIHS01_9c45bf16fe0983d80e3cfe750d6835843d265a9a6c46bd2e609fcddde6fb8d2a
+Endpoint type: PUBLISHER
+GID: 01.0f.a5.76.85.30.3f.92.00.00.00.00.00.00.20.03
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+Subscription count: 1
+
+Node name: ros_gz_bridge
+Node namespace: /
+Topic type: geometry_msgs/msg/Twist
+Topic type hash: RIHS01_9c45bf16fe0983d80e3cfe750d6835843d265a9a6c46bd2e609fcddde6fb8d2a
+Endpoint type: SUBSCRIPTION
+GID: 01.0f.a5.76.74.30.6a.d0.00.00.00.00.00.00.1b.04
+QoS profile:
+  Reliability: RELIABLE
+  History (Depth): UNKNOWN
+  Durability: VOLATILE
+  Lifespan: Infinite
+  Deadline: Infinite
+  Liveliness: AUTOMATIC
+  Liveliness lease duration: Infinite
+
+
+== /cmd_vel_nav
+Type: geometry_msgs/msg/Twist
+Publisher count: 6
+Node name: controller_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Node name: behavior_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Node name: behavior_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Node name: behavior_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Node name: behavior_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Node name: behavior_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Subscription count: 1
+Node name: velocity_smoother
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+
+== /cmd_vel_smoothed
+Type: geometry_msgs/msg/Twist
+Publisher count: 1
+Node name: velocity_smoother
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Subscription count: 1
+Node name: collision_monitor
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+
+== /scan
+Type: sensor_msgs/msg/LaserScan
+Publisher count: 1
+Node name: ros_gz_bridge
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Subscription count: 4
+Node name: amcl
+Node namespace: /
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+Node name: local_costmap
+Node namespace: /local_costmap
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+Node name: global_costmap
+Node namespace: /global_costmap
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+Node name: collision_monitor
+Node namespace: /
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+
+== /map
+Type: nav_msgs/msg/OccupancyGrid
+Publisher count: 1
+Node name: map_server
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+Subscription count: 2
+Node name: amcl
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+Node name: global_costmap
+Node namespace: /global_costmap
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+
+== /amcl_pose
+Type: geometry_msgs/msg/PoseWithCovarianceStamped
+Publisher count: 1
+Node name: amcl
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: TRANSIENT_LOCAL
+Subscription count: 0
+
+== /odom
+Type: nav_msgs/msg/Odometry
+Publisher count: 1
+Node name: ros_gz_bridge
+Node namespace: /
+  Reliability: RELIABLE
+  Durability: VOLATILE
+Subscription count: 2
+Node name: controller_server
+Node namespace: /
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+Node name: bt_navigator
+Node namespace: /
+  Reliability: BEST_EFFORT
+  Durability: VOLATILE
+
+== tf2_monitor (map->base_footprint)
+Gathering data on map -> base_footprint for 10 seconds...
+
+
+
+RESULTS: for map to base_footprint
+Chain is: map -> odom -> base_footprint
+Net delay     avg = 3.40947e+08: max = 1.79189e+09
+
+Frames:
+Frame: base_footprint, published by <no authority available>, Average Delay: 1.79189e+09, Max Delay: 1.79189e+09
+Frame: odom, published by <no authority available>, Average Delay: 1.79189e+09, Max Delay: 1.79189e+09
+Node: <no authority available> 46.9554 Hz, Average Delay: 1.79189e+09 Max Delay: 1.79189e+09
+
+== amcl_pose once
+header:
+  stamp:
+    sec: 0
+    nanosec: 201000000
+  frame_id: map
+pose:
+  pose:
+    position:
+      x: -2.0
+      y: -0.5
+      z: 0.0
+    orientation:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+      w: 1.0
+  covariance:
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 0.0
+  - 1.0946799022804343e-13
+---

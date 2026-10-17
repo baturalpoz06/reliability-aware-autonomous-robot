@@ -1,0 +1,10 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+  32970   32260 Ssl  do_epoll_wait                          00:11 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro
+  33033   32970 Sl   hrtimer_nanosleep                      00:10 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_9aog_3mh --params-file /tmp/launch_params_kgvzct1x -r docking_server:cmd_vel:=cmd_vel_nav
+
+== pid 33033: /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_9aog_3mh --params-file /tmp/launch_params_kgvzct1x -r docking_server:cmd_vel:=cmd_vel_nav 
+thread states: {'S hrtimer_nanosleep': 1, 'S unix_stream_read_generic': 1, 'S futex_wait_queue': 2}
+
+==== gdb pid 33033
+ptrace: No such process.
+

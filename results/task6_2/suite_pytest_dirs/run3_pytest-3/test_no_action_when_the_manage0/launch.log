@@ -1,0 +1,3 @@
+[lifecycle_manager-18] [INFO] [1792226572.787147] [lifecycle_manager_navigation]: Managed nodes are active
+[lifecycle_manager-18] [INFO] [1792226577.787147] [lifecycle_manager_navigation]: Resetting managed nodes...
+[lifecycle_manager-18] [INFO] [1792226577.787147] [lifecycle_manager_navigation]: [34m[1mActivating amcl[0m[0m

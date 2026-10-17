@@ -13,6 +13,9 @@ setup(
         ('share/' + package_name, ['package.xml']),
         ('share/' + package_name + '/launch', glob('launch/*.launch.py')),
         ('share/' + package_name + '/models', glob('models/*.sdf.xacro')),
+        ('share/' + package_name + '/maps', glob('maps/*')),
+        ('share/' + package_name + '/params', glob('params/*.yaml')),
+        ('share/' + package_name + '/config', glob('config/*.xml')),
     ],
     install_requires=['setuptools'],
     zip_safe=True,
@@ -27,6 +30,8 @@ setup(
             'rar_move = rar_sim_bringup.manual_motion:main',
             'rar_baseline_experiments = rar_sim_bringup.baseline_experiments:main',
             'rar_wheelsep_ab = rar_sim_bringup.wheel_separation_ab:main',
+            'rar_nav2_experiment = rar_sim_bringup.nav2_experiment:main',
+            'rar_watchdog_experiment = rar_sim_bringup.watchdog_experiment:main',
         ],
     },
 )

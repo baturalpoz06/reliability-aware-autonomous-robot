@@ -17,7 +17,7 @@ not implemented.
 | ROS 2 | Jazzy (`ros-jazzy-desktop` 0.11.0), RMW `rmw_fastrtps_cpp` 8.4.4 |
 | Gazebo | Harmonic via `ros-jazzy-gz-sim-vendor` 0.0.13 (`gz sim --versions`: 8.15.0) |
 | ros_gz | 1.0.24 (`ros_gz_bridge`, `ros_gz_sim`) |
-| Nav2 | 1.3.13 (installed, **not launched**) |
+| Nav2 | 1.3.13 (not launched in Tasks 1-5; first launched in Task 6, see `docs/NAV2_BRINGUP.md`) |
 | Robot model source | `nav2_minimal_tb3_sim` 1.0.1 |
 | Tools | Python 3.12.3, colcon-core 0.21.3, pytest 7.4.4, cmake 3.28.3, rosdep 0.27.0 |
 | Rendering | `glxinfo` reports llvmpipe (software, "Accelerated: no"); the GL device used by the gz server was not identified |
@@ -49,10 +49,11 @@ which publishes model and link poses on `/world/default/dynamic_pose/info`; no G
 ## Manual Motion (simulation convenience, not a safety mechanism)
 
 `rar_move` publishes one bounded `geometry_msgs/msg/Twist` command on `/cmd_vel` and sends zero velocity when it ends (normal
-end, SIGINT, SIGTERM, SIGHUP, guard expiry or an exception after commanding started). It does not detect obstacles, and the
-Gazebo DiffDrive plugin keeps executing the last command until another arrives, so the zero command at exit matters.
-**If the helper is SIGKILLed, or the machine dies, no zero is sent and the robot keeps moving: there is no watchdog.**
-This is not a real-world safety mechanism.
+end, SIGINT, SIGTERM, SIGHUP, guard expiry or an exception after commanding started). It does not detect obstacles.
+The Gazebo DiffDrive plugin itself keeps executing the last command until another arrives. **If the helper is SIGKILLed no
+zero is sent**: up to Task 6 the robot then kept moving; since Task 6.1 the default model's actuator-side watchdog applies
+zero after 0.25 s of simulation time without a command (`docs/CMD_WATCHDOG.md`). With the no-watchdog models
+(`…_imu_sep288`, `…_imu_fixed`, upstream) the robot keeps moving. This is not a real-world safety mechanism.
 
 ```bash
 # Terminal 1: launch (above). Terminal 2, with the same ROS_DOMAIN_ID:
@@ -71,7 +72,14 @@ Limits: |linear| ≤ 0.2 m/s, |angular| ≤ 1.0 rad/s, duration 0.1-10 s of `/cl
 4 × duration + 5 s applies). Out-of-range values are rejected (exit 2), not clamped. The helper exits with 3 if no `/clock`
 arrives within 10 s, with 4 if another node already publishes `/cmd_vel` (single command owner, checked once at start, so a
 publisher that is not yet discovered can be missed; override with `--allow-other-publishers`), with 5 if the guard expires,
-and with 130 after SIGINT/SIGTERM/SIGHUP. Exits 2, 3 and 4 publish **nothing**. After commanding started, five zero commands
+and with 130 after SIGINT/SIGTERM/SIGHUP. Since Task 6 it first waits (≤ 2 s) until its publisher has matched every
+`/cmd_vel` subscriber known in the graph and exits with 6 if none matched (motion requests only; `--stop` warns and sends
+anyway), and after the zeros it waits (≤ 2 s) until every RELIABLE subscriber acknowledged them: without this, under Nav2
+load, `--stop` reported success while the bridge never received the zeros (`docs/NAV2_BRINGUP.md`); an unconfirmed `--stop`
+now exits 7. Since Task 6.1 `--stop` exits 0 only if, in addition, wheel odometry (`/odom` twist, computed by DiffDrive from
+wheel joint motion) shows the robot stationary for 0.5 s of simulation time within 3 s; otherwise it exits 8 (e.g. another
+publisher overrides the zero). It warns, but does not refuse, when another `/cmd_vel` publisher exists. Without `/clock`
+(e.g. the bridge is down) it still sends zeros and exits 3. Results: `docs/CMD_WATCHDOG.md` §6. Exits 2, 3, 4 and 6 publish **nothing**. After commanding started, five zero commands
 are sent on every path (further signals are ignored while zeroing; the handler only sets a flag, because raising from a signal
 handler inside an rclpy callback was observed to turn an interrupt into exit 1). An explicit `--stop` always sends zeros, even
 when another node owns `/cmd_vel`. It adds no GUI and no teleoperation framework. The first `ros2 topic echo --once /odom` right after
@@ -372,7 +380,8 @@ of a SIGKILLed runner in `results/task4/orphan_check.txt`); and a `pgrep` for th
   ≤ 0.1 m/s; it is not a general proof. `rest_drift` is exactly 0 where Gazebo published no pose update, and
   `stays_stopped_after_release` is weak because the robot is already at rest. `settle_time`'s end-of-window sentinel could mask
   only a stalled ground-truth stream; the wheel-derived odometry twist check is a partial mitigation.
-- The pre-registration order of `criteria.TOL4` cannot be verified (the tree is not under version control). The IMU-convention
+- The pre-registration order of `criteria.TOL4` cannot be verified (the tree was not under version control at the time;
+  Git was initialized only in Task 5.8, which does not establish earlier dates). The IMU-convention
   gate was tightened after review: results stored for spawn yaw 0 carry the label `world`, which means ambiguous (spawn yaw 0).
 - Software rendering only. The GPU path, GUI, RViz, the camera pipeline and Nav2 were not exercised.
 
@@ -381,7 +390,7 @@ of a SIGKILLed runner in `results/task4/orphan_check.txt`); and a `pgrep` for th
 Week 1 acceptance ("the simulation launches consistently, the robot can be controlled, and its sensor measurements are
 observable and valid") is met for the headless baseline in the conditions above **with documented limitations**: the pre-registered scan-lag bound is not met
 (2 / 12) and odometry covariance is zero (see `docs/WEEK1_ACCEPTANCE.md` §4). Open items:
-- Nav2 has never been launched; autonomous navigation is not implemented.
+- Nav2 had never been launched by the end of Task 5; Task 6 brought it up (`docs/NAV2_BRINGUP.md`).
 - The wheel-separation bias is resolved (Task 5). Zero odometry covariance and the SDF/URDF height inconsistencies are
   characterised but not resolved; classification and ordering in `docs/WEEK1_ACCEPTANCE.md`.
 - No evidence yet on repeatability under load or with the GUI/GPU path.

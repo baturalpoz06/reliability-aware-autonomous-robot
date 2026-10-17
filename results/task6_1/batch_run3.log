@@ -1,0 +1,112 @@
+=== 11:04:30 --mode plant --run-id wd_plant_01 --domain-id 180
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=wd_plant_01 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_plant_01.json
+=== 11:06:02 --mode plant --run-id wd_plant_02 --domain-id 180
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=wd_plant_02 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_plant_02.json
+=== 11:07:29 --mode plant --run-id wd_plant_03 --domain-id 180
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=wd_plant_03 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_plant_03.json
+=== 11:08:58 --mode plant --run-id wd_plant_04 --domain-id 180
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=wd_plant_04 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_plant_04.json
+=== 11:10:25 --mode plant --run-id wd_plant_05 --domain-id 180
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=wd_plant_05 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_plant_05.json
+=== 11:11:54 --mode control --run-id wd_control_01 --domain-id 181
+PASS fwd_no_watchdog          C2   no actuator-topic zero (no watchdog present)         null
+run=wd_control_01 mode=control model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_control_01.json
+=== 11:12:11 --mode control --run-id wd_control_02 --domain-id 181
+PASS fwd_no_watchdog          C2   no actuator-topic zero (no watchdog present)         null
+run=wd_control_02 mode=control model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_control_02.json
+=== 11:12:32 --mode smoother --run-id wd_smoother_01 --domain-id 182
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_smoother_01 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_smoother_01.json
+=== 11:13:18 --mode smoother --run-id wd_smoother_02 --domain-id 182
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_smoother_02 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_smoother_02.json
+=== 11:14:05 --mode smoother --run-id wd_smoother_03 --domain-id 182
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_smoother_03 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_smoother_03.json
+=== 11:14:54 --mode smoother --run-id wd_smoother_04 --domain-id 182
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_smoother_04 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_smoother_04.json
+=== 11:15:41 --mode smoother --run-id wd_smoother_05 --domain-id 182
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_smoother_05 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_smoother_05.json
+=== 11:16:28 --mode chain --run-id wd_chain_01 --domain-id 183
+PASS collision_monitor_kill   O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_chain_01 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_chain_01.json
+=== 11:17:28 --mode chain --run-id wd_chain_02 --domain-id 183
+PASS run                      O3   watchdog plugin loaded iff the model has it          true
+run=wd_chain_02 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=RuntimeError('not ready within 120 s')
+-> results/task6_1/wd_chain_02.json
+=== 11:19:54 --mode chain --run-id wd_chain_03 --domain-id 183
+PASS collision_monitor_kill   O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_chain_03 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_chain_03.json
+=== 11:20:55 --mode chain --run-id wd_chain_04 --domain-id 183
+PASS collision_monitor_kill   O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_chain_04 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_chain_04.json
+=== 11:21:52 --mode chain --run-id wd_chain_05 --domain-id 183
+PASS collision_monitor_kill   O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_chain_05 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_chain_05.json
+=== 11:22:51 goal 01
+PASS N3        drive input zero after the result, no later non-zero [[26.817, 0.0, 0.0, 'repeat'], 0]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task6_1/wd_goal_01.json
+=== 11:23:31 goal 02
+PASS N3        drive input zero after the result, no later non-zero [[27.321, 0.0, 0.0, 'repeat'], 0]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task6_1/wd_goal_02.json
+=== 11:24:11 goal 03
+PASS N3        drive input zero after the result, no later non-zero [[26.991, 0.0, 0.0, 'repeat'], 0]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task6_1/wd_goal_03.json
+=== 11:24:51 --mode stop --variant plant --delays 0.0,1.0 --run-id wd_stop_plant_01 --domain-id 185
+PASS stop_plant_1             X4   success reported only after the robot was still      [21.918, 22.509]
+run=wd_stop_plant_01 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_stop_plant_01.json
+=== 11:25:25 --mode stop --variant plant --delays 0.3,2.0 --run-id wd_stop_plant_02 --domain-id 185
+PASS stop_plant_1             X4   success reported only after the robot was still      [18.927, 19.521]
+run=wd_stop_plant_02 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_stop_plant_02.json
+=== 11:25:56 --mode stop --variant plant --delays 0.0,3.0 --run-id wd_stop_plant_03 --domain-id 185
+PASS stop_plant_1             X4   success reported only after the robot was still      [18.948, 19.56]
+run=wd_stop_plant_03 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_stop_plant_03.json
+=== 11:26:27 --mode stop --variant nav2 --delays 1.0 --run-id wd_stop_nav2_01 --domain-id 186
+PASS stop_nav2_0              X4   success reported only after the robot was still      [15.978, 16.608]
+run=wd_stop_nav2_01 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_stop_nav2_01.json
+=== 11:27:06 --mode stop --variant nav2 --delays 4.0 --run-id wd_stop_nav2_02 --domain-id 186
+PASS stop_nav2_0              X4   success reported only after the robot was still      [18.819, 19.443]
+run=wd_stop_nav2_02 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_stop_nav2_02.json
+=== 11:27:48 --mode stop --variant competing --run-id wd_stop_competing_01 --domain-id 187
+PASS stop_competing_0         X7   robot really not stopped (so a non-zero exit is corr [0.00449069686472874, 0.500000000068143]
+run=wd_stop_competing_01 mode=stop model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_stop_competing_01.json
+=== 11:28:18 --mode stop --variant no_bridge --run-id wd_stop_no_bridge_01 --domain-id 187
+PASS stop_no_bridge_0         X7   robot really not stopped (so a non-zero exit is corr [0.004490697203301437, 0.5000000000681966]
+run=wd_stop_no_bridge_01 mode=stop model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_1/wd_stop_no_bridge_01.json
+=== batch done 11:28:46

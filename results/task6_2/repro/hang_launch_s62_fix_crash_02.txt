@@ -1,0 +1,257 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+  21350   20794 Ssl  do_epoll_wait                          00:31 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro
+  21362   21350 Sl   futex_wait_queue                       00:30 gz sim -r -s -v3 /tmp/rar_world_9p8kz_j8.sdf
+
+== pid 21362: gz sim -r -s -v3 /tmp/rar_world_9p8kz_j8.sdf                                             
+thread states: {'S futex_wait_queue': 8, 'S do_epoll_wait': 2, 'S do_sys_poll': 3}
+
+==== gdb pid 21362
+[New LWP 21868]
+[New LWP 21687]
+[New LWP 21686]
+[New LWP 21685]
+[New LWP 21684]
+[New LWP 21683]
+[New LWP 21638]
+[New LWP 21637]
+[New LWP 21636]
+[New LWP 21635]
+[New LWP 21633]
+[New LWP 21632]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/enc/encdb.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/enc/trans/transdb.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/monitor.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/psych.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/stringio.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/fiddle.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/cgi/escape.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/strscan.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/erb/escape.so
+
+warning: could not find '.gnu_debugaltlink' file for /usr/lib/x86_64-linux-gnu/ruby/3.2.0/pathname.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libQt5Gui.so.5
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libglib-2.0.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libQt5Network.so.5
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/liblber.so.2
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libbrotlidec.so.1
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libjxrglue.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libraw.so.23
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libOpenEXR-3_1.so.30
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libIex-3_1.so.30
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libbrotlicommon.so.1
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libjpegxr.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libIlmThread-3_1.so.30
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libfyba.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libogdi.so.4.1
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libmfhdfalt.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libnss3.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libsmime3.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libplc4.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libfyut.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libfygm.so.0
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libnssutil3.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libplds4.so
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libLinearMath.so.3.24
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libBulletCollision.so.3.24
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/liboctomap.so.1.9
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/liboctomath.so.1.9
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/libtinfo.so.6
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x000072a606898e51 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=21868, futex_word=0x72a51bfff990) at ./nptl/futex-internal.c:57
+
+warning: 57	./nptl/futex-internal.c: No such file or directory
+
+Thread 13 (Thread 0x72a5f8ade6c0 (LWP 21632) "ZMQbg/Reaper"):
+#0  0x000072a60692a2d2 in epoll_wait (epfd=8, events=0x72a5f8add120, maxevents=256, timeout=-1) at ../sysdeps/unix/sysv/linux/epoll_wait.c:30
+#1  0x000072a60059505b in ?? () from /lib/x86_64-linux-gnu/libzmq.so.5
+#2  0x000072a6005c1d79 in ?? () from /lib/x86_64-linux-gnu/libzmq.so.5
+#3  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#4  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 12 (Thread 0x72a5f82dd6c0 (LWP 21633) "ZMQbg/IO/0"):
+#0  0x000072a60692a2d2 in epoll_wait (epfd=10, events=0x72a5f82dc120, maxevents=256, timeout=64) at ../sysdeps/unix/sysv/linux/epoll_wait.c:30
+#1  0x000072a60059505b in ?? () from /lib/x86_64-linux-gnu/libzmq.so.5
+#2  0x000072a6005c1d79 in ?? () from /lib/x86_64-linux-gnu/libzmq.so.5
+#3  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#4  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 11 (Thread 0x72a5f7adc6c0 (LWP 21635) "ruby"):
+#0  0x000072a60691b79d in __GI___poll (fds=0x72a5f7adbd80, nfds=3, timeout=250) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x000072a6005cd2e3 in zmq_poll () from /lib/x86_64-linux-gnu/libzmq.so.5
+#2  0x000072a60145dd89 in gz::transport::v13::NodeShared::RunReceptionTask() () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#3  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#4  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#5  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x72a5f72db6c0 (LWP 21636) "ruby"):
+#0  0x000072a60691b79d in __GI___poll (fds=0x72a5f72dad70, nfds=1, timeout=99) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x000072a6005cd2e3 in zmq_poll () from /lib/x86_64-linux-gnu/libzmq.so.5
+#2  0x000072a60143e64b in gz::transport::v13::pollSockets(std::vector<int, std::allocator<int> > const&, int) () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#3  0x000072a6014686aa in gz::transport::v13::Discovery<gz::transport::v13::MessagePublisher>::RecvMessages() () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#4  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#6  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x72a5f6ada6c0 (LWP 21637) "ruby"):
+#0  0x000072a60691b79d in __GI___poll (fds=0x72a5f6ad9d70, nfds=1, timeout=99) at ../sysdeps/unix/sysv/linux/poll.c:29
+#1  0x000072a6005cd2e3 in zmq_poll () from /lib/x86_64-linux-gnu/libzmq.so.5
+#2  0x000072a60143e64b in gz::transport::v13::pollSockets(std::vector<int, std::allocator<int> > const&, int) () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#3  0x000072a6014634ba in gz::transport::v13::Discovery<gz::transport::v13::ServicePublisher>::RecvMessages() () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#4  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#6  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x72a5f62d96c0 (LWP 21638) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=29350, cancel=true, abstime=0x72a5f62d8e30, op=393, expected=0, futex_word=0x5cfdf3a41160) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29350, abstime=0x72a5f62d8e30, clockid=29349, expected=0, futex_word=0x5cfdf3a41160) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf3a41160, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x72a5f62d8e30, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689bd6e in __pthread_cond_wait_common (abstime=0x72a5f62d8e30, clockid=0, mutex=0x5cfdf3a410f8, cond=0x5cfdf3a41138) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_timedwait64 (cond=0x5cfdf3a41138, mutex=0x5cfdf3a410f8, abstime=0x72a5f62d8e30) at ./nptl/pthread_cond_wait.c:652
+#5  0x000072a601466897 in gz::transport::v13::NodeSharedPrivate::PublishThread() () from /opt/ros/jazzy/opt/gz_transport_vendor/lib/libgz-transport13.so.13
+#6  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#7  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x72a5dd3fc6c0 (LWP 21683) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=29350, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29350, abstime=0x0, clockid=0, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf923d654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5cfdf923d600, cond=0x5cfdf923d628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5cfdf923d628, mutex=0x5cfdf923d600) at ./nptl/pthread_cond_wait.c:627
+#5  0x000072a600ecb1e7 in gz::sim::v8::Barrier::Wait() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f63130 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x72a5ddbfd6c0 (LWP 21684) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=-1902786579, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=-1902786579, abstime=0x0, clockid=0, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf923d654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5cfdf923d600, cond=0x5cfdf923d628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5cfdf923d628, mutex=0x5cfdf923d600) at ./nptl/pthread_cond_wait.c:627
+#5  0x000072a600ecb1e7 in gz::sim::v8::Barrier::Wait() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f63130 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x72a5de3fe6c0 (LWP 21685) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf923d654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5cfdf923d600, cond=0x5cfdf923d628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5cfdf923d628, mutex=0x5cfdf923d600) at ./nptl/pthread_cond_wait.c:627
+#5  0x000072a600ecb1e7 in gz::sim::v8::Barrier::Wait() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f63130 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x72a5cffff6c0 (LWP 21686) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=1063818100, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1063818100, abstime=0x0, clockid=0, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf923d654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5cfdf923d600, cond=0x5cfdf923d628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5cfdf923d628, mutex=0x5cfdf923d600) at ./nptl/pthread_cond_wait.c:627
+#5  0x000072a600ecb1e7 in gz::sim::v8::Barrier::Wait() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f63130 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x72a5cf7fe6c0 (LWP 21687) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=29349, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=29349, abstime=0x0, clockid=0, expected=0, futex_word=0x5cfdf923d654) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5cfdf923d654, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x000072a60689b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5cfdf923d600, cond=0x5cfdf923d628) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5cfdf923d628, mutex=0x5cfdf923d600) at ./nptl/pthread_cond_wait.c:627
+#5  0x000072a600ecb1e7 in gz::sim::v8::Barrier::Wait() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f63130 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x72a51bfff6c0 (LWP 21868) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=21662, futex_word=0x72a5debff990) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=128, abstime=0x0, clockid=0, expected=21662, futex_word=0x72a5debff990) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x72a5debff990, expected=21662, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=128) at ./nptl/futex-internal.c:139
+#3  0x000072a60689e883 in __pthread_clockjoin_ex (threadid=126056732292800, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x000072a601eece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000072a5e42e328c in gz::sim::v8::systems::SensorsPrivate::Stop() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/libgz-sim-sensors-system.so
+#6  0x000072a600f6aa99 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a600f608f1 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#8  0x000072a601eecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#9  0x000072a60689cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#10 0x000072a606929ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x72a60703a2c0 (LWP 21362) "ruby"):
+#0  0x000072a606898e51 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=21868, futex_word=0x72a51bfff990) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=128, abstime=0x0, clockid=0, expected=21868, futex_word=0x72a51bfff990) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x72a51bfff990, expected=21868, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=128) at ./nptl/futex-internal.c:139
+#3  0x000072a60689e883 in __pthread_clockjoin_ex (threadid=126053464929984, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x000072a601eece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x000072a600f5f6e5 in ?? () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#6  0x000072a600f50a4a in gz::sim::v8::Server::~Server() () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8.so.8
+#7  0x000072a6015a5618 in runServer () from /opt/ros/jazzy/opt/gz_sim_vendor/lib/libgz-sim8-gz.so.8.15.0
+#8  0x000072a6020ebb16 in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#9  0x000072a6020e83ef in ?? () from /lib/x86_64-linux-gnu/libffi.so.8
+#10 0x000072a6020eb0be in ffi_call () from /lib/x86_64-linux-gnu/libffi.so.8
+#11 0x000072a6021f743c in ?? () from /usr/lib/x86_64-linux-gnu/ruby/3.2.0/fiddle.so
+#12 0x000072a606e1637c in rb_nogvl () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#13 0x000072a6021f7b14 in ?? () from /usr/lib/x86_64-linux-gnu/ruby/3.2.0/fiddle.so
+#14 0x000072a606e4d930 in ?? () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#15 0x000072a606e5013f in ?? () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#16 0x000072a606e5462c in ?? () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#17 0x000072a606e57b4a in rb_vm_exec () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#18 0x000072a606cb4e2c in ?? () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#19 0x000072a606cb9153 in ruby_run_node () from /lib/x86_64-linux-gnu/libruby-3.2.so.3.2
+#20 0x00005cfdef07e187 in ?? ()
+#21 0x000072a60682a1ca in __libc_start_call_main (main=main@entry=0x5cfdef07e120, argc=argc@entry=7, argv=argv@entry=0x7ffdebd66668) at ../sysdeps/nptl/libc_start_call_main.h:58
+#22 0x000072a60682a28b in __libc_start_main_impl (main=0x5cfdef07e120, argc=7, argv=0x7ffdebd66668, init=<optimized out>, fini=<optimized out>, rtld_fini=<optimized out>, stack_end=0x7ffdebd66658) at ../csu/libc-start.c:360
+#23 0x00005cfdef07e1d5 in _start ()
+[Inferior 1 (process 21362) detached]
+

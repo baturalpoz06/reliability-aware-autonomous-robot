@@ -1,0 +1,201 @@
+{
+ "run_id": "s62_fix2_crash_07",
+ "mode": "nav2",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "crash": "velocity_smoother",
+ "cmd": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "domain_id": 197,
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "67e8510d47408b0c291ba8f5def548f1adf6457c0f489e5aab2c361651518ea3",
+  "src_files": 45,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "ld_preload": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/tools/ptrace_any.so",
+ "loadavg_start": "1.38 1.47 1.26 1/637 28144",
+ "udp_start": {
+  "InDatagrams": 1277773,
+  "NoPorts": 195241,
+  "InErrors": 4286,
+  "OutDatagrams": 1425654,
+  "RcvbufErrors": 4286,
+  "SndbufErrors": 0,
+  "InCsumErrors": 0,
+  "IgnoredMulti": 12,
+  "MemErrors": 0
+ },
+ "ready_s": 8.418973683000331,
+ "udp_at_ready": {
+  "InDatagrams": 27912,
+  "NoPorts": 2180,
+  "InErrors": 181,
+  "OutDatagrams": 29647,
+  "RcvbufErrors": 181
+ },
+ "udp_socket_drops_at_ready": {
+  "meta_unicast": 181
+ },
+ "killed": [
+  "28214"
+ ],
+ "t_kill": 11.436895475000256,
+ "manager_cleanup": {
+  "manager": "lifecycle_manager_navigation",
+  "killed_node": "velocity_smoother",
+  "last_transition": "[lifecycle_manager-18] [INFO] [1792224606.065337671] [lifecycle_manager_navigation]: Deactivating velocity_smoother",
+  "deadlock": true,
+  "pid": 28222
+ },
+ "t_sigint": 19.453647688000274,
+ "stop_result": "sigint",
+ "stop_wall_s": 3.221903430999646,
+ "gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.6
+ },
+ "change_state_drops": [],
+ "managers_active": 2,
+ "last_manager_transition": [
+  "[lifecycle_manager-18] [INFO] [1792224595.168121713] [lifecycle_manager_navigation]: Activating waypoint_follower",
+  "[lifecycle_manager-18] [INFO] [1792224595.287698750] [lifecycle_manager_navigation]: Activating docking_server"
+ ],
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 15,
+  "died": [
+   {
+    "pid": 28214,
+    "code": -9,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 28222,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   },
+   {
+    "pid": 28167,
+    "code": -2,
+    "exe": "map_server"
+   }
+  ],
+  "died_sigint": 1,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": false
+ },
+ "escalations": [],
+ "leftovers": [],
+ "stray_worlds": [],
+ "udp_total": {
+  "InDatagrams": 40203,
+  "NoPorts": 7160,
+  "InErrors": 181,
+  "OutDatagrams": 45979,
+  "RcvbufErrors": 181
+ },
+ "loadavg_samples": [
+  [
+   0.0,
+   "1.38"
+  ],
+  [
+   1.0,
+   "1.38"
+  ],
+  [
+   2.0,
+   "4.87"
+  ],
+  [
+   3.0,
+   "4.87"
+  ],
+  [
+   4.0,
+   "4.87"
+  ],
+  [
+   5.0,
+   "4.87"
+  ],
+  [
+   6.0,
+   "4.87"
+  ],
+  [
+   7.0,
+   "4.56"
+  ],
+  [
+   8.0,
+   "4.56"
+  ],
+  [
+   9.0,
+   "4.56"
+  ],
+  [
+   10.0,
+   "4.56"
+  ],
+  [
+   11.0,
+   "4.56"
+  ],
+  [
+   12.0,
+   "4.36"
+  ],
+  [
+   13.0,
+   "4.36"
+  ],
+  [
+   14.0,
+   "4.36"
+  ],
+  [
+   15.0,
+   "4.36"
+  ],
+  [
+   16.0,
+   "4.36"
+  ],
+  [
+   17.0,
+   "4.49"
+  ],
+  [
+   18.0,
+   "4.49"
+  ],
+  [
+   19.0,
+   "4.49"
+  ],
+  [
+   20.0,
+   "4.49"
+  ],
+  [
+   21.0,
+   "4.49"
+  ],
+  [
+   22.0,
+   "4.45"
+  ]
+ ],
+ "hang_diag": null
+}

@@ -1,0 +1,24 @@
+=== 11:29:11 replacement run (Amendment 1)
+PASS run                      O2   gz routing: DiffDrive input published only by the Ga {"/cmd_vel": {"publishers": ["tcp://<private-ip>:40729"], "subscribers": ["tcp://172.22.
+PASS run                      O3   watchdog plugin loaded iff the model has it          true
+PASS nav_input_kill           Q1   plant moved at the command before the kill           [0.15000000000696503, 2.0084237856441844e-13]
+PASS nav_input_kill           Q2   kill -> zero reaches the actuator (smoother timeout  [0.8249999999999993, "input"]
+PASS nav_input_kill           Q3   GT still after zero and stays still                  0.060000000000002274
+PASS nav_input_kill           Q4   residual motion after kill (m, rad)                  [0.10328101049156457, 3.869664156218438e-09]
+PASS nav_input_kill           Q5   no non-zero actuator command after zero              0
+PASS nav_input_kill           Q6   no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS nav_input_kill           O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+PASS collision_monitor_kill   P1   plant moved at the command before the kill           [0.15000000000702793, 1.5498171191368418e-13]
+PASS collision_monitor_kill   P2   zero issued by watchdog timeout                      "timeout"
+PASS collision_monitor_kill   P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000244
+PASS collision_monitor_kill   P4   cross-check: t_zero - last input seen by observer    0.254999999999999
+PASS collision_monitor_kill   P5   kill -> zero actuation command                       0.24600000000000222
+PASS collision_monitor_kill   P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.17099999999999937
+PASS collision_monitor_kill   P7   GT still after zero and stays still to the end       0.21599999999999753
+PASS collision_monitor_kill   P8   residual motion after zero (m, rad)                  [0.01102501036497359, 3.819300401611347e-09]
+PASS collision_monitor_kill   P9   residual motion after kill (m, rad)                  [0.048825010365761055, 3.81926189627707e-09]
+PASS collision_monitor_kill   P10  no non-zero actuator command after zero              0
+PASS collision_monitor_kill   P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS collision_monitor_kill   O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=wd_chain_06 mode=chain model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_1/wd_chain_06.json

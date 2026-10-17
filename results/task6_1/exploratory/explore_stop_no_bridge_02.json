@@ -1,0 +1,329 @@
+{
+ "run_id": "explore_stop_no_bridge_02",
+ "mode": "stop",
+ "variant": "no_bridge",
+ "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+ "model_sha256": "b31469437d42751d12395df4aa81b2d5b2803843ce8799c617cf9f33fd9124df",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_imu_sep288.sdf.xacro"
+ ],
+ "started": "2026-10-16T10:57:06.266757",
+ "domain_id": 175,
+ "prereg_sha256": null,
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "c1fef15d5a6f866245e044bc204756300bd0ae53ba3eabac31eb8bffcf3ed409",
+  "watchdog_experiment.py": "98d01338d2ada4cc065f2dfb748b7e9f42d7d3c7fe3168b453184669892b1600",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "1.05 0.98 0.74 1/496 15510",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "stop_no_bridge_0",
+   "command": [
+    0.0,
+    0.5
+   ],
+   "delay": 0.0,
+   "competing": false,
+   "kill_bridge": true,
+   "nav2_kill_smoother": false,
+   "t_match": 3.348,
+   "t_first_input": 3.348,
+   "t_loss": 5.355,
+   "killed_pids": [
+    "15544"
+   ],
+   "graph_cmd_vel": {
+    "publishers": [],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   },
+   "t_stop_start": 5.385,
+   "t_stop_exit": 16.359,
+   "stop_exit": 3,
+   "stop_out": "rar_move: no /clock within 10 s; is the simulation running (same ROS_DOMAIN_ID)?\nrar_move: warning: no /clock, robot stop not verified",
+   "t_zero_at_drive_input": null,
+   "t_gt_still": null,
+   "gt_rate_at_exit": [
+    0.004490696746283515,
+    0.5000000000682494
+   ],
+   "gt_end_rate": [
+    0.004490697332009855,
+    0.5000000000681697
+   ],
+   "t_end": 19.365,
+   "source_exit": -9,
+   "checks": [
+    {
+     "id": "X6",
+     "name": "failure reported with exit 7",
+     "pass": false,
+     "value": 3,
+     "limit": 7,
+     "info": false
+    },
+    {
+     "id": "X7",
+     "name": "robot really not stopped (so a non-zero exit is correct)",
+     "pass": true,
+     "value": [
+      0.004490697332009855,
+      0.5000000000681697
+     ],
+     "limit": "moving",
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 4.429113196999879,
+ "ready_status": null,
+ "final_status": null,
+ "clock_wall": [
+  [
+   2475.718436527,
+   0.006
+  ],
+  [
+   2476.681056735,
+   0.009000000000000001
+  ],
+  [
+   2477.181925392,
+   0.35100000000000003
+  ],
+  [
+   2477.682692045,
+   0.8520000000000001
+  ],
+  [
+   2478.183795773,
+   1.353
+  ],
+  [
+   2478.684773983,
+   1.854
+  ],
+  [
+   2479.185847623,
+   2.355
+  ],
+  [
+   2479.686864872,
+   2.856
+  ],
+  [
+   2480.187690893,
+   3.357
+  ],
+  [
+   2480.688907126,
+   3.858
+  ],
+  [
+   2481.190100781,
+   4.359
+  ],
+  [
+   2481.690847045,
+   4.86
+  ],
+  [
+   2482.191685687,
+   5.361
+  ],
+  [
+   2482.692654677,
+   5.862
+  ],
+  [
+   2483.193729146,
+   6.363
+  ],
+  [
+   2483.694669976,
+   6.864
+  ],
+  [
+   2484.195758151,
+   7.365
+  ],
+  [
+   2484.696671507,
+   7.866
+  ],
+  [
+   2485.197643865,
+   8.367
+  ],
+  [
+   2485.69864988,
+   8.868
+  ],
+  [
+   2486.199775549,
+   9.369
+  ],
+  [
+   2486.700596283,
+   9.870000000000001
+  ],
+  [
+   2487.201645767,
+   10.371
+  ],
+  [
+   2487.702770108,
+   10.872
+  ],
+  [
+   2488.20384684,
+   11.373
+  ],
+  [
+   2488.704644916,
+   11.874
+  ],
+  [
+   2489.205691873,
+   12.375
+  ],
+  [
+   2489.70661375,
+   12.876
+  ],
+  [
+   2490.207631085,
+   13.377
+  ],
+  [
+   2490.70863712,
+   13.878
+  ],
+  [
+   2491.209640519,
+   14.379
+  ],
+  [
+   2491.710671808,
+   14.88
+  ],
+  [
+   2492.211795411,
+   15.381
+  ],
+  [
+   2492.71267603,
+   15.882
+  ],
+  [
+   2493.213626721,
+   16.383
+  ],
+  [
+   2493.714799439,
+   16.884
+  ],
+  [
+   2494.215631318,
+   17.385
+  ],
+  [
+   2494.716623012,
+   17.886
+  ],
+  [
+   2495.217643181,
+   18.387
+  ],
+  [
+   2495.718852047,
+   18.888
+  ]
+ ],
+ "stop_result": "sigint",
+ "stop_wall_s": 0.600796057000025,
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 3,
+  "died": [
+   {
+    "pid": 15544,
+    "code": -9,
+    "exe": "parameter_bridge"
+   }
+  ],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [
+   "parameter_bridge"
+  ],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [],
+ "run_checks": [
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": false,
+   "limit": false,
+   "info": false
+  }
+ ]
+}

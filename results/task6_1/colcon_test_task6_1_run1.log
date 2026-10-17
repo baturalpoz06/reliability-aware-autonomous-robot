@@ -1,0 +1,134 @@
+Starting >>> rar_gz_watchdog
+UpdateCTestConfiguration  from :/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/CTestConfiguration.ini
+Parse Config file:/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/CTestConfiguration.ini
+   Site: host
+   Build name: (empty)
+ Add coverage exclude regular expressions.
+Create new tag: 20261016-0830 - Experimental
+UpdateCTestConfiguration  from :/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/CTestConfiguration.ini
+Parse Config file:/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/CTestConfiguration.ini
+Test project /home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: test_command_watchdog
+
+1: Test command: /usr/bin/python3 "-u" "/opt/ros/jazzy/share/ament_cmake_test/cmake/run_test.py" "/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_results/rar_gz_watchdog/test_command_watchdog.gtest.xml" "--package-name" "rar_gz_watchdog" "--output-file" "/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/ament_cmake_gtest/test_command_watchdog.txt" "--command" "/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_command_watchdog" "--gtest_output=xml:/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_results/rar_gz_watchdog/test_command_watchdog.gtest.xml"
+1: Working Directory: /home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog
+1: Test timeout computed to be: 60
+1: -- run_test.py: invoking following command in '/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog':
+1:  - /home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_command_watchdog --gtest_output=xml:/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_results/rar_gz_watchdog/test_command_watchdog.gtest.xml
+1: Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+1: [==========] Running 11 tests from 1 test suite.
+1: [----------] Global test environment set-up.
+1: [----------] 11 tests from CommandWatchdog
+1: [ RUN      ] CommandWatchdog.RejectsNonPositiveConfiguration
+1: [       OK ] CommandWatchdog.RejectsNonPositiveConfiguration (0 ms)
+1: [ RUN      ] CommandWatchdog.FirstStepWithoutInputRequestsZero
+1: [       OK ] CommandWatchdog.FirstStepWithoutInputRequestsZero (0 ms)
+1: [ RUN      ] CommandWatchdog.ForwardsValidInputAndRefreshesDeadline
+1: [       OK ] CommandWatchdog.ForwardsValidInputAndRefreshesDeadline (0 ms)
+1: [ RUN      ] CommandWatchdog.TimesOutExactlyAtTheDeadlineAndOnlyOnce
+1: [       OK ] CommandWatchdog.TimesOutExactlyAtTheDeadlineAndOnlyOnce (0 ms)
+1: [ RUN      ] CommandWatchdog.RepeatsZeroWhileStaleAndNeverForwardsWithoutInput
+1: [       OK ] CommandWatchdog.RepeatsZeroWhileStaleAndNeverForwardsWithoutInput (0 ms)
+1: [ RUN      ] CommandWatchdog.ResumesAfterTimeoutWithFreshInput
+1: [       OK ] CommandWatchdog.ResumesAfterTimeoutWithFreshInput (0 ms)
+1: [ RUN      ] CommandWatchdog.InvalidInputRequestsZeroAndDoesNotRefreshDeadline
+1: [       OK ] CommandWatchdog.InvalidInputRequestsZeroAndDoesNotRefreshDeadline (0 ms)
+1: [ RUN      ] CommandWatchdog.ClockResetIsStaleImmediately
+1: [       OK ] CommandWatchdog.ClockResetIsStaleImmediately (0 ms)
+1: [ RUN      ] CommandWatchdog.ClockResetWithInputForwardsTheNewInput
+1: [       OK ] CommandWatchdog.ClockResetWithInputForwardsTheNewInput (0 ms)
+1: [ RUN      ] CommandWatchdog.PausedSimulationDoesNotAdvanceTheDeadline
+1: [       OK ] CommandWatchdog.PausedSimulationDoesNotAdvanceTheDeadline (0 ms)
+1: [ RUN      ] CommandWatchdog.LargeForwardJumpTimesOut
+1: [       OK ] CommandWatchdog.LargeForwardJumpTimesOut (0 ms)
+1: [----------] 11 tests from CommandWatchdog (1 ms total)
+1: 
+1: [----------] Global test environment tear-down
+1: [==========] 11 tests from 1 test suite ran. (1 ms total)
+1: [  PASSED  ] 11 tests.
+1: -- run_test.py: return code 0
+1: -- run_test.py: inject classname prefix into gtest result file '/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_results/rar_gz_watchdog/test_command_watchdog.gtest.xml'
+1: -- run_test.py: verify result file '/home/user/projects/reliability-aware-autonomous-robot/build/rar_gz_watchdog/test_results/rar_gz_watchdog/test_command_watchdog.gtest.xml'
+1/1 Test #1: test_command_watchdog ............   Passed    0.12 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+gtest    =   0.12 sec*proc (1 test)
+
+Total Test time (real) =   0.12 sec
+Finished <<< rar_gz_watchdog [0.37s]
+Starting >>> rar_sim_bringup
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-7.4.4, pluggy-1.4.0
+cachedir: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/.pytest_cache
+rootdir: /home/user/projects/reliability-aware-autonomous-robot/src/rar_sim_bringup
+configfile: setup.cfg
+plugins: ament-lint-0.17.5, ament-xmllint-0.17.5, ament-flake8-0.17.5, ament-copyright-0.17.5, launch-testing-ros-0.26.13, ament-pep257-0.17.5, launch-testing-3.4.12, typeguard-4.1.5, colcon-core-0.21.3
+collected 91 items
+
+test/test_baseline_regression.py ....                                    [  4%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_manual_motion_ownership.py ...                                 [  7%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_model_override.py ........                                     [ 16%]
+test/test_motion_geometry.py ................                            [ 34%]
+test/test_motion_stats.py .........                                      [ 43%]
+test/test_nav2_bringup.py .                                              [ 45%]
+[Processing: rar_sim_bringup]
+test/test_nav2_config.py .............                                   [ 59%]
+test/test_sim_process.py ....                                            [ 63%]
+[Processing: rar_sim_bringup]
+test/test_sim_smoke.py ........                                          [ 72%]
+test/test_watchdog_checks.py ............                                [ 85%]
+test/test_watchdog_sim.py ..                                             [ 87%]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+[Processing: rar_sim_bringup]
+test/test_wheel_separation_ab.py ..........                              [ 98%]
+
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+test/test_wheel_separation_regression.py .                               [100%]
+[Processing: rar_sim_bringup]
+- generated xml file: /home/user/projects/reliability-aware-autonomous-robot/build/rar_sim_bringup/pytest.xml -
+================== 91 passed, 3 warnings in 444.05s (0:07:24) ==================
+--- stderr: rar_sim_bringup
+
+=============================== warnings summary ===============================
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.ScalarMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: Type google.protobuf.pyext._message.MessageMapContainer uses PyType_Spec with a metaclass that has custom tp_new. This is deprecated and will no longer be allowed in Python 3.14.
+
+test/test_sim_smoke.py::test_1_simulation_startup
+  Warning: datetime.datetime.utcfromtimestamp() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.fromtimestamp(timestamp, datetime.UTC).
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+---
+Finished <<< rar_sim_bringup [6min 42s]
+
+Summary: 2 packages finished [6min 43s]
+  1 package had stderr output: rar_sim_bringup

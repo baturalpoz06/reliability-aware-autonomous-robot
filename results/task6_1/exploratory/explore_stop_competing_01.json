@@ -1,0 +1,417 @@
+{
+ "run_id": "explore_stop_competing_01",
+ "mode": "stop",
+ "variant": "competing",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "model_sha256": "3233f654d0b84f92dc7d56c54d2c2554539a5c484410a02ffc4ec32dc5ad6de9",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "started": "2026-10-16T10:55:27.955403",
+ "domain_id": 175,
+ "prereg_sha256": null,
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "c1fef15d5a6f866245e044bc204756300bd0ae53ba3eabac31eb8bffcf3ed409",
+  "watchdog_experiment.py": "98d01338d2ada4cc065f2dfb748b7e9f42d7d3c7fe3168b453184669892b1600",
+  "manual_motion.py": "3d246bf2a6f889f500e79e2da143e695d9579215b71fc851bb80beed6fc7d5b1"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "1.48 0.99 0.72 1/478 14664",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "stop_competing_0",
+   "command": [
+    0.0,
+    0.5
+   ],
+   "delay": 0.0,
+   "competing": true,
+   "kill_bridge": false,
+   "nav2_kill_smoother": false,
+   "t_match": 12.153,
+   "t_first_input": 12.855,
+   "t_loss": 14.856,
+   "graph_cmd_vel": {
+    "publishers": [
+     "rar_cmd_source_stop_competing_0"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   },
+   "t_stop_start": 14.856,
+   "t_stop_exit": 18.81,
+   "stop_exit": 8,
+   "stop_out": "rar_move: warning: zero velocity delivered but the robot was not confirmed stationary within 3.0 s (83 odometry messages)",
+   "t_zero_at_drive_input": 15.552,
+   "t_gt_still": null,
+   "gt_rate_at_exit": [
+    0.004490681202309987,
+    0.5000000000706143
+   ],
+   "gt_end_rate": [
+    0.004490695805124622,
+    0.5000000000682294
+   ],
+   "t_end": 21.816,
+   "source_exit": -9,
+   "checks": [
+    {
+     "id": "X5",
+     "name": "failure reported with exit 8",
+     "pass": true,
+     "value": 8,
+     "limit": 8,
+     "info": false
+    },
+    {
+     "id": "X7",
+     "name": "robot really not stopped (so a non-zero exit is correct)",
+     "pass": true,
+     "value": [
+      0.004490695805124622,
+      0.5000000000682294
+     ],
+     "limit": "moving",
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 4.454837024999961,
+ "ready_status": [
+  [
+   2.511,
+   "state=STALE t=2.511 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0"
+  ]
+ ],
+ "routing": {
+  "/cmd_vel": {
+   "publishers": [
+    "tcp://<private-ip>:35101"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:39993",
+    "tcp://<private-ip>:38703"
+   ]
+  },
+  "/cmd_vel_guarded": {
+   "publishers": [
+    "tcp://<private-ip>:39993"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:39993",
+    "tcp://<private-ip>:38703"
+   ]
+  },
+  "/cmd_vel_watchdog/status": {
+   "publishers": [
+    "tcp://<private-ip>:39993"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:38703"
+   ]
+  },
+  "ok": true
+ },
+ "run_checks": [
+  {
+   "id": "O2",
+   "name": "gz routing: DiffDrive input published only by the Gazebo server",
+   "pass": true,
+   "value": {
+    "/cmd_vel": {
+     "publishers": [
+      "tcp://<private-ip>:35101"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:39993",
+      "tcp://<private-ip>:38703"
+     ]
+    },
+    "/cmd_vel_guarded": {
+     "publishers": [
+      "tcp://<private-ip>:39993"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:39993",
+      "tcp://<private-ip>:38703"
+     ]
+    },
+    "/cmd_vel_watchdog/status": {
+     "publishers": [
+      "tcp://<private-ip>:39993"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:38703"
+     ]
+    },
+    "ok": true
+   },
+   "limit": "watchdog is the only publisher",
+   "info": false
+  },
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": true,
+   "limit": true,
+   "info": false
+  }
+ ],
+ "final_status": [
+  [
+   21.375,
+   "state=ACTIVE t=21.375 t_last_input=21.357000 timeout=0.25 inputs=176 timeouts=0 invalid=0 clock_resets=0"
+  ]
+ ],
+ "clock_wall": [
+  [
+   2388.129139505,
+   0.006
+  ],
+  [
+   2388.899422675,
+   0.009000000000000001
+  ],
+  [
+   2389.399687778,
+   0.36300000000000004
+  ],
+  [
+   2389.900716857,
+   0.8640000000000001
+  ],
+  [
+   2390.401667947,
+   1.365
+  ],
+  [
+   2390.902768544,
+   1.866
+  ],
+  [
+   2391.40372293,
+   2.367
+  ],
+  [
+   2391.90479154,
+   2.8680000000000003
+  ],
+  [
+   2392.405682055,
+   3.369
+  ],
+  [
+   2392.906668411,
+   3.87
+  ],
+  [
+   2393.407675594,
+   4.371
+  ],
+  [
+   2393.908677025,
+   4.872
+  ],
+  [
+   2394.409780252,
+   5.373
+  ],
+  [
+   2394.910724191,
+   5.874
+  ],
+  [
+   2395.411785273,
+   6.375
+  ],
+  [
+   2395.91280897,
+   6.876
+  ],
+  [
+   2396.413748557,
+   7.377
+  ],
+  [
+   2396.914658558,
+   7.878
+  ],
+  [
+   2397.415740368,
+   8.379
+  ],
+  [
+   2397.916783297,
+   8.88
+  ],
+  [
+   2398.4177176,
+   9.381
+  ],
+  [
+   2398.918723551,
+   9.882
+  ],
+  [
+   2399.419852573,
+   10.383
+  ],
+  [
+   2399.920707428,
+   10.884
+  ],
+  [
+   2400.421709969,
+   11.385
+  ],
+  [
+   2400.922717499,
+   11.886
+  ],
+  [
+   2401.423698328,
+   12.387
+  ],
+  [
+   2401.924681061,
+   12.888
+  ],
+  [
+   2402.425703513,
+   13.389
+  ],
+  [
+   2402.926674722,
+   13.89
+  ],
+  [
+   2403.427744078,
+   14.391
+  ],
+  [
+   2403.928700473,
+   14.892
+  ],
+  [
+   2404.429774609,
+   15.393
+  ],
+  [
+   2404.930748821,
+   15.894
+  ],
+  [
+   2405.431701283,
+   16.395
+  ],
+  [
+   2405.932656262,
+   16.896
+  ],
+  [
+   2406.433735241,
+   17.397
+  ],
+  [
+   2406.934741219,
+   17.898
+  ],
+  [
+   2407.435821902,
+   18.399
+  ],
+  [
+   2407.936704158,
+   18.9
+  ],
+  [
+   2408.437679459,
+   19.401
+  ],
+  [
+   2408.938756195,
+   19.902
+  ],
+  [
+   2409.439681561,
+   20.403
+  ],
+  [
+   2409.940721261,
+   20.904
+  ],
+  [
+   2410.441689251,
+   21.405
+  ]
+ ],
+ "stop_result": "sigint",
+ "stop_wall_s": 0.40068414200004554,
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 4,
+  "died": [],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [
+  "[gz-1] [Msg] [CmdVelWatchdog] /cmd_vel -> /cmd_vel_guarded, timeout 0.25 s (sim), zero repeat 0.1 s, status on /cmd_vel_watchdog/status"
+ ]
+}

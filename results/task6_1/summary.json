@@ -1,0 +1,2282 @@
+{
+ "runs": [
+  {
+   "run": "wd_chain_01",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_chain_02",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": "RuntimeError('not ready within 120 s')",
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_chain_03",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_chain_04",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_chain_05",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_chain_06",
+   "mode": "chain",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "4111f1837002e82c6ce9789febad862ddbeb474d4bf96b915883be01565f9e24"
+  },
+  {
+   "run": "wd_control_01",
+   "mode": "control",
+   "variant": null,
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_control_02",
+   "mode": "control",
+   "variant": null,
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_failclosed_invalid_01",
+   "mode": "failclosed",
+   "variant": "invalid_config",
+   "model": "rar_failclosed_vzpxlm2c.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "F3": true,
+    "O3": true
+   },
+   "prereg_sha256": "f442ad29e2ceafd497481450f61b9b047e514fc1dcb1df10364e233a76b72477"
+  },
+  {
+   "run": "wd_failclosed_missing_01",
+   "mode": "failclosed",
+   "variant": "missing_plugin",
+   "model": "rar_failclosed_5npr4nkj.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "F3": true,
+    "O3": true
+   },
+   "prereg_sha256": "f442ad29e2ceafd497481450f61b9b047e514fc1dcb1df10364e233a76b72477"
+  },
+  {
+   "run": "wd_goal_01",
+   "mode": "goal",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "stage": "goal",
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_goal_02",
+   "mode": "goal",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "stage": "goal",
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_goal_03",
+   "mode": "goal",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "stage": "goal",
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_goal_04",
+   "mode": "goal",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "stage": "goal",
+   "prereg_sha256": "f442ad29e2ceafd497481450f61b9b047e514fc1dcb1df10364e233a76b72477"
+  },
+  {
+   "run": "wd_plant_01",
+   "mode": "plant",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_plant_02",
+   "mode": "plant",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_plant_03",
+   "mode": "plant",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_plant_04",
+   "mode": "plant",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_plant_05",
+   "mode": "plant",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_smoother_01",
+   "mode": "smoother",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_smoother_02",
+   "mode": "smoother",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_smoother_03",
+   "mode": "smoother",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_smoother_04",
+   "mode": "smoother",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_smoother_05",
+   "mode": "smoother",
+   "variant": null,
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_competing_01",
+   "mode": "stop",
+   "variant": "competing",
+   "model": "turtlebot3_waffle_rar.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O2": true,
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_nav2_01",
+   "mode": "stop",
+   "variant": "nav2",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_nav2_02",
+   "mode": "stop",
+   "variant": "nav2",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": false,
+   "cleanup_ok": true,
+   "hang_lines": 2,
+   "unexpected_exits": [
+    [
+     "lifecycle_manager",
+     -9
+    ]
+   ],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_no_bridge_01",
+   "mode": "stop",
+   "variant": "no_bridge",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_plant_01",
+   "mode": "stop",
+   "variant": "plant",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_plant_02",
+   "mode": "stop",
+   "variant": "plant",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  },
+  {
+   "run": "wd_stop_plant_03",
+   "mode": "stop",
+   "variant": "plant",
+   "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+   "error": null,
+   "stop": "sigint",
+   "shutdown_ok": true,
+   "cleanup_ok": true,
+   "hang_lines": 0,
+   "unexpected_exits": [],
+   "run_checks": {
+    "O3": true
+   },
+   "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5"
+  }
+ ],
+ "trials": [
+  {
+   "run": "wd_chain_01",
+   "trial": "nav_input_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 7,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.791999999999998,
+   "reason": "input",
+   "detect": null,
+   "wheel_still_after_zero": -0.04199999999999804,
+   "gt_still_after_zero": 0.02400000000000091,
+   "residual_after_zero": [
+    0.0,
+    0.0
+   ],
+   "residual_after_kill": [
+    0.09383101049374022,
+    3.8691736969539146e-09
+   ],
+   "pre_kill": [
+    0.15000000000698613,
+    -1.0460233668330152e-13
+   ]
+  },
+  {
+   "run": "wd_chain_01",
+   "trial": "collision_monitor_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "collision_monitor",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24899999999999878,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.1739999999999995,
+   "gt_still_after_zero": 0.2220000000000013,
+   "residual_after_zero": [
+    0.012825010364927347,
+    3.819198208590591e-09
+   ],
+   "residual_after_kill": [
+    0.05062501036572325,
+    3.819192808374388e-09
+   ],
+   "pre_kill": [
+    0.15000000000705668,
+    2.428143466037818e-13
+   ]
+  },
+  {
+   "run": "wd_chain_03",
+   "trial": "nav_input_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 7,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.8309999999999995,
+   "reason": "input",
+   "detect": null,
+   "wheel_still_after_zero": -0.006000000000000227,
+   "gt_still_after_zero": 0.06299999999999883,
+   "residual_after_zero": [
+    3.000213604006317e-06,
+    7.883231015941381e-11
+   ],
+   "residual_after_kill": [
+    0.10238101049056061,
+    3.8690210784592225e-09
+   ],
+   "pre_kill": [
+    0.15000000000720876,
+    2.3302139984358193e-13
+   ]
+  },
+  {
+   "run": "wd_chain_03",
+   "trial": "collision_monitor_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "collision_monitor",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.22500000000000142,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.1739999999999995,
+   "gt_still_after_zero": 0.22500000000000142,
+   "residual_after_zero": [
+    0.012375010364561819,
+    3.81915723465587e-09
+   ],
+   "residual_after_kill": [
+    0.04477501036522978,
+    3.819153807718113e-09
+   ],
+   "pre_kill": [
+    0.15000000000684993,
+    3.2259319850062374e-13
+   ]
+  },
+  {
+   "run": "wd_chain_04",
+   "trial": "nav_input_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 7,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.8309999999999995,
+   "reason": "input",
+   "detect": null,
+   "wheel_still_after_zero": -0.006000000000000227,
+   "gt_still_after_zero": 0.06299999999999883,
+   "residual_after_zero": [
+    3.000213500311715e-06,
+    7.878679652365944e-11
+   ],
+   "residual_after_kill": [
+    0.10140601048881422,
+    3.868725293601129e-09
+   ],
+   "pre_kill": [
+    0.15000000000692085,
+    1.5014811391852185e-13
+   ]
+  },
+  {
+   "run": "wd_chain_04",
+   "trial": "collision_monitor_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "collision_monitor",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.26699999999999946,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.16799999999999926,
+   "gt_still_after_zero": 0.2190000000000012,
+   "residual_after_zero": [
+    0.013275010365331064,
+    3.81939683695529e-09
+   ],
+   "residual_after_kill": [
+    0.0510750103661101,
+    3.8193649144332775e-09
+   ],
+   "pre_kill": [
+    0.15000000000703376,
+    1.6462736458455178e-13
+   ]
+  },
+  {
+   "run": "wd_chain_05",
+   "trial": "nav_input_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 7,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.8340000000000032,
+   "reason": "input",
+   "detect": null,
+   "wheel_still_after_zero": -0.045000000000001705,
+   "gt_still_after_zero": 0.014999999999997016,
+   "residual_after_zero": [
+    0.0,
+    0.0
+   ],
+   "residual_after_kill": [
+    0.10088101049269828,
+    3.8683757979696514e-09
+   ],
+   "pre_kill": [
+    0.15000000000682664,
+    3.8183386755407845e-13
+   ]
+  },
+  {
+   "run": "wd_chain_05",
+   "trial": "collision_monitor_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "collision_monitor",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24899999999999878,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.17700000000000315,
+   "gt_still_after_zero": 0.2190000000000012,
+   "residual_after_zero": [
+    0.013275010365226703,
+    3.819278856782844e-09
+   ],
+   "residual_after_kill": [
+    0.048375010365937984,
+    3.819291246511641e-09
+   ],
+   "pre_kill": [
+    0.15000000000687597,
+    2.1503170795973807e-13
+   ]
+  },
+  {
+   "run": "wd_chain_06",
+   "trial": "nav_input_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 7,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.8249999999999993,
+   "reason": "input",
+   "detect": null,
+   "wheel_still_after_zero": -0.0030000000000001137,
+   "gt_still_after_zero": 0.060000000000002274,
+   "residual_after_zero": [
+    1.5000427175976226e-05,
+    1.5764592309735608e-10
+   ],
+   "residual_after_kill": [
+    0.10328101049156457,
+    3.869664156218438e-09
+   ],
+   "pre_kill": [
+    0.15000000000696503,
+    2.0084237856441844e-13
+   ]
+  },
+  {
+   "run": "wd_chain_06",
+   "trial": "collision_monitor_kill",
+   "cmd": [
+    0.15,
+    0.0
+   ],
+   "kill": "collision_monitor",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000222,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.17099999999999937,
+   "gt_still_after_zero": 0.21599999999999753,
+   "residual_after_zero": [
+    0.01102501036497359,
+    3.819300401611347e-09
+   ],
+   "residual_after_kill": [
+    0.048825010365761055,
+    3.81926189627707e-09
+   ],
+   "pre_kill": [
+    0.15000000000702793,
+    1.5498171191368418e-13
+   ]
+  },
+  {
+   "run": "wd_control_01",
+   "trial": "fwd_no_watchdog",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 2,
+   "failed": [],
+   "error": null,
+   "gt_end_rate": [
+    0.20000000000035723,
+    8.361655223839349e-13
+   ]
+  },
+  {
+   "run": "wd_control_02",
+   "trial": "fwd_no_watchdog",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 2,
+   "failed": [],
+   "error": null,
+   "gt_end_rate": [
+    0.2000000000003529,
+    8.287170989477522e-13
+   ]
+  },
+  {
+   "run": "wd_failclosed_invalid_01",
+   "trial": "failclosed_invalid_config",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": null,
+   "n_checks": 3,
+   "failed": [],
+   "error": null
+  },
+  {
+   "run": "wd_failclosed_missing_01",
+   "trial": "failclosed_missing_plugin",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": null,
+   "n_checks": 3,
+   "failed": [],
+   "error": null
+  },
+  {
+   "run": "wd_goal_01",
+   "trial": "goal",
+   "status": "SUCCEEDED",
+   "time_to_goal": 2.7510000000000012,
+   "final_gt_vs_goal": [
+    0.22043011005948315,
+    -0.0011235996516858165
+   ],
+   "actuator": {
+    "msgs_during_goal": 55,
+    "nonzero_during_goal": 54,
+    "timeouts_during_goal": 0,
+    "reasons_during_goal": [
+     "input",
+     "repeat"
+    ],
+    "last_cmd_after_result": [
+     26.817,
+     0.0,
+     0.0,
+     "repeat"
+    ],
+    "nonzero_after_quiet": 0
+   },
+   "n_checks": 33,
+   "failed": [],
+   "informational_failed": [
+    "S4_prereg",
+    "S7_prereg",
+    "G4_prereg"
+   ]
+  },
+  {
+   "run": "wd_goal_02",
+   "trial": "goal",
+   "status": "SUCCEEDED",
+   "time_to_goal": 2.7989999999999995,
+   "final_gt_vs_goal": [
+    0.2124460636275712,
+    -0.0020612284690752583
+   ],
+   "actuator": {
+    "msgs_during_goal": 55,
+    "nonzero_during_goal": 54,
+    "timeouts_during_goal": 0,
+    "reasons_during_goal": [
+     "input",
+     "repeat"
+    ],
+    "last_cmd_after_result": [
+     27.321,
+     0.0,
+     0.0,
+     "repeat"
+    ],
+    "nonzero_after_quiet": 0
+   },
+   "n_checks": 33,
+   "failed": [],
+   "informational_failed": [
+    "S4_prereg",
+    "S7_prereg",
+    "G4_prereg"
+   ]
+  },
+  {
+   "run": "wd_goal_03",
+   "trial": "goal",
+   "status": "SUCCEEDED",
+   "time_to_goal": 2.8469999999999978,
+   "final_gt_vs_goal": [
+    0.2178953435878707,
+    -0.0032994491895037064
+   ],
+   "actuator": {
+    "msgs_during_goal": 57,
+    "nonzero_during_goal": 56,
+    "timeouts_during_goal": 0,
+    "reasons_during_goal": [
+     "input",
+     "repeat"
+    ],
+    "last_cmd_after_result": [
+     26.991,
+     0.0,
+     0.0,
+     "repeat"
+    ],
+    "nonzero_after_quiet": 0
+   },
+   "n_checks": 33,
+   "failed": [],
+   "informational_failed": [
+    "S4_prereg",
+    "S7_prereg",
+    "G4_prereg"
+   ]
+  },
+  {
+   "run": "wd_goal_04",
+   "trial": "goal",
+   "status": "SUCCEEDED",
+   "time_to_goal": 2.6999999999999993,
+   "final_gt_vs_goal": [
+    0.21653906503224066,
+    -0.002393428073226106
+   ],
+   "actuator": {
+    "msgs_during_goal": 54,
+    "nonzero_during_goal": 53,
+    "max_input_gap_during_goal": 0.08099999999999952,
+    "timeouts_during_goal": 0,
+    "reasons_during_goal": [
+     "input",
+     "repeat"
+    ],
+    "last_cmd_after_result": [
+     26.352,
+     0.0,
+     0.0,
+     "repeat"
+    ],
+    "nonzero_after_quiet": 0
+   },
+   "n_checks": 33,
+   "failed": [],
+   "informational_failed": [
+    "S4_prereg",
+    "S7_prereg",
+    "G4_prereg"
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "fwd",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000021,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.22799999999999798,
+   "gt_still_after_zero": 0.2759999999999998,
+   "residual_after_zero": [
+    0.022101014026255052,
+    5.173796110321586e-09
+   ],
+   "residual_after_kill": [
+    0.06890101402714671,
+    5.17375461308144e-09
+   ],
+   "pre_kill": [
+    0.2000000000085717,
+    5.294497783337659e-13
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "rot_pos",
+   "cmd": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000222,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.495000000000001,
+   "gt_still_after_zero": 0.5970000000000013,
+   "residual_after_zero": [
+    0.006914423759828157,
+    0.2635031582083447
+   ],
+   "residual_after_kill": [
+    0.007101595972408663,
+    0.4975031582930758
+   ],
+   "pre_kill": [
+    0.008992407151862183,
+    1.0000000005103258
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "rot_neg",
+   "cmd": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24900000000000233,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.5009999999999977,
+   "gt_still_after_zero": 0.6030000000000015,
+   "residual_after_zero": [
+    0.007671814210563234,
+    0.2575031591746427
+   ],
+   "residual_after_kill": [
+    0.009260244285373857,
+    0.509503159233796
+   ],
+   "pre_kill": [
+    0.008976662895077188,
+    -1.000000000074864
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "resume",
+   "cmd": null,
+   "kill": null,
+   "n_checks": 1,
+   "failed": [],
+   "error": null,
+   "resume_delay": 0.29999999999999716
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "resume_first",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.240000000000002,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2640000000000029,
+   "gt_still_after_zero": 0.3299999999999983,
+   "residual_after_zero": [
+    0.0035237124224111907,
+    0.06775258042717258
+   ],
+   "residual_after_kill": [
+    0.003688742587541144,
+    0.1847525804679775
+   ],
+   "pre_kill": [
+    0.00449079682990988,
+    0.5000000003277161
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "resume_second",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24900000000000233,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.269999999999996,
+   "gt_still_after_zero": 0.3359999999999985,
+   "residual_after_zero": [
+    0.0035219926858354486,
+    0.06475258042770649
+   ],
+   "residual_after_kill": [
+    0.0037019583174693967,
+    0.19075258047187904
+   ],
+   "pre_kill": [
+    0.0044908169195201995,
+    0.500000000334673
+   ]
+  },
+  {
+   "run": "wd_plant_01",
+   "trial": "bridge_kill",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2400000000000091,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.22499999999999432,
+   "gt_still_after_zero": 0.27299999999999613,
+   "residual_after_zero": [
+    0.02270101402612446,
+    5.173915518241756e-09
+   ],
+   "residual_after_kill": [
+    0.06950101402702556,
+    5.17387510612366e-09
+   ],
+   "pre_kill": [
+    0.2000000000086661,
+    5.07530525542923e-13
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "fwd",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24599999999999866,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.2190000000000012,
+   "gt_still_after_zero": 0.26699999999999946,
+   "residual_after_zero": [
+    0.020301014026089692,
+    5.173917656949973e-09
+   ],
+   "residual_after_kill": [
+    0.07070101402705362,
+    5.173889406536016e-09
+   ],
+   "pre_kill": [
+    0.20000000000877244,
+    5.083049178521619e-13
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "rot_pos",
+   "cmd": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000222,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.5129999999999981,
+   "gt_still_after_zero": 0.5969999999999978,
+   "residual_after_zero": [
+    0.006914423751897422,
+    0.26350315820833753
+   ],
+   "residual_after_kill": [
+    0.007101595983720484,
+    0.4975031582930784
+   ],
+   "pre_kill": [
+    0.008992407104198736,
+    1.0000000005103429
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "rot_neg",
+   "cmd": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000021,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.5129999999999981,
+   "gt_still_after_zero": 0.5970000000000013,
+   "residual_after_zero": [
+    0.007700488974291688,
+    0.2635031591762053
+   ],
+   "residual_after_kill": [
+    0.009170273649923613,
+    0.4975031592313242
+   ],
+   "pre_kill": [
+    0.008976671307250036,
+    -1.000000000081633
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "resume",
+   "cmd": null,
+   "kill": null,
+   "n_checks": 1,
+   "failed": [],
+   "error": null,
+   "resume_delay": 0.29699999999999704
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "resume_first",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000021,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2669999999999959,
+   "gt_still_after_zero": 0.3329999999999984,
+   "residual_after_zero": [
+    0.0035227848514523233,
+    0.06625258042665871
+   ],
+   "residual_after_kill": [
+    0.00368554313789249,
+    0.18325258046717374
+   ],
+   "pre_kill": [
+    0.004490786942170713,
+    0.5000000003242947
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "resume_second",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24900000000000233,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2639999999999958,
+   "gt_still_after_zero": 0.3299999999999983,
+   "residual_after_zero": [
+    0.003523834574497699,
+    0.06775258042857657
+   ],
+   "residual_after_kill": [
+    0.0037086842066862543,
+    0.19375258047290345
+   ],
+   "pre_kill": [
+    0.004490803540384992,
+    0.5000000003300433
+   ]
+  },
+  {
+   "run": "wd_plant_02",
+   "trial": "bridge_kill",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.242999999999995,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.23099999999999454,
+   "gt_still_after_zero": 0.2609999999999957,
+   "residual_after_zero": [
+    0.021501014026254532,
+    5.173797168467331e-09
+   ],
+   "residual_after_kill": [
+    0.06830101402713983,
+    5.173750539100297e-09
+   ],
+   "pre_kill": [
+    0.2000000000085129,
+    5.510730026330464e-13
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "fwd",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2370000000000001,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.2220000000000013,
+   "gt_still_after_zero": 0.2699999999999996,
+   "residual_after_zero": [
+    0.019701014026079794,
+    5.1739225475623565e-09
+   ],
+   "residual_after_kill": [
+    0.07010101402703861,
+    5.173885339335372e-09
+   ],
+   "pre_kill": [
+    0.20000000000853818,
+    5.460420958403523e-13
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "rot_pos",
+   "cmd": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000222,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.5129999999999981,
+   "gt_still_after_zero": 0.5999999999999979,
+   "residual_after_zero": [
+    0.006912949371489704,
+    0.26050315820731673
+   ],
+   "residual_after_kill": [
+    0.007098339318728971,
+    0.49450315829188485
+   ],
+   "pre_kill": [
+    0.008992403166695957,
+    1.0000000005087357
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "rot_neg",
+   "cmd": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.242999999999995,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.5010000000000048,
+   "gt_still_after_zero": 0.6060000000000016,
+   "residual_after_zero": [
+    0.007657683512363168,
+    0.25450315917385335
+   ],
+   "residual_after_kill": [
+    0.009237651710903972,
+    0.5065031592331727
+   ],
+   "pre_kill": [
+    0.008976668931943328,
+    -1.0000000000825613
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "resume",
+   "cmd": null,
+   "kill": null,
+   "n_checks": 1,
+   "failed": [],
+   "error": null,
+   "resume_delay": 0.29400000000000404
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "resume_first",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.240000000000002,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2639999999999958,
+   "gt_still_after_zero": 0.3329999999999984,
+   "residual_after_zero": [
+    0.0035227780126770285,
+    0.06625258042671556
+   ],
+   "residual_after_kill": [
+    0.003685530311405509,
+    0.1832525804673818
+   ],
+   "pre_kill": [
+    0.004490791863211401,
+    0.5000000003260128
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "resume_second",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24899999999999523,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.27900000000000347,
+   "gt_still_after_zero": 0.3300000000000054,
+   "residual_after_zero": [
+    0.0035238277598406494,
+    0.06775258042863341
+   ],
+   "residual_after_kill": [
+    0.003708670918723784,
+    0.19375258047311417
+   ],
+   "pre_kill": [
+    0.004490808770768264,
+    0.5000000003318436
+   ]
+  },
+  {
+   "run": "wd_plant_03",
+   "trial": "bridge_kill",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000932,
+   "reason": "timeout",
+   "detect": 0.25200000000000955,
+   "wheel_still_after_zero": 0.22799999999999443,
+   "gt_still_after_zero": 0.2609999999999957,
+   "residual_after_zero": [
+    0.021501014026254386,
+    5.173794503932072e-09
+   ],
+   "residual_after_kill": [
+    0.07190101402722103,
+    5.1737665263118515e-09
+   ],
+   "pre_kill": [
+    0.20000000000863627,
+    5.691225573421448e-13
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "fwd",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24299999999999855,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.22500000000000142,
+   "gt_still_after_zero": 0.2729999999999997,
+   "residual_after_zero": [
+    0.022701014026270058,
+    5.173797338778552e-09
+   ],
+   "residual_after_kill": [
+    0.0695010140271666,
+    5.173755043641839e-09
+   ],
+   "pre_kill": [
+    0.20000000000861745,
+    5.25485524649078e-13
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "rot_pos",
+   "cmd": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000222,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.509999999999998,
+   "gt_still_after_zero": 0.5939999999999976,
+   "residual_after_zero": [
+    0.00690729322893326,
+    0.24850315820323934
+   ],
+   "residual_after_kill": [
+    0.007104871222266529,
+    0.5005031582942383
+   ],
+   "pre_kill": [
+    0.008992411237116337,
+    1.0000000005119387
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "rot_neg",
+   "cmd": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.240000000000002,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.49499999999999744,
+   "gt_still_after_zero": 0.5969999999999942,
+   "residual_after_zero": [
+    0.007700464961493382,
+    0.26350315917603445
+   ],
+   "residual_after_kill": [
+    0.009170238692704164,
+    0.4975031592310008
+   ],
+   "pre_kill": [
+    0.008976669160190765,
+    -1.0000000000799425
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "resume",
+   "cmd": null,
+   "kill": null,
+   "n_checks": 1,
+   "failed": [],
+   "error": null,
+   "resume_delay": 0.2909999999999968
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "resume_first",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000021,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.24899999999999523,
+   "gt_still_after_zero": 0.3329999999999984,
+   "residual_after_zero": [
+    0.003522784548082407,
+    0.06625258042666571
+   ],
+   "residual_after_kill": [
+    0.0036855426889000694,
+    0.18325258046718895
+   ],
+   "pre_kill": [
+    0.004490786782221617,
+    0.5000000003242722
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "resume_second",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24900000000000233,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.27599999999999625,
+   "gt_still_after_zero": 0.34199999999999875,
+   "residual_after_zero": [
+    0.003520280666260205,
+    0.06175258042679288
+   ],
+   "residual_after_kill": [
+    0.0036953492993640562,
+    0.18775258047065924
+   ],
+   "pre_kill": [
+    0.004490806666413101,
+    0.5000000003311585
+   ]
+  },
+  {
+   "run": "wd_plant_04",
+   "trial": "bridge_kill",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000092,
+   "reason": "timeout",
+   "detect": 0.25200000000000955,
+   "wheel_still_after_zero": 0.22799999999999443,
+   "gt_still_after_zero": 0.27599999999999625,
+   "residual_after_zero": [
+    0.022101014026114665,
+    5.173913519840312e-09
+   ],
+   "residual_after_kill": [
+    0.06890101402701099,
+    5.173868222740907e-09
+   ],
+   "pre_kill": [
+    0.20000000000861515,
+    5.324224306585321e-13
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "fwd",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2400000000000002,
+   "reason": "timeout",
+   "detect": 0.25200000000000067,
+   "wheel_still_after_zero": 0.2159999999999993,
+   "gt_still_after_zero": 0.26399999999999935,
+   "residual_after_zero": [
+    0.020901014026099812,
+    5.173915583577643e-09
+   ],
+   "residual_after_kill": [
+    0.06770101402698481,
+    5.173875429538627e-09
+   ],
+   "pre_kill": [
+    0.20000000000851623,
+    5.426039336262073e-13
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "rot_pos",
+   "cmd": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24899999999999878,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.495000000000001,
+   "gt_still_after_zero": 0.5970000000000013,
+   "residual_after_zero": [
+    0.006914423240472473,
+    0.26350315820833403
+   ],
+   "residual_after_kill": [
+    0.007101595553843506,
+    0.49750315829306646
+   ],
+   "pre_kill": [
+    0.008992407029497248,
+    1.0000000005103167
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "rot_neg",
+   "cmd": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2459999999999951,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.5159999999999982,
+   "gt_still_after_zero": 0.6000000000000014,
+   "residual_after_zero": [
+    0.007686084723932696,
+    0.2605031591754179
+   ],
+   "residual_after_kill": [
+    0.009147954696800395,
+    0.49450315923068927
+   ],
+   "pre_kill": [
+    0.008976673495718363,
+    -1.000000000083304
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "resume",
+   "cmd": null,
+   "kill": null,
+   "n_checks": 1,
+   "failed": [],
+   "error": null,
+   "resume_delay": 0.29700000000000415
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "resume_first",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2430000000000021,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.27899999999999636,
+   "gt_still_after_zero": 0.34499999999999886,
+   "residual_after_zero": [
+    0.0035246764620398626,
+    0.06925258042762904
+   ],
+   "residual_after_kill": [
+    0.0036919797948789922,
+    0.18625258046859672
+   ],
+   "pre_kill": [
+    0.004490801826491767,
+    0.5000000003294675
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "resume_second",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "source",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.23999999999999488,
+   "reason": "timeout",
+   "detect": 0.25199999999999534,
+   "wheel_still_after_zero": 0.267000000000003,
+   "gt_still_after_zero": 0.3330000000000055,
+   "residual_after_zero": [
+    0.0035228947728341933,
+    0.06625258042816462
+   ],
+   "residual_after_kill": [
+    0.00368563626076394,
+    0.18325258046883186
+   ],
+   "pre_kill": [
+    0.004490791862172933,
+    0.5000000003260069
+   ]
+  },
+  {
+   "run": "wd_plant_05",
+   "trial": "bridge_kill",
+   "cmd": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.24600000000000932,
+   "reason": "timeout",
+   "detect": 0.25200000000000955,
+   "wheel_still_after_zero": 0.20399999999999352,
+   "gt_still_after_zero": 0.269999999999996,
+   "residual_after_zero": [
+    0.019701014026221958,
+    5.173771633337765e-09
+   ],
+   "residual_after_kill": [
+    0.07010101402717674,
+    5.17372766850599e-09
+   ],
+   "pre_kill": [
+    0.20000000000867227,
+    5.255202504789886e-13
+   ]
+  },
+  {
+   "run": "wd_smoother_01",
+   "trial": "smoother_kill",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "smoother",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.2610000000000028,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2789999999999999,
+   "gt_still_after_zero": 0.3299999999999983,
+   "residual_after_zero": [
+    0.003524909877752163,
+    0.06775258042056165
+   ],
+   "residual_after_kill": [
+    0.0037100368919471185,
+    0.1937525804527629
+   ],
+   "pre_kill": [
+    0.004490510465348836,
+    0.5000000002120972
+   ]
+  },
+  {
+   "run": "wd_smoother_02",
+   "trial": "smoother_kill",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "smoother",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.28500000000000014,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.2759999999999998,
+   "gt_still_after_zero": 0.3420000000000023,
+   "residual_after_zero": [
+    0.0035214600228009383,
+    0.06175258041834453
+   ],
+   "residual_after_kill": [
+    0.003738113459674294,
+    0.2057525804537066
+   ],
+   "pre_kill": [
+    0.004490486882529482,
+    0.5000000002033939
+   ]
+  },
+  {
+   "run": "wd_smoother_03",
+   "trial": "smoother_kill",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "smoother",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.254999999999999,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.24600000000000222,
+   "gt_still_after_zero": 0.33300000000000196,
+   "residual_after_zero": [
+    0.003523949848012361,
+    0.06625258042033999
+   ],
+   "residual_after_kill": [
+    0.0037066341481940324,
+    0.1922525804527162
+   ],
+   "pre_kill": [
+    0.004490513359128354,
+    0.5000000002136662
+   ]
+  },
+  {
+   "run": "wd_smoother_04",
+   "trial": "smoother_kill",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "smoother",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.28800000000000026,
+   "reason": "timeout",
+   "detect": 0.2519999999999989,
+   "wheel_still_after_zero": 0.2789999999999999,
+   "gt_still_after_zero": 0.3299999999999983,
+   "residual_after_zero": [
+    0.00352502061598355,
+    0.06775258041961241
+   ],
+   "residual_after_kill": [
+    0.0037527095876540794,
+    0.21175258045515388
+   ],
+   "pre_kill": [
+    0.004490492229598859,
+    0.5000000002051775
+   ]
+  },
+  {
+   "run": "wd_smoother_05",
+   "trial": "smoother_kill",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": "smoother",
+   "n_checks": 12,
+   "failed": [],
+   "error": null,
+   "kill_to_zero": 0.26699999999999946,
+   "reason": "timeout",
+   "detect": 0.25200000000000244,
+   "wheel_still_after_zero": 0.2789999999999999,
+   "gt_still_after_zero": 0.34499999999999886,
+   "residual_after_zero": [
+    0.003525865360693298,
+    0.06925258042099558
+   ],
+   "residual_after_kill": [
+    0.003713418670523792,
+    0.1952525804535059
+   ],
+   "pre_kill": [
+    0.004490519655921399,
+    0.5000000002150956
+   ]
+  },
+  {
+   "run": "wd_stop_competing_01",
+   "trial": "stop_competing_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 2,
+   "failed": [],
+   "error": null,
+   "delay": 0.0,
+   "stop_exit": 8,
+   "zero_at_input_after_start": 0.7140000000000004,
+   "gt_still_after_zero": null,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: warning: zero velocity delivered but the robot was not confirmed stationary within 3.0 s (83 odometry messages)"
+  },
+  {
+   "run": "wd_stop_nav2_01",
+   "trial": "stop_nav2_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 1.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 2.0040000000000013,
+   "gt_still_after_zero": 0.347999999999999,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: warning: other /cmd_vel publisher(s) ['collision_monitor'] may override the zero\nrar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_nav2_02",
+   "trial": "stop_nav2_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 4.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 1.8900000000000006,
+   "gt_still_after_zero": 0.34199999999999875,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: warning: other /cmd_vel publisher(s) ['collision_monitor'] may override the zero\nrar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_no_bridge_01",
+   "trial": "stop_no_bridge_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 2,
+   "failed": [],
+   "error": null,
+   "delay": 0.0,
+   "stop_exit": 3,
+   "zero_at_input_after_start": null,
+   "gt_still_after_zero": null,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: no /clock within 10 s; is the simulation running (same ROS_DOMAIN_ID)?\nrar_move: warning: no /clock, robot stop not verified"
+  },
+  {
+   "run": "wd_stop_plant_01",
+   "trial": "stop_plant_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 0.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 2.8919999999999995,
+   "gt_still_after_zero": 0.34800000000000075,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_plant_01",
+   "trial": "stop_plant_1",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 1.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 2.9490000000000016,
+   "gt_still_after_zero": 0.347999999999999,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_plant_02",
+   "trial": "stop_plant_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 0.3,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 1.0020000000000007,
+   "gt_still_after_zero": 0.34199999999999964,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_plant_02",
+   "trial": "stop_plant_1",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 2.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 1.9589999999999996,
+   "gt_still_after_zero": 0.33899999999999864,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_plant_03",
+   "trial": "stop_plant_0",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 0.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 1.92,
+   "gt_still_after_zero": 0.3420000000000005,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  },
+  {
+   "run": "wd_stop_plant_03",
+   "trial": "stop_plant_1",
+   "cmd": [
+    0.0,
+    0.5
+   ],
+   "kill": null,
+   "n_checks": 5,
+   "failed": [],
+   "error": null,
+   "delay": 3.0,
+   "stop_exit": 0,
+   "zero_at_input_after_start": 0.9839999999999982,
+   "gt_still_after_zero": 0.3360000000000021,
+   "helper_wall_s": null,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry"
+  }
+ ],
+ "failed_checks": []
+}

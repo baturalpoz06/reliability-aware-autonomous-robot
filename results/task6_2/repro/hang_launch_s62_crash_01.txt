@@ -1,0 +1,266 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+   5200    5196 Ssl  do_epoll_wait                          00:23 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro sigterm_timeout:=25
+   5230    5200 Sl   futex_wait_queue                       00:22 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_n76bgjhq --params-file /tmp/launch_params__00rmpg6 -r docking_server:cmd_vel:=cmd_vel_nav
+
+== pid 5230: /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_n76bgjhq --params-file /tmp/launch_params__00rmpg6 -r docking_server:cmd_vel:=cmd_vel_nav 
+thread states: {'S futex_wait_queue': 13, 'S unix_stream_read_generic': 1, 'S __skb_wait_for_more_packets': 3}
+
+==== gdb pid 5230
+[New LWP 5499]
+[New LWP 5472]
+[New LWP 5424]
+[New LWP 5387]
+[New LWP 5382]
+[New LWP 5381]
+[New LWP 5367]
+[New LWP 5363]
+[New LWP 5362]
+[New LWP 5361]
+[New LWP 5360]
+[New LWP 5359]
+[New LWP 5357]
+[New LWP 5356]
+[New LWP 5250]
+[New LWP 5249]
+
+This GDB supports auto-downloading debuginfo from the following URLs:
+  <https://debuginfod.ubuntu.com>
+Enable debuginfod for this session? (y or [n]) [answered N; input not from terminal]
+Debuginfod has been disabled.
+To make this setting permanent, add 'set debuginfod enabled off' to .gdbinit.
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/liblttng-ust.so.1
+
+warning: could not find '.gnu_debugaltlink' file for /lib/x86_64-linux-gnu/liblttng-ust-tracepoint.so.1
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c4e7554) at ./nptl/futex-internal.c:57
+
+warning: 57	./nptl/futex-internal.c: No such file or directory
+
+Thread 17 (Thread 0x7adf55ec46c0 (LWP 5249) "lifecycle_m-ust"):
+#0  0x00007adf5672c0cb in __recvmsg_syscall (flags=0, msg=0x7adf55ec2450, fd=3) at ../sysdeps/unix/sysv/linux/recvmsg.c:27
+#1  __libc_recvmsg (fd=3, msg=0x7adf55ec2450, flags=0) at ../sysdeps/unix/sysv/linux/recvmsg.c:41
+#2  0x00007adf561c27c6 in ?? () from /lib/x86_64-linux-gnu/liblttng-ust.so.1
+#3  0x00007adf56197527 in ?? () from /lib/x86_64-linux-gnu/liblttng-ust.so.1
+#4  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#5  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 16 (Thread 0x7adf556c36c0 (LWP 5250) "lifecycle_m-ust"):
+#0  syscall () at ../sysdeps/unix/sysv/linux/x86_64/syscall.S:38
+#1  0x00007adf561972fe in ?? () from /lib/x86_64-linux-gnu/liblttng-ust.so.1
+#2  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#3  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 15 (Thread 0x7adf4f9ff6c0 (LWP 5356) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=1335876320, cancel=true, abstime=0x7adf4f9fdc50, op=137, expected=0, futex_word=0x5d1b4c5234b0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1335876320, abstime=0x7adf4f9fdc50, clockid=31455, expected=0, futex_word=0x5d1b4c5234b0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c5234b0, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7adf4f9fdc50, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669c1f6 in __pthread_cond_wait_common (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c523460, cond=0x5d1b4c523488) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_clockwait64 (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c523460, cond=0x5d1b4c523488) at ./nptl/pthread_cond_wait.c:691
+#5  ___pthread_cond_clockwait64 (cond=0x5d1b4c523488, mutex=0x5d1b4c523460, clockid=<optimized out>, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:679
+#6  0x00007adf564c8575 in ?? () from /opt/ros/jazzy/lib/librcl_logging_spdlog.so
+#7  0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#8  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#9  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 14 (Thread 0x7adf4f1fe6c0 (LWP 5357) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=128, cancel=true, abstime=0x0, op=265, expected=5499, futex_word=0x7adf23fff990) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=128, abstime=0x0, clockid=0, expected=5499, futex_word=0x7adf23fff990) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7adf23fff990, expected=5499, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=128) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669e883 in __pthread_clockjoin_ex (threadid=135098800273088, thread_return=0x0, clockid=0, abstime=0x0, block=<optimized out>) at ./nptl/pthread_join_common.c:102
+#4  0x00007adf56aece33 in std::thread::join() () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#5  0x00007adf570fddb6 in nav2_util::NodeThread::~NodeThread() () from /opt/ros/jazzy/lib/libnav2_util_core.so
+#6  0x00007adf571c59de in nav2_lifecycle_manager::LifecycleManager::onRclPreshutdown() () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#7  0x00007adf56f0573b in rclcpp::Context::shutdown(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&) () from /opt/ros/jazzy/lib/librclcpp.so
+#8  0x00007adf56fc8d51 in rclcpp::SignalHandler::deferred_signal_handler() () from /opt/ros/jazzy/lib/librclcpp.so
+#9  0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#10 0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#11 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 13 (Thread 0x7adf4e9fd6c0 (LWP 5359) "dds.shm.wdog"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=985, cancel=true, abstime=0x7adf4e9fbc60, op=137, expected=0, futex_word=0x5d1b4c52a110) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=985, abstime=0x7adf4e9fbc60, clockid=0, expected=0, futex_word=0x5d1b4c52a110) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c52a110, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7adf4e9fbc60, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669c1f6 in __pthread_cond_wait_common (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c52a118, cond=0x5d1b4c52a0e8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_clockwait64 (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c52a118, cond=0x5d1b4c52a0e8) at ./nptl/pthread_cond_wait.c:691
+#5  ___pthread_cond_clockwait64 (cond=0x5d1b4c52a0e8, mutex=0x5d1b4c52a118, clockid=<optimized out>, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:679
+#6  0x00007adf549dae1d in void* eprosima::thread::ThreadProxy<eprosima::create_thread<eprosima::fastdds::rtps::SharedMemWatchdog::SharedMemWatchdog()::{lambda()#1}>(eprosima::fastdds::rtps::SharedMemWatchdog::SharedMemWatchdog()::{lambda()#1}, eprosima::fastdds::rtps::ThreadSettings const&, char const*)::{lambda()#1}>(void*) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 12 (Thread 0x7adf4e1fc6c0 (LWP 5360) "dds.ev.0"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=1281153040, cancel=true, abstime=0x7adf4e1fabd0, op=137, expected=0, futex_word=0x5d1b4c52ab98) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=1281153040, abstime=0x7adf4e1fabd0, clockid=23835, expected=0, futex_word=0x5d1b4c52ab98) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c52ab98, expected=expected@entry=0, clockid=clockid@entry=1, abstime=abstime@entry=0x7adf4e1fabd0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669c1f6 in __pthread_cond_wait_common (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c52a160, cond=0x5d1b4c52ab70) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_clockwait64 (abstime=<optimized out>, clockid=<optimized out>, mutex=0x5d1b4c52a160, cond=0x5d1b4c52ab70) at ./nptl/pthread_cond_wait.c:691
+#5  ___pthread_cond_clockwait64 (cond=0x5d1b4c52ab70, mutex=0x5d1b4c52a160, clockid=<optimized out>, abstime=<optimized out>) at ./nptl/pthread_cond_wait.c:679
+#6  0x00007adf546b99dc in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf546baa7b in eprosima::fastrtps::rtps::ResourceEvent::event_service() () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#8  0x00007adf546bd3a8 in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#9  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#10 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 11 (Thread 0x7adf4d9fb6c0 (LWP 5361) "dds.udp.55176"):
+#0  0x00007adf5672bf64 in __libc_recvfrom (fd=30, buf=0x5d1b4c535f00, len=65500, flags=0, addr=..., addrlen=0x7adf4d9f9808) at ../sysdeps/unix/sysv/linux/recvfrom.c:27
+#1  0x00007adf547ee836 in eprosima::fastdds::rtps::UDPChannelResource::Receive(unsigned char*, unsigned int, unsigned int&, eprosima::fastrtps::rtps::Locator_t&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#2  0x00007adf547eec2e in eprosima::fastdds::rtps::UDPChannelResource::perform_listen_operation(eprosima::fastrtps::rtps::Locator_t) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#3  0x00007adf547f084d in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#4  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#5  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 10 (Thread 0x7adf4d1fa6c0 (LWP 5362) "dds.shm.55177"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x7adf4d1f8600, op=265, expected=0, futex_word=0x7adf543df110) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x7adf4d1f8600, clockid=0, expected=0, futex_word=0x7adf543df110) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7adf543df110, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x7adf4d1f8600, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x00007adf566a4dd0 in do_futex_wait (sem=sem@entry=0x7adf543df110, abstime=abstime@entry=0x7adf4d1f8600, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x00007adf566a4e73 in __new_sem_wait_slow64 (sem=0x7adf543df110, abstime=0x7adf4d1f8600, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x00007adf549db44f in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf549dbccc in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf549da275 in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#8  0x00007adf549daf7d in void* eprosima::thread::ThreadProxy<eprosima::create_thread<eprosima::fastdds::rtps::SharedMemChannelResource::init_thread(eprosima::fastrtps::rtps::Locator_t const&, eprosima::fastdds::rtps::ThreadSettings const&)::{lambda()#1}, unsigned int>(eprosima::fastdds::rtps::SharedMemChannelResource::init_thread(eprosima::fastrtps::rtps::Locator_t const&, eprosima::fastdds::rtps::ThreadSettings const&)::{lambda()#1}, eprosima::fastdds::rtps::ThreadSettings const&, char const*, unsigned int)::{lambda()#1}>(void*) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#9  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#10 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 9 (Thread 0x7adf4c9f96c0 (LWP 5363) "dds.udp.55177"):
+#0  0x00007adf5672bf64 in __libc_recvfrom (fd=32, buf=0x5d1b4c54c840, len=65500, flags=0, addr=..., addrlen=0x7adf4c9f7808) at ../sysdeps/unix/sysv/linux/recvfrom.c:27
+#1  0x00007adf547ee836 in eprosima::fastdds::rtps::UDPChannelResource::Receive(unsigned char*, unsigned int, unsigned int&, eprosima::fastrtps::rtps::Locator_t&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#2  0x00007adf547eec2e in eprosima::fastdds::rtps::UDPChannelResource::perform_listen_operation(eprosima::fastrtps::rtps::Locator_t) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#3  0x00007adf547f084d in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#4  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#5  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 8 (Thread 0x7adf4c1f86c0 (LWP 5367) "dds.asyn.0.0"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=31455, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c55d87c) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=31455, abstime=0x0, clockid=0, expected=0, futex_word=0x5d1b4c55d87c) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c55d87c, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5d1b4c531fc0, cond=0x5d1b4c55d850) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5d1b4c55d850, mutex=0x5d1b4c531fc0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf546b9c51 in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf5490d22e in void* eprosima::thread::ThreadProxy<eprosima::create_thread<eprosima::fastdds::rtps::FlowControllerImpl<eprosima::fastdds::rtps::FlowControllerSyncPublishMode, eprosima::fastdds::rtps::FlowControllerFifoSchedule>::initialize_async_thread<eprosima::fastdds::rtps::FlowControllerSyncPublishMode>()::{lambda()#1}, unsigned int, unsigned int>(eprosima::fastdds::rtps::FlowControllerImpl<eprosima::fastdds::rtps::FlowControllerSyncPublishMode, eprosima::fastdds::rtps::FlowControllerFifoSchedule>::initialize_async_thread<eprosima::fastdds::rtps::FlowControllerSyncPublishMode>()::{lambda()#1}, eprosima::fastdds::rtps::ThreadSettings const&, char const*, unsigned int, unsigned int)::{lambda()#1}>(void*) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#8  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 7 (Thread 0x7adf4b9f76c0 (LWP 5381) "dds.shm.7008"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=<optimized out>, cancel=true, abstime=0x7adf4b9f5600, op=265, expected=0, futex_word=0x7adf541cc110) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=<optimized out>, abstime=0x7adf4b9f5600, clockid=0, expected=0, futex_word=0x7adf541cc110) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7adf541cc110, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x7adf4b9f5600, private=<optimized out>) at ./nptl/futex-internal.c:139
+#3  0x00007adf566a4dd0 in do_futex_wait (sem=sem@entry=0x7adf541cc110, abstime=abstime@entry=0x7adf4b9f5600, clockid=0) at ./nptl/sem_waitcommon.c:111
+#4  0x00007adf566a4e73 in __new_sem_wait_slow64 (sem=0x7adf541cc110, abstime=0x7adf4b9f5600, clockid=0) at ./nptl/sem_waitcommon.c:183
+#5  0x00007adf549db44f in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf549dbccc in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf549da275 in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#8  0x00007adf549daf7d in void* eprosima::thread::ThreadProxy<eprosima::create_thread<eprosima::fastdds::rtps::SharedMemChannelResource::init_thread(eprosima::fastrtps::rtps::Locator_t const&, eprosima::fastdds::rtps::ThreadSettings const&)::{lambda()#1}, unsigned int>(eprosima::fastdds::rtps::SharedMemChannelResource::init_thread(eprosima::fastrtps::rtps::Locator_t const&, eprosima::fastdds::rtps::ThreadSettings const&)::{lambda()#1}, eprosima::fastdds::rtps::ThreadSettings const&, char const*, unsigned int)::{lambda()#1}>(void*) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#9  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#10 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 6 (Thread 0x7adf4b1f66c0 (LWP 5382) "dds.udp.7008"):
+#0  0x00007adf5672bf64 in __libc_recvfrom (fd=37, buf=0x5d1b4c691540, len=65500, flags=0, addr=..., addrlen=0x7adf4b1f4808) at ../sysdeps/unix/sysv/linux/recvfrom.c:27
+#1  0x00007adf547ee836 in eprosima::fastdds::rtps::UDPChannelResource::Receive(unsigned char*, unsigned int, unsigned int&, eprosima::fastrtps::rtps::Locator_t&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#2  0x00007adf547eec2e in eprosima::fastdds::rtps::UDPChannelResource::perform_listen_operation(eprosima::fastrtps::rtps::Locator_t) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#3  0x00007adf547f084d in ?? () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#4  0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#5  0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 5 (Thread 0x7adf4a9f56c0 (LWP 5387) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=31455, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x7adf34000c04) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=31455, abstime=0x0, clockid=0, expected=0, futex_word=0x7adf34000c04) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x7adf34000c04, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x7adf34000bb0, cond=0x7adf34000bd8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x7adf34000bd8, mutex=0x7adf34000bb0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf548af19a in eprosima::fastdds::dds::detail::WaitSetImpl::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t const&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf548af24c in eprosima::fastdds::dds::WaitSet::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t) const () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf54e11a9e in rmw_fastrtps_shared_cpp::__rmw_wait(char const*, rmw_subscriptions_s*, rmw_guard_conditions_s*, rmw_services_s*, rmw_clients_s*, rmw_events_s*, rmw_wait_set_s*, rmw_time_s const*) () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#8  0x00007adf54df931b in ?? () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#9  0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#10 0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#11 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 4 (Thread 0x7adf49eb96c0 (LWP 5424) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c7c8d00) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x5d1b4c7c8d00) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c7c8d00, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5d1b4c7c8cb0, cond=0x5d1b4c7c8cd8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5d1b4c7c8cd8, mutex=0x5d1b4c7c8cb0) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf548af19a in eprosima::fastdds::dds::detail::WaitSetImpl::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t const&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf548af24c in eprosima::fastdds::dds::WaitSet::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t) const () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf54e11a9e in rmw_fastrtps_shared_cpp::__rmw_wait(char const*, rmw_subscriptions_s*, rmw_guard_conditions_s*, rmw_services_s*, rmw_clients_s*, rmw_events_s*, rmw_wait_set_s*, rmw_time_s const*) () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#8  0x00007adf54e71928 in rmw_wait () from /opt/ros/jazzy/lib/librmw_fastrtps_cpp.so
+#9  0x00007adf56cbc21c in rcl_wait () from /opt/ros/jazzy/lib/librcl.so
+#10 0x00007adf56f16746 in ?? () from /opt/ros/jazzy/lib/librclcpp.so
+#11 0x00007adf56f1946d in rclcpp::Executor::wait_for_work(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#12 0x00007adf56f19cab in rclcpp::Executor::get_next_executable(rclcpp::AnyExecutable&, std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#13 0x00007adf56f19d16 in rclcpp::Executor::spin_once_impl(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#14 0x00007adf56f1349a in rclcpp::Executor::spin_until_future_complete_impl(std::chrono::duration<long, std::ratio<1l, 1000000000l> >, std::function<std::future_status (std::chrono::duration<long, std::ratio<1l, 1000000000l> >)> const&) () from /opt/ros/jazzy/lib/librclcpp.so
+#15 0x00007adf56fe782d in ?? () from /opt/ros/jazzy/lib/librclcpp.so
+#16 0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#17 0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#18 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 3 (Thread 0x7adf493456c0 (LWP 5472) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c8b8fe0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x5d1b4c8b8fe0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c8b8fe0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5d1b4c8b8f90, cond=0x5d1b4c8b8fb8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5d1b4c8b8fb8, mutex=0x5d1b4c8b8f90) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf548af19a in eprosima::fastdds::dds::detail::WaitSetImpl::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t const&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf548af24c in eprosima::fastdds::dds::WaitSet::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t) const () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf54e11a9e in rmw_fastrtps_shared_cpp::__rmw_wait(char const*, rmw_subscriptions_s*, rmw_guard_conditions_s*, rmw_services_s*, rmw_clients_s*, rmw_events_s*, rmw_wait_set_s*, rmw_time_s const*) () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#8  0x00007adf54e71928 in rmw_wait () from /opt/ros/jazzy/lib/librmw_fastrtps_cpp.so
+#9  0x00007adf56cbc21c in rcl_wait () from /opt/ros/jazzy/lib/librcl.so
+#10 0x00007adf56f4920f in rclcpp::graph_listener::GraphListener::run_loop() () from /opt/ros/jazzy/lib/librclcpp.so
+#11 0x00007adf56f441ab in rclcpp::graph_listener::GraphListener::run() () from /opt/ros/jazzy/lib/librclcpp.so
+#12 0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#13 0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#14 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 2 (Thread 0x7adf23fff6c0 (LWP 5499) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=48, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c996ad0) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=48, abstime=0x0, clockid=0, expected=0, futex_word=0x5d1b4c996ad0) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c996ad0, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5d1b4c996a80, cond=0x5d1b4c996aa8) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5d1b4c996aa8, mutex=0x5d1b4c996a80) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf548af19a in eprosima::fastdds::dds::detail::WaitSetImpl::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t const&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf548af24c in eprosima::fastdds::dds::WaitSet::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t) const () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf54e11a9e in rmw_fastrtps_shared_cpp::__rmw_wait(char const*, rmw_subscriptions_s*, rmw_guard_conditions_s*, rmw_services_s*, rmw_clients_s*, rmw_events_s*, rmw_wait_set_s*, rmw_time_s const*) () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#8  0x00007adf54e71928 in rmw_wait () from /opt/ros/jazzy/lib/librmw_fastrtps_cpp.so
+#9  0x00007adf56cbc21c in rcl_wait () from /opt/ros/jazzy/lib/librcl.so
+#10 0x00007adf56f16746 in ?? () from /opt/ros/jazzy/lib/librclcpp.so
+#11 0x00007adf56f1946d in rclcpp::Executor::wait_for_work(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#12 0x00007adf56f19cab in rclcpp::Executor::get_next_executable(rclcpp::AnyExecutable&, std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#13 0x00007adf56f19d16 in rclcpp::Executor::spin_once_impl(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#14 0x00007adf56f1349a in rclcpp::Executor::spin_until_future_complete_impl(std::chrono::duration<long, std::ratio<1l, 1000000000l> >, std::function<std::future_status (std::chrono::duration<long, std::ratio<1l, 1000000000l> >)> const&) () from /opt/ros/jazzy/lib/librclcpp.so
+#15 0x00007adf570f5231 in ?? () from /opt/ros/jazzy/lib/libnav2_util_core.so
+#16 0x00007adf570f5706 in nav2_util::LifecycleServiceClient::change_state(unsigned char) () from /opt/ros/jazzy/lib/libnav2_util_core.so
+#17 0x00007adf571c4149 in nav2_lifecycle_manager::LifecycleManager::changeStateForNode(std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&, unsigned char) () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#18 0x00007adf571c4a83 in nav2_lifecycle_manager::LifecycleManager::changeStateForAllNodes(unsigned char, bool) () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#19 0x00007adf571c53fa in nav2_lifecycle_manager::LifecycleManager::reset(bool) () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#20 0x00007adf571c70ba in nav2_lifecycle_manager::LifecycleManager::checkBondConnections() () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#21 0x00007adf571ce24c in ?? () from /opt/ros/jazzy/lib/libnav2_lifecycle_manager_core.so
+#22 0x00007adf56f177a1 in rclcpp::Executor::execute_any_executable(rclcpp::AnyExecutable&) () from /opt/ros/jazzy/lib/librclcpp.so
+#23 0x00007adf56f42344 in rclcpp::executors::SingleThreadedExecutor::spin() () from /opt/ros/jazzy/lib/librclcpp.so
+#24 0x00007adf56aecdb4 in ?? () from /lib/x86_64-linux-gnu/libstdc++.so.6
+#25 0x00007adf5669cb84 in start_thread (arg=<optimized out>) at ./nptl/pthread_create.c:447
+#26 0x00007adf56729ecc in clone3 () at ../sysdeps/unix/sysv/linux/x86_64/clone3.S:78
+
+Thread 1 (Thread 0x7adf55ee9940 (LWP 5230) "lifecycle_manag"):
+#0  0x00007adf56698e51 in __futex_abstimed_wait_common64 (private=0, cancel=true, abstime=0x0, op=393, expected=0, futex_word=0x5d1b4c4e7554) at ./nptl/futex-internal.c:57
+#1  __futex_abstimed_wait_common (cancel=true, private=0, abstime=0x0, clockid=0, expected=0, futex_word=0x5d1b4c4e7554) at ./nptl/futex-internal.c:87
+#2  __GI___futex_abstimed_wait_cancelable64 (futex_word=futex_word@entry=0x5d1b4c4e7554, expected=expected@entry=0, clockid=clockid@entry=0, abstime=abstime@entry=0x0, private=private@entry=0) at ./nptl/futex-internal.c:139
+#3  0x00007adf5669b8cd in __pthread_cond_wait_common (abstime=0x0, clockid=0, mutex=0x5d1b4c4e7500, cond=0x5d1b4c4e7528) at ./nptl/pthread_cond_wait.c:503
+#4  ___pthread_cond_wait (cond=0x5d1b4c4e7528, mutex=0x5d1b4c4e7500) at ./nptl/pthread_cond_wait.c:627
+#5  0x00007adf548af19a in eprosima::fastdds::dds::detail::WaitSetImpl::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t const&) () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#6  0x00007adf548af24c in eprosima::fastdds::dds::WaitSet::wait(std::vector<eprosima::fastdds::dds::Condition*, std::allocator<eprosima::fastdds::dds::Condition*> >&, eprosima::fastrtps::Time_t) const () from /opt/ros/jazzy/lib/libfastrtps.so.2.14
+#7  0x00007adf54e11a9e in rmw_fastrtps_shared_cpp::__rmw_wait(char const*, rmw_subscriptions_s*, rmw_guard_conditions_s*, rmw_services_s*, rmw_clients_s*, rmw_events_s*, rmw_wait_set_s*, rmw_time_s const*) () from /opt/ros/jazzy/lib/librmw_fastrtps_shared_cpp.so
+#8  0x00007adf54e71928 in rmw_wait () from /opt/ros/jazzy/lib/librmw_fastrtps_cpp.so
+#9  0x00007adf56cbc21c in rcl_wait () from /opt/ros/jazzy/lib/librcl.so
+#10 0x00007adf56f16746 in ?? () from /opt/ros/jazzy/lib/librclcpp.so
+#11 0x00007adf56f1946d in rclcpp::Executor::wait_for_work(std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#12 0x00007adf56f19cab in rclcpp::Executor::get_next_executable(rclcpp::AnyExecutable&, std::chrono::duration<long, std::ratio<1l, 1000000000l> >) () from /opt/ros/jazzy/lib/librclcpp.so
+#13 0x00007adf56f42335 in rclcpp::executors::SingleThreadedExecutor::spin() () from /opt/ros/jazzy/lib/librclcpp.so
+#14 0x00007adf56f21349 in rclcpp::spin(std::shared_ptr<rclcpp::node_interfaces::NodeBaseInterface>) () from /opt/ros/jazzy/lib/librclcpp.so
+#15 0x00007adf56f21493 in rclcpp::spin(std::shared_ptr<rclcpp::Node>) () from /opt/ros/jazzy/lib/librclcpp.so
+#16 0x00005d1b3891238d in main ()
+[Inferior 1 (process 5230) detached]
+

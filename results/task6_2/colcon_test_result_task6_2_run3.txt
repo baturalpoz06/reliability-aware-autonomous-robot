@@ -1,0 +1,3 @@
+Summary: 107 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0
+pytest tmp: /tmp/pytest-of-user/pytest-3/

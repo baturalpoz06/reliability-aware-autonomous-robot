@@ -1,0 +1,526 @@
+{
+ "run_id": "s62_crashser_03",
+ "mode": "nav2",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "crash": "velocity_smoother",
+ "cmd": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro",
+  "sigterm_timeout:=25"
+ ],
+ "domain_id": 194,
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "7906025c8b36b8356e4e8f9ac2869d32aa9f2f296ae01637556133104b042758",
+  "src_files": 44,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "ld_preload": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/tools/ptrace_any.so",
+ "loadavg_start": "0.87 1.52 0.98 1/467 15557",
+ "udp_start": {
+  "InDatagrams": 701029,
+  "NoPorts": 101069,
+  "InErrors": 2968,
+  "OutDatagrams": 790549,
+  "RcvbufErrors": 2968,
+  "SndbufErrors": 0,
+  "InCsumErrors": 0,
+  "IgnoredMulti": 12,
+  "MemErrors": 0
+ },
+ "ready_s": null,
+ "udp_at_ready": {
+  "InDatagrams": 37698,
+  "NoPorts": 6547,
+  "InErrors": 265,
+  "OutDatagrams": 39895,
+  "RcvbufErrors": 265
+ },
+ "udp_socket_drops_at_ready": {
+  "meta_unicast": 259
+ },
+ "t_sigint": 60.08161393,
+ "stop_result": "sigint",
+ "stop_wall_s": 30.420487055000194,
+ "change_state_drops": [
+  "[planner_server-10] [WARN] [1792223514.903559610] [planner_server.rclcpp]: failed to send response to /planner_server/change_state (timeout): client will not receive response, at ./src/rmw_response.cpp:153, at ./src/rcl/"
+ ],
+ "managers_active": 1,
+ "last_manager_transition": [
+  "[lifecycle_manager-18] [INFO] [1792223514.623075472] [lifecycle_manager_navigation]: Configuring smoother_server",
+  "[lifecycle_manager-18] [INFO] [1792223514.667708083] [lifecycle_manager_navigation]: Configuring planner_server"
+ ],
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 4,
+  "died": [
+   {
+    "pid": 15659,
+    "code": -2,
+    "exe": "opennav_docking"
+   },
+   {
+    "pid": 15651,
+    "code": -2,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 15657,
+    "code": -2,
+    "exe": "collision_monitor"
+   },
+   {
+    "pid": 15650,
+    "code": -2,
+    "exe": "waypoint_follower"
+   },
+   {
+    "pid": 15649,
+    "code": -2,
+    "exe": "bt_navigator"
+   },
+   {
+    "pid": 15648,
+    "code": -2,
+    "exe": "behavior_server"
+   },
+   {
+    "pid": 15647,
+    "code": -2,
+    "exe": "route_server"
+   },
+   {
+    "pid": 15643,
+    "code": -2,
+    "exe": "smoother_server"
+   },
+   {
+    "pid": 15576,
+    "code": -2,
+    "exe": "lifecycle_manager"
+   },
+   {
+    "pid": 15577,
+    "code": -2,
+    "exe": "controller_server"
+   },
+   {
+    "pid": 15575,
+    "code": -2,
+    "exe": "amcl"
+   },
+   {
+    "pid": 15574,
+    "code": -2,
+    "exe": "map_server"
+   },
+   {
+    "pid": 15573,
+    "code": -2,
+    "exe": "robot_state_publisher"
+   },
+   {
+    "pid": 15660,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "died_sigint": 13,
+  "unexpected_exits": [
+   {
+    "pid": 15660,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "hang_lines": [
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '25' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '30.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+  ],
+  "ok": false
+ },
+ "escalations": [
+  "lifecycle_manager SIGINT",
+  "lifecycle_manager SIGTERM"
+ ],
+ "leftovers": [],
+ "stray_worlds": [],
+ "udp_total": {
+  "InDatagrams": 43554,
+  "NoPorts": 7792,
+  "InErrors": 265,
+  "OutDatagrams": 47245,
+  "RcvbufErrors": 265
+ },
+ "loadavg_samples": [
+  [
+   0.0,
+   "0.87"
+  ],
+  [
+   1.0,
+   "0.87"
+  ],
+  [
+   2.0,
+   "1.36"
+  ],
+  [
+   3.0,
+   "1.36"
+  ],
+  [
+   4.0,
+   "1.36"
+  ],
+  [
+   5.0,
+   "1.36"
+  ],
+  [
+   6.0,
+   "1.36"
+  ],
+  [
+   7.0,
+   "1.41"
+  ],
+  [
+   8.0,
+   "1.41"
+  ],
+  [
+   9.0,
+   "1.41"
+  ],
+  [
+   10.0,
+   "1.41"
+  ],
+  [
+   11.0,
+   "1.41"
+  ],
+  [
+   12.0,
+   "1.30"
+  ],
+  [
+   13.0,
+   "1.30"
+  ],
+  [
+   14.0,
+   "1.30"
+  ],
+  [
+   15.0,
+   "1.30"
+  ],
+  [
+   16.0,
+   "1.30"
+  ],
+  [
+   17.0,
+   "1.43"
+  ],
+  [
+   18.0,
+   "1.43"
+  ],
+  [
+   19.0,
+   "1.43"
+  ],
+  [
+   20.0,
+   "1.43"
+  ],
+  [
+   21.0,
+   "1.43"
+  ],
+  [
+   22.0,
+   "1.40"
+  ],
+  [
+   23.0,
+   "1.40"
+  ],
+  [
+   24.0,
+   "1.40"
+  ],
+  [
+   25.0,
+   "1.40"
+  ],
+  [
+   26.0,
+   "1.40"
+  ],
+  [
+   27.0,
+   "1.29"
+  ],
+  [
+   28.0,
+   "1.29"
+  ],
+  [
+   29.0,
+   "1.29"
+  ],
+  [
+   30.0,
+   "1.29"
+  ],
+  [
+   31.0,
+   "1.29"
+  ],
+  [
+   32.0,
+   "1.18"
+  ],
+  [
+   33.0,
+   "1.18"
+  ],
+  [
+   34.0,
+   "1.18"
+  ],
+  [
+   35.0,
+   "1.18"
+  ],
+  [
+   36.0,
+   "1.18"
+  ],
+  [
+   37.0,
+   "1.17"
+  ],
+  [
+   38.0,
+   "1.17"
+  ],
+  [
+   39.0,
+   "1.17"
+  ],
+  [
+   40.0,
+   "1.17"
+  ],
+  [
+   41.0,
+   "1.17"
+  ],
+  [
+   42.0,
+   "1.07"
+  ],
+  [
+   43.0,
+   "1.07"
+  ],
+  [
+   44.0,
+   "1.07"
+  ],
+  [
+   45.0,
+   "1.07"
+  ],
+  [
+   46.0,
+   "1.07"
+  ],
+  [
+   47.0,
+   "0.99"
+  ],
+  [
+   48.0,
+   "0.99"
+  ],
+  [
+   49.0,
+   "0.99"
+  ],
+  [
+   50.0,
+   "0.99"
+  ],
+  [
+   51.0,
+   "0.99"
+  ],
+  [
+   52.0,
+   "1.15"
+  ],
+  [
+   53.0,
+   "1.15"
+  ],
+  [
+   54.0,
+   "1.15"
+  ],
+  [
+   55.0,
+   "1.15"
+  ],
+  [
+   56.0,
+   "1.15"
+  ],
+  [
+   57.0,
+   "1.62"
+  ],
+  [
+   58.0,
+   "1.62"
+  ],
+  [
+   59.0,
+   "1.62"
+  ],
+  [
+   60.0,
+   "1.62"
+  ],
+  [
+   61.0,
+   "1.62"
+  ],
+  [
+   62.0,
+   "1.49"
+  ],
+  [
+   63.0,
+   "1.49"
+  ],
+  [
+   64.0,
+   "1.49"
+  ],
+  [
+   65.0,
+   "1.49"
+  ],
+  [
+   66.0,
+   "1.49"
+  ],
+  [
+   67.0,
+   "1.37"
+  ],
+  [
+   68.0,
+   "1.37"
+  ],
+  [
+   69.0,
+   "1.37"
+  ],
+  [
+   70.0,
+   "1.37"
+  ],
+  [
+   71.0,
+   "1.37"
+  ],
+  [
+   72.0,
+   "1.26"
+  ],
+  [
+   73.0,
+   "1.26"
+  ],
+  [
+   74.0,
+   "1.26"
+  ],
+  [
+   75.0,
+   "1.26"
+  ],
+  [
+   76.0,
+   "1.26"
+  ],
+  [
+   77.0,
+   "1.16"
+  ],
+  [
+   78.0,
+   "1.16"
+  ],
+  [
+   79.0,
+   "1.16"
+  ],
+  [
+   80.0,
+   "1.16"
+  ],
+  [
+   81.0,
+   "1.16"
+  ],
+  [
+   82.0,
+   "1.06"
+  ],
+  [
+   83.0,
+   "1.06"
+  ],
+  [
+   84.0,
+   "1.06"
+  ],
+  [
+   85.0,
+   "1.06"
+  ],
+  [
+   86.0,
+   "1.06"
+  ],
+  [
+   87.0,
+   "0.98"
+  ],
+  [
+   88.0,
+   "0.98"
+  ],
+  [
+   89.0,
+   "0.98"
+  ],
+  [
+   90.0,
+   "0.98"
+  ]
+ ],
+ "hang_diag": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/repro/hang_launch_s62_crashser_03.txt"
+}

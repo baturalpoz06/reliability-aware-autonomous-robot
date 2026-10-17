@@ -1,0 +1,823 @@
+{
+  "run_id": "wd_goal_01",
+  "mode": "goal",
+  "started": "2026-10-16T11:22:51.546945",
+  "domain_id": 184,
+  "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5",
+  "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+  "map_pgm_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+  "loadavg_at_start": "2.48 2.64 1.83 1/498 28373",
+  "package_versions": [
+    "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+    "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+    "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+    "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+  ],
+  "tolerances": {
+    "scan_median_err": 0.05,
+    "scan_within": 0.1,
+    "scan_within_frac": 0.8,
+    "init_pos": 0.1,
+    "init_yaw": 0.05,
+    "odom_tf_rate_hz": 27.77777777777778,
+    "odom_tf_rate_rel": 0.1,
+    "odom_tf_lag": 0.1,
+    "map_odom_stamp": [
+      -0.5,
+      1.1
+    ],
+    "rtf_min": 0.8,
+    "rest_disp": 0.005,
+    "wd_zero_after": 0.75,
+    "wd_settle": 1.5,
+    "wd_hold": 1.0,
+    "wd_min_disp": 0.05,
+    "goal_pos": 0.3,
+    "goal_yaw": 0.3,
+    "loc_pos": 0.1,
+    "loc_yaw": 0.05,
+    "goal_time": 30.0,
+    "clearance": 0.22,
+    "post_settle": 2.0,
+    "post_quiet": 1.0,
+    "settle_v": 0.01,
+    "cmd_eps": 1e-06,
+    "a1_scan_median_err": 0.075,
+    "a1_scan_min_signed": -0.025
+  },
+  "error": null,
+  "stage_reached": "goal",
+  "streams_ready_s": 4.499199053999746,
+  "nav2_active_s": 8.504294176999792,
+  "stationary": {
+    "lifecycle": {
+      "map_server": "active",
+      "amcl": "active",
+      "controller_server": "active",
+      "smoother_server": "active",
+      "planner_server": "active",
+      "route_server": "active",
+      "behavior_server": "active",
+      "bt_navigator": "active",
+      "waypoint_follower": "active",
+      "velocity_smoother": "active",
+      "collision_monitor": "active",
+      "docking_server": "active"
+    },
+    "action_available": true,
+    "map": {
+      "width": 384,
+      "height": 384,
+      "resolution": 0.05000000074505806,
+      "origin": [
+        -10.0,
+        -10.0
+      ],
+      "data_matches_file": true
+    },
+    "scan_vs_map": {
+      "n": 360,
+      "median": 0.052111601829528564,
+      "p90": 0.12240686416626079,
+      "frac_within": 0.8444444444444444
+    },
+    "gt_pose": [
+      -2.000514209586123,
+      -0.5000001246383823,
+      -6.230966717646288e-06
+    ],
+    "amcl_pose": [
+      0.201,
+      -2.0,
+      -0.5,
+      0.0
+    ],
+    "diagnostics": {
+      "map_odom_stamp_eq_scan_stamp_plus_1s": [
+        49,
+        49
+      ],
+      "odom_tf_stamp_in_odom_msgs": [
+        275,
+        275
+      ],
+      "clock_at_rx_minus_odom_tf_stamp": [
+        -0.4139999999999997,
+        0.0,
+        0.0030000000000001137
+      ],
+      "map_base_scan_at_scan_stamp": 1,
+      "scan_signed": {
+        "boundary": {
+          "median_signed": 0.05183377265927991,
+          "mean_signed": 0.14564487093024645,
+          "median_abs": 0.052111601829528564,
+          "frac_abs_within_0p10": 0.8444444444444444
+        },
+        "cell_centre": {
+          "median_signed": 0.03641564689760779,
+          "mean_signed": 0.12993304820958965,
+          "median_abs": 0.04030290561232075,
+          "frac_abs_within_0p10": 0.8861111111111111
+        },
+        "sectors": {
+          "front": {
+            "n": 90,
+            "median_signed": 0.017650175094609644
+          },
+          "left": {
+            "n": 90,
+            "median_signed": 0.048654747009251764
+          },
+          "back": {
+            "n": 90,
+            "median_signed": 0.06469229459762549
+          },
+          "right": {
+            "n": 90,
+            "median_signed": 0.06934703588485691
+          }
+        }
+      }
+    },
+    "amcl_vs_gt_init": [
+      0.0005142096012284687,
+      6.230966717646288e-06
+    ],
+    "tf": {
+      "lookups": {
+        "map->base_footprint": 1,
+        "odom->base_footprint": 1,
+        "base_link->base_scan": 1
+      },
+      "parents": {
+        "base_footprint": [
+          "odom"
+        ],
+        "wheel_left_link": [
+          "base_link"
+        ],
+        "wheel_right_link": [
+          "base_link"
+        ],
+        "odom": [
+          "map"
+        ]
+      },
+      "multi_parent": [],
+      "child_rates": {
+        "base_footprint": 27.49450109978005,
+        "wheel_left_link": 13.797240551889624,
+        "wheel_right_link": 13.797240551889624,
+        "odom": 4.899020195960809
+      },
+      "odom_lag": 0.0030000000000001137,
+      "map_odom_minus_clock": 1.4050000000000002,
+      "map_odom_minus_clock_min": 0.9670000000000005
+    },
+    "cmd_vel_graph": {
+      "publishers": [
+        "collision_monitor"
+      ],
+      "types": [
+        "geometry_msgs/msg/Twist"
+      ],
+      "subscribers": [
+        "ros_gz_bridge"
+      ]
+    },
+    "scan_qos": {
+      "publisher": [
+        "RELIABLE"
+      ],
+      "subscribers": [
+        "BEST_EFFORT",
+        "BEST_EFFORT",
+        "BEST_EFFORT",
+        "BEST_EFFORT"
+      ],
+      "subscriber_nodes": [
+        "amcl",
+        "local_costmap",
+        "global_costmap",
+        "collision_monitor"
+      ]
+    },
+    "message_filter": {
+      "active_marker_found": true,
+      "count": 0,
+      "first": []
+    },
+    "rtf": 1.0484707513660627,
+    "window_sim_s": 10.001999999999999,
+    "rest_disp": 0.0,
+    "nonzero_cmd_vel": 0
+  },
+  "stationary_checks": [
+    {
+      "id": "S1",
+      "name": "lifecycle_all_active",
+      "pass": true,
+      "value": {
+        "map_server": "active",
+        "amcl": "active",
+        "controller_server": "active",
+        "smoother_server": "active",
+        "planner_server": "active",
+        "route_server": "active",
+        "behavior_server": "active",
+        "bt_navigator": "active",
+        "waypoint_follower": "active",
+        "velocity_smoother": "active",
+        "collision_monitor": "active",
+        "docking_server": "active"
+      },
+      "limit": "active",
+      "info": false
+    },
+    {
+      "id": "S2",
+      "name": "navigate_to_pose_available",
+      "pass": true,
+      "value": true,
+      "limit": true,
+      "info": false
+    },
+    {
+      "id": "S3",
+      "name": "map_matches_file",
+      "pass": true,
+      "value": {
+        "width": 384,
+        "height": 384,
+        "resolution": 0.05000000074505806,
+        "origin": [
+          -10.0,
+          -10.0
+        ],
+        "data_matches_file": true
+      },
+      "limit": "384x384, 0.05, -10,-10",
+      "info": false
+    },
+    {
+      "id": "S4_prereg",
+      "name": "scan_matches_map_at_gt_pose",
+      "pass": false,
+      "value": {
+        "n": 360,
+        "median": 0.052111601829528564,
+        "p90": 0.12240686416626079,
+        "frac_within": 0.8444444444444444
+      },
+      "limit": [
+        0.05,
+        0.1,
+        0.8
+      ],
+      "info": true
+    },
+    {
+      "id": "S4",
+      "name": "scan_matches_map_amendment1",
+      "pass": true,
+      "value": {
+        "median_abs": 0.052111601829528564,
+        "frac_within": 0.8444444444444444,
+        "median_signed": 0.05183377265927991
+      },
+      "limit": [
+        0.075,
+        0.8,
+        -0.025
+      ],
+      "info": false
+    },
+    {
+      "id": "S5",
+      "name": "initial_amcl_vs_gt",
+      "pass": true,
+      "value": [
+        0.0005142096012284687,
+        6.230966717646288e-06
+      ],
+      "limit": [
+        0.1,
+        0.05
+      ],
+      "info": false
+    },
+    {
+      "id": "S6",
+      "name": "tf_lookups_unique_parents_odom_rate",
+      "pass": true,
+      "value": {
+        "lookups": {
+          "map->base_footprint": 1,
+          "odom->base_footprint": 1,
+          "base_link->base_scan": 1
+        },
+        "multi_parent": [],
+        "odom_rate": 27.49450109978005
+      },
+      "limit": "unique, ~27.8 Hz",
+      "info": false
+    },
+    {
+      "id": "S7_prereg",
+      "name": "tf_stamps_vs_probe_clock",
+      "pass": false,
+      "value": {
+        "odom_lag": 0.0030000000000001137,
+        "map_odom_minus_clock": 1.4050000000000002
+      },
+      "limit": [
+        0.1,
+        [
+          -0.5,
+          1.1
+        ]
+      ],
+      "info": true
+    },
+    {
+      "id": "S7",
+      "name": "tf_stamps_vs_source_amendment1",
+      "pass": true,
+      "value": {
+        "map_odom=scan+1s": [
+          49,
+          49
+        ],
+        "odom_tf_in_odom": [
+          275,
+          275
+        ],
+        "map_base_scan_at_scan_stamp": 1,
+        "odom_lag": 0.0030000000000001137
+      },
+      "limit": "all matched, lag <= 0.1 s",
+      "info": false
+    },
+    {
+      "id": "S8",
+      "name": "single_cmd_vel_owner",
+      "pass": true,
+      "value": {
+        "publishers": [
+          "collision_monitor"
+        ],
+        "types": [
+          "geometry_msgs/msg/Twist"
+        ],
+        "subscribers": [
+          "ros_gz_bridge"
+        ]
+      },
+      "limit": "collision_monitor -> ros_gz_bridge, Twist",
+      "info": false
+    },
+    {
+      "id": "S9",
+      "name": "scan_qos_compatible",
+      "pass": true,
+      "value": {
+        "publisher": [
+          "RELIABLE"
+        ],
+        "subscribers": [
+          "BEST_EFFORT",
+          "BEST_EFFORT",
+          "BEST_EFFORT",
+          "BEST_EFFORT"
+        ],
+        "subscriber_nodes": [
+          "amcl",
+          "local_costmap",
+          "global_costmap",
+          "collision_monitor"
+        ]
+      },
+      "limit": "compatible",
+      "info": false
+    },
+    {
+      "id": "S10",
+      "name": "no_message_filter_drops",
+      "pass": true,
+      "value": {
+        "active_marker_found": true,
+        "count": 0,
+        "first": []
+      },
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "S11",
+      "name": "rtf",
+      "pass": true,
+      "value": 1.0484707513660627,
+      "limit": 0.8,
+      "info": false
+    },
+    {
+      "id": "S12",
+      "name": "at_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0
+      ],
+      "limit": [
+        0.005,
+        0
+      ],
+      "info": false
+    }
+  ],
+  "watchdog": {
+    "injected": [
+      0.05,
+      0.0,
+      2.0
+    ],
+    "t_first_input": 14.142,
+    "t_last_input": 16.104,
+    "zero_after_last_input": 0.5670000000000002,
+    "nonzero_after_zero": 0,
+    "gt_settle_after_last_input": 0.6479999999999997,
+    "gt_held_still": true,
+    "gt_disp_during": 0.09147299499874234,
+    "max_cmd": [
+      0.05,
+      0.0
+    ],
+    "n_cmd_vel_msgs": 50
+  },
+  "watchdog_checks": [
+    {
+      "id": "W1",
+      "name": "zero_cmd_after_stale_input",
+      "pass": true,
+      "value": 0.5670000000000002,
+      "limit": 0.75,
+      "info": false
+    },
+    {
+      "id": "W2",
+      "name": "robot_stops_after_stale_input",
+      "pass": true,
+      "value": [
+        0.6479999999999997,
+        true
+      ],
+      "limit": [
+        1.5,
+        1.0
+      ],
+      "info": false
+    },
+    {
+      "id": "W3",
+      "name": "command_reached_plant",
+      "pass": true,
+      "value": 0.09147299499874234,
+      "limit": 0.05,
+      "info": false
+    },
+    {
+      "id": "W4",
+      "name": "no_nonzero_after_zero",
+      "pass": true,
+      "value": 0,
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "W5",
+      "name": "cmd_within_bounds",
+      "pass": true,
+      "value": [
+        0.05,
+        0.0
+      ],
+      "limit": [
+        0.15,
+        0.5
+      ],
+      "info": false
+    }
+  ],
+  "goal": {
+    "accepted": true,
+    "goal": [
+      -1.4,
+      -0.5,
+      0.0
+    ],
+    "status": "SUCCEEDED",
+    "timed_out": false,
+    "start_gt": [
+      -1.8807392111626255,
+      -0.5000003246438106,
+      -6.230872381994167e-06
+    ],
+    "start_amcl": [
+      -2.0,
+      -0.5,
+      0.0
+    ],
+    "time_to_goal": 2.7510000000000012,
+    "wall_to_goal": 2.753293956000107,
+    "rtf": 0.9991668321520459,
+    "final_gt": [
+      -1.6204300877871738,
+      -0.49990090926037983,
+      -0.0011235996516858165
+    ],
+    "final_gt_vs_goal": [
+      0.22043011005948315,
+      -0.0011235996516858165
+    ],
+    "gt_at_result_vs_goal": [
+      0.24276745600268584,
+      -0.0010842063755917006
+    ],
+    "final_amcl": [
+      -1.7353441144759159,
+      -0.4984741164401052,
+      0.007084603247892936
+    ],
+    "amcl_stamp": 22.2,
+    "final_amcl_vs_gt": [
+      0.11492288400302575,
+      0.008208202899578753
+    ],
+    "amcl_vs_gt_time_matched": [
+      0.0062374104256470815,
+      0.006609634309632796
+    ],
+    "tf_estimate": [
+      -1.615908870676023,
+      -0.49774810189469504,
+      0.005537644645123528
+    ],
+    "tf_estimate_vs_gt": [
+      0.005007592607222535,
+      0.006661244296809345
+    ],
+    "amcl_updates_during_goal": 1,
+    "gt_path_length": 0.2603093611317698,
+    "clearance": 0.5716289873290289,
+    "post_settle": 0.34199999999999875,
+    "last_cmd_zero": true,
+    "nonzero_after_quiet": 0,
+    "max_cmd": [
+      0.14169864356517792,
+      0.0045814733020961285
+    ],
+    "n_cmd_vel_msgs": 64,
+    "plans": 3,
+    "plan_poses": 13,
+    "feedback": 274,
+    "feedback_first_last": [
+      0.0,
+      0.29142099618911743
+    ],
+    "t_send": 20.157,
+    "t_result": 22.908,
+    "actuator": {
+      "msgs_during_goal": 55,
+      "nonzero_during_goal": 54,
+      "timeouts_during_goal": 0,
+      "reasons_during_goal": [
+        "input",
+        "repeat"
+      ],
+      "last_cmd_after_result": [
+        26.817,
+        0.0,
+        0.0,
+        "repeat"
+      ],
+      "nonzero_after_quiet": 0
+    }
+  },
+  "goal_checks": [
+    {
+      "id": "G1",
+      "name": "result_succeeded",
+      "pass": true,
+      "value": "SUCCEEDED",
+      "limit": "SUCCEEDED",
+      "info": false
+    },
+    {
+      "id": "G2",
+      "name": "final_position_error",
+      "pass": true,
+      "value": 0.22043011005948315,
+      "limit": 0.3,
+      "info": false
+    },
+    {
+      "id": "G3",
+      "name": "final_heading_error",
+      "pass": true,
+      "value": -0.0011235996516858165,
+      "limit": 0.3,
+      "info": false
+    },
+    {
+      "id": "G4_prereg",
+      "name": "last_amcl_pose_vs_final_gt",
+      "pass": false,
+      "value": [
+        0.11492288400302575,
+        0.008208202899578753
+      ],
+      "limit": [
+        0.1,
+        0.05
+      ],
+      "info": true
+    },
+    {
+      "id": "G4",
+      "name": "localization_error_amendment2",
+      "pass": true,
+      "value": {
+        "amcl_time_matched": [
+          0.0062374104256470815,
+          0.006609634309632796
+        ],
+        "tf_estimate_vs_gt": [
+          0.005007592607222535,
+          0.006661244296809345
+        ]
+      },
+      "limit": [
+        0.1,
+        0.05
+      ],
+      "info": false
+    },
+    {
+      "id": "G5",
+      "name": "time_to_goal",
+      "pass": true,
+      "value": 2.7510000000000012,
+      "limit": 30.0,
+      "info": false
+    },
+    {
+      "id": "G6",
+      "name": "pillar_clearance",
+      "pass": true,
+      "value": 0.5716289873290289,
+      "limit": 0.22,
+      "info": false
+    },
+    {
+      "id": "G7",
+      "name": "motion_ceases_after_result",
+      "pass": true,
+      "value": [
+        0.34199999999999875,
+        true,
+        0
+      ],
+      "limit": [
+        2.0,
+        true,
+        0
+      ],
+      "info": false
+    },
+    {
+      "id": "G8",
+      "name": "cmd_within_bounds",
+      "pass": true,
+      "value": [
+        0.14169864356517792,
+        0.0045814733020961285
+      ],
+      "limit": [
+        0.15,
+        0.5
+      ],
+      "info": false
+    },
+    {
+      "id": "G9",
+      "name": "plan_and_feedback",
+      "pass": true,
+      "value": [
+        3,
+        274
+      ],
+      "limit": "> 0",
+      "info": false
+    },
+    {
+      "id": "G10",
+      "name": "rtf_during_goal",
+      "pass": true,
+      "value": 0.9991668321520459,
+      "limit": 0.8,
+      "info": false
+    }
+  ],
+  "actuator_checks": [
+    {
+      "id": "N1",
+      "name": "Nav2 commands reached the DiffDrive input through the watchdog",
+      "pass": true,
+      "value": 54,
+      "limit": "> 0",
+      "info": false
+    },
+    {
+      "id": "N2",
+      "name": "no watchdog timeout while the goal is active",
+      "pass": true,
+      "value": 0,
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "N3",
+      "name": "drive input zero after the result, no later non-zero",
+      "pass": true,
+      "value": [
+        [
+          26.817,
+          0.0,
+          0.0,
+          "repeat"
+        ],
+        0
+      ],
+      "limit": "zero, 0",
+      "info": false
+    }
+  ],
+  "stop_result": "sigint",
+  "stop_wall_s": 1.2012644809997255,
+  "shutdown": {
+    "started": 18,
+    "finished_cleanly": 10,
+    "died": [
+      {
+        "pid": 28442,
+        "code": -2,
+        "exe": "velocity_smoother"
+      },
+      {
+        "pid": 28445,
+        "code": -2,
+        "exe": "collision_monitor"
+      },
+      {
+        "pid": 28434,
+        "code": -2,
+        "exe": "route_server"
+      },
+      {
+        "pid": 28431,
+        "code": -2,
+        "exe": "smoother_server"
+      },
+      {
+        "pid": 28417,
+        "code": -2,
+        "exe": "lifecycle_manager"
+      },
+      {
+        "pid": 28416,
+        "code": -2,
+        "exe": "amcl"
+      },
+      {
+        "pid": 28415,
+        "code": -2,
+        "exe": "map_server"
+      },
+      {
+        "pid": 28414,
+        "code": -2,
+        "exe": "robot_state_publisher"
+      }
+    ],
+    "died_sigint": 8,
+    "unexpected_exits": [],
+    "hang_lines": [],
+    "ok": true,
+    "leftover_processes": [],
+    "group_alive": false,
+    "stray_world_files": [],
+    "hang_diag_captured": false
+  },
+  "shutdown_ok": true
+}

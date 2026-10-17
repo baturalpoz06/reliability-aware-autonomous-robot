@@ -1,0 +1,289 @@
+{
+ "run_id": "s4_start_01",
+ "mode": "nav2",
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "crash": null,
+ "cmd": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "domain_id": 198,
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "6362b5406afc9965956eb1c4dbaa2d51a553a6f1d1e7ae9fd03abbd65ee89ba1",
+  "src_files": 46,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "ld_preload": "/home/user/projects/reliability-aware-autonomous-robot/results/task6_2/tools/ptrace_any.so",
+ "loadavg_start": "0.94 1.94 1.58 1/630 32263",
+ "udp_start": {
+  "InDatagrams": 1510750,
+  "NoPorts": 235953,
+  "InErrors": 5459,
+  "OutDatagrams": 1691035,
+  "RcvbufErrors": 5459,
+  "SndbufErrors": 0,
+  "InCsumErrors": 0,
+  "IgnoredMulti": 24,
+  "MemErrors": 0
+ },
+ "ready_s": 8.419116617000327,
+ "udp_at_ready": {
+  "InDatagrams": 27095,
+  "NoPorts": 2181,
+  "InErrors": 22,
+  "OutDatagrams": 28665,
+  "RcvbufErrors": 22
+ },
+ "udp_socket_drops_at_ready": {
+  "meta_unicast": 22
+ },
+ "manager_cleanup": null,
+ "t_sigint": 9.420565978000013,
+ "stop_result": "sigterm",
+ "stop_wall_s": 41.13830731799999,
+ "gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.69
+ },
+ "change_state_drops": [],
+ "managers_active": 2,
+ "last_manager_transition": [
+  "[lifecycle_manager-18] [INFO] [1792224867.352582089] [lifecycle_manager_navigation]: Activating waypoint_follower",
+  "[lifecycle_manager-18] [INFO] [1792224867.476212585] [lifecycle_manager_navigation]: Activating docking_server"
+ ],
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 18,
+  "died": [],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true
+ },
+ "escalations": [],
+ "leftovers": [],
+ "stray_worlds": [
+  "/tmp/rar_world__hp0q_1g.sdf"
+ ],
+ "udp_total": {
+  "InDatagrams": 36853,
+  "NoPorts": 2788,
+  "InErrors": 22,
+  "OutDatagrams": 38925,
+  "RcvbufErrors": 22
+ },
+ "loadavg_samples": [
+  [
+   0.0,
+   "0.94"
+  ],
+  [
+   1.0,
+   "0.94"
+  ],
+  [
+   2.0,
+   "0.94"
+  ],
+  [
+   3.0,
+   "1.18"
+  ],
+  [
+   4.0,
+   "1.18"
+  ],
+  [
+   5.0,
+   "1.18"
+  ],
+  [
+   6.0,
+   "1.18"
+  ],
+  [
+   7.0,
+   "1.18"
+  ],
+  [
+   8.0,
+   "1.65"
+  ],
+  [
+   9.0,
+   "1.65"
+  ],
+  [
+   10.0,
+   "1.65"
+  ],
+  [
+   11.0,
+   "1.65"
+  ],
+  [
+   12.0,
+   "1.65"
+  ],
+  [
+   13.0,
+   "1.52"
+  ],
+  [
+   14.0,
+   "1.52"
+  ],
+  [
+   15.0,
+   "1.52"
+  ],
+  [
+   16.0,
+   "1.52"
+  ],
+  [
+   17.0,
+   "1.52"
+  ],
+  [
+   18.0,
+   "1.47"
+  ],
+  [
+   19.0,
+   "1.47"
+  ],
+  [
+   20.0,
+   "1.47"
+  ],
+  [
+   21.0,
+   "1.47"
+  ],
+  [
+   22.0,
+   "1.47"
+  ],
+  [
+   23.0,
+   "1.36"
+  ],
+  [
+   24.0,
+   "1.36"
+  ],
+  [
+   25.0,
+   "1.36"
+  ],
+  [
+   26.0,
+   "1.36"
+  ],
+  [
+   27.0,
+   "1.36"
+  ],
+  [
+   28.0,
+   "1.25"
+  ],
+  [
+   29.0,
+   "1.25"
+  ],
+  [
+   30.0,
+   "1.25"
+  ],
+  [
+   31.0,
+   "1.25"
+  ],
+  [
+   32.0,
+   "1.25"
+  ],
+  [
+   33.0,
+   "1.15"
+  ],
+  [
+   34.0,
+   "1.15"
+  ],
+  [
+   35.0,
+   "1.15"
+  ],
+  [
+   36.0,
+   "1.15"
+  ],
+  [
+   37.0,
+   "1.15"
+  ],
+  [
+   38.0,
+   "1.06"
+  ],
+  [
+   39.0,
+   "1.06"
+  ],
+  [
+   40.0,
+   "1.06"
+  ],
+  [
+   41.0,
+   "1.06"
+  ],
+  [
+   42.0,
+   "1.06"
+  ],
+  [
+   43.0,
+   "0.97"
+  ],
+  [
+   44.0,
+   "0.97"
+  ],
+  [
+   45.0,
+   "0.97"
+  ],
+  [
+   46.0,
+   "0.97"
+  ],
+  [
+   47.0,
+   "0.97"
+  ],
+  [
+   48.0,
+   "0.89"
+  ],
+  [
+   49.0,
+   "0.89"
+  ],
+  [
+   50.0,
+   "0.89"
+  ]
+ ],
+ "hang_diag": null
+}

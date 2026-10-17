@@ -1,0 +1,15 @@
+build/rar_sim_bringup/pytest.xml: 91 tests, 0 errors, 2 failures, 0 skipped
+- rar_sim_bringup.test.test_watchdog_sim test_nav2_velocity_smoother_crash_stops_the_robot
+  <<< failure message
+    AssertionError: {'died': [{'code': -9, 'exe': 'velocity_smoother', 'pid': 43410}, {'code': -2, 'exe': 'map_server', 'pid': 43382}, {'c...t_follower', 'pid': 43409}, ...], 'died_sigint': 1, 'expected_kill': ['velocity_smoother'], 'finished_cleanly': 4, ...}
+    assert False
+     +  where False = all(<generator object test_nav2_velocity_smoother_crash_stops_the_robot.<locals>.<genexpr> at 0x7cb2f82d4930>)
+  >>>
+- rar_sim_bringup.test.test_wheel_separation_regression test_default_model_rotation_matches_command_in_both_directions
+  <<< failure message
+    AssertionError: (True, 'sigint', 3, ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalati...'", "[ERROR] [gz-1]: process has died [pid 43984, exit code -9, cmd 'gz sim -r -s -v3 /tmp/rar_world_vbbthuha.sdf']."])
+    assert (True and 3 == 0)
+  >>>
+
+Summary: 103 tests, 0 errors, 2 failures, 0 skipped
+test-result exit 1

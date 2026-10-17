@@ -12,6 +12,7 @@ DRIVER = textwrap.dedent('''
     import json, subprocess, sys, time
     import rclpy
     from geometry_msgs.msg import Twist
+    from nav_msgs.msg import Odometry
     from rosgraph_msgs.msg import Clock
     rclpy.init()
     node = rclpy.create_node('ownership_probe')
@@ -36,20 +37,30 @@ DRIVER = textwrap.dedent('''
     res['no_clock'] = run_helper(['--linear', '0.1', '--duration', '1'])           # exit 3, no publication
     clock_pub = node.create_publisher(Clock, '/clock', 10)
     owner_pub = node.create_publisher(Twist, '/cmd_vel', 10)                         # a competing owner, silent
-    t = {'v': 0.0}
+    odom_pub = node.create_publisher(Odometry, '/odom', 10)
+    t = {'v': 0.0, 'odom': None}                    # odom: None = silent, else the reported (v, w)
     def tick():
         t['v'] += 0.01
         m = Clock(); m.clock.sec = int(t['v']); m.clock.nanosec = int((t['v'] % 1) * 1e9); clock_pub.publish(m)
+        if t['odom'] is not None and int(round(t['v'] * 100)) % 3 == 0:     # ~33 Hz, stamped with the clock
+            o = Odometry(); o.header.stamp = m.clock
+            o.twist.twist.linear.x, o.twist.twist.angular.z = t['odom']
+            odom_pub.publish(o)
     node.create_timer(0.01, tick)
     time.sleep(1.0)
     res['other_owner'] = run_helper(['--linear', '0.1', '--duration', '1'])        # exit 4, no publication
-    res['stop_with_owner'] = run_helper(['--stop'])                                  # explicit stop still zeros
+    t['odom'] = (0.0, 0.0)
+    res['stop_with_owner'] = run_helper(['--stop'])      # explicit stop still zeros; stationary odometry -> 0
+    t['odom'] = (0.0, 0.3)
+    res['stop_moving'] = run_helper(['--stop'])          # zeros delivered, odometry still turning -> 8
+    t['odom'] = None
+    res['stop_no_odom'] = run_helper(['--stop'])         # zeros delivered, no odometry -> 8
     print(json.dumps(res))
     rclpy.shutdown()
 ''')
 
 
-def test_refusals_publish_nothing_and_explicit_stop_sends_zeros():
+def test_refusals_publish_nothing_and_explicit_stop_sends_zeros_and_requires_a_verified_stop():
     env = dict(os.environ, ROS_DOMAIN_ID=str(DOMAIN), ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST')
     cp = subprocess.run([sys.executable, '-c', DRIVER], env=env, capture_output=True, text=True, timeout=150)
     assert cp.returncode == 0, cp.stderr[-600:]
@@ -59,6 +70,11 @@ def test_refusals_publish_nothing_and_explicit_stop_sends_zeros():
     stop = res['stop_with_owner']
     assert stop['rc'] == 0 and len(stop['msgs']) >= 5 and all(m == [0.0, 0.0] or tuple(m) == (0.0, 0.0)
                                                               for m in stop['msgs']), stop
+    assert 'robot stationary in wheel odometry' in stop['out'] and 'may override the zero' in stop['out'], stop
+    for key in ('stop_moving', 'stop_no_odom'):
+        r = res[key]
+        assert r['rc'] == 8 and 'not confirmed stationary' in r['out'], (key, r)
+        assert len(r['msgs']) >= 5 and all(tuple(m) == (0.0, 0.0) for m in r['msgs']), (key, r)
 
 
 INTERRUPT_DRIVER = textwrap.dedent('''
@@ -122,3 +138,42 @@ def test_interrupts_at_random_moments_always_exit_130_with_zero_tail():
         assert 'interrupted' in r['err'], r
         assert r['moving_msgs'] >= 1, r
         assert len(r['tail']) == 5 and all(tuple(m) == (0.0, 0.0) for m in r['tail']), r
+
+
+NO_SUB_DRIVER = textwrap.dedent('''
+    import json, subprocess, time
+    import rclpy
+    from rosgraph_msgs.msg import Clock
+    rclpy.init()
+    node = rclpy.create_node('no_subscriber_probe')       # publishes /clock, nobody subscribes to /cmd_vel
+    clock_pub = node.create_publisher(Clock, '/clock', 10)
+    t = {'v': 0.0}
+    def tick():
+        t['v'] += 0.01
+        m = Clock(); m.clock.sec = int(t['v']); m.clock.nanosec = int((t['v'] % 1) * 1e9); clock_pub.publish(m)
+    node.create_timer(0.01, tick)
+    def run_helper(args):
+        p = subprocess.Popen(['ros2', 'run', 'rar_sim_bringup', 'rar_move'] + args, stdout=subprocess.PIPE,
+                             stderr=subprocess.STDOUT, text=True, start_new_session=True)
+        end = time.monotonic() + 40
+        while p.poll() is None and time.monotonic() < end:
+            rclpy.spin_once(node, timeout_sec=0.02)
+        if p.poll() is None:
+            p.kill()
+        return {'rc': p.returncode, 'out': p.communicate()[0].strip()[-300:]}
+    time.sleep(1.0)
+    print(json.dumps({'move': run_helper(['--linear', '0.1', '--duration', '1']), 'stop': run_helper(['--stop'])}))
+    rclpy.shutdown()
+''')
+
+
+def test_no_matched_subscriber_refuses_motion_and_warns_on_stop():
+    """Task 6 fix: commands are not sent into an unmatched publisher (they would be silently dropped)."""
+    env = dict(os.environ, ROS_DOMAIN_ID=str(DOMAIN + 21 if DOMAIN + 21 <= 232 else DOMAIN - 21),
+               ROS_AUTOMATIC_DISCOVERY_RANGE='LOCALHOST')
+    cp = subprocess.run([sys.executable, '-c', NO_SUB_DRIVER], env=env, capture_output=True, text=True, timeout=150)
+    assert cp.returncode == 0, cp.stderr[-600:]
+    res = json.loads(cp.stdout.strip().splitlines()[-1])
+    assert res['move']['rc'] == 6 and 'no /cmd_vel subscriber matched' in res['move']['out'], res['move']
+    # --stop still attempts the zeros but must not report success when delivery is unconfirmed
+    assert res['stop']['rc'] == 7 and 'warning: no /cmd_vel subscriber matched' in res['stop']['out'], res['stop']

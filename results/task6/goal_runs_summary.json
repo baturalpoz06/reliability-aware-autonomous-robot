@@ -1,0 +1,213 @@
+[
+ {
+  "run": "nav2_goal_01",
+  "gate_fail": [
+   "G4"
+  ],
+  "info_fail": [
+   "S4_prereg",
+   "S7_prereg"
+  ],
+  "scan_median_abs": 0.0539,
+  "sectors": {
+   "front": 0.017,
+   "left": 0.049,
+   "back": 0.066,
+   "right": 0.07
+  },
+  "rtf_stationary": 1.043,
+  "wd_zero_after": 0.582,
+  "wd_settle": 0.663,
+  "wd_disp": 0.09,
+  "status": "SUCCEEDED",
+  "time_to_goal": 2.847,
+  "wall_to_goal": 2.85,
+  "rtf_goal": 0.999,
+  "start_gt": [
+   -1.881,
+   -0.5,
+   -0.0
+  ],
+  "final_gt": [
+   -1.62,
+   -0.5,
+   -0.003
+  ],
+  "final_vs_goal": [
+   0.22,
+   -0.003
+  ],
+  "at_result_vs_goal": [
+   0.238,
+   -0.003
+  ],
+  "amcl_time_matched": null,
+  "tf_est_vs_gt": null,
+  "stale_amcl_vs_gt": [
+   0.1019,
+   0.0061
+  ],
+  "amcl_updates": null,
+  "path_len": 0.261,
+  "clearance": 0.571,
+  "post_settle": 0.297,
+  "max_cmd": [
+   0.14,
+   0.0037
+  ],
+  "plans": 3,
+  "feedback": 279,
+  "shutdown": [
+   "sigint",
+   true,
+   7,
+   0,
+   0
+  ],
+  "prereg_sha": "9d7852f30ac1"
+ },
+ {
+  "run": "nav2_goal_02",
+  "gate_fail": [],
+  "info_fail": [
+   "S4_prereg",
+   "S7_prereg",
+   "G4_prereg"
+  ],
+  "scan_median_abs": 0.0546,
+  "sectors": {
+   "front": 0.019,
+   "left": 0.047,
+   "back": 0.064,
+   "right": 0.066
+  },
+  "rtf_stationary": 1.053,
+  "wd_zero_after": 0.603,
+  "wd_settle": 0.675,
+  "wd_disp": 0.09,
+  "status": "SUCCEEDED",
+  "time_to_goal": 2.955,
+  "wall_to_goal": 2.96,
+  "rtf_goal": 0.999,
+  "start_gt": [
+   -1.88,
+   -0.5,
+   -0.0
+  ],
+  "final_gt": [
+   -1.623,
+   -0.501,
+   -0.002
+  ],
+  "final_vs_goal": [
+   0.223,
+   -0.002
+  ],
+  "at_result_vs_goal": [
+   0.241,
+   -0.002
+  ],
+  "amcl_time_matched": [
+   0.0053,
+   0.0089
+  ],
+  "tf_est_vs_gt": [
+   0.0054,
+   0.0089
+  ],
+  "stale_amcl_vs_gt": [
+   0.1225,
+   0.0079
+  ],
+  "amcl_updates": 1,
+  "path_len": 0.257,
+  "clearance": 0.574,
+  "post_settle": 0.276,
+  "max_cmd": [
+   0.1347,
+   0.0048
+  ],
+  "plans": 3,
+  "feedback": 294,
+  "shutdown": [
+   "sigint",
+   true,
+   7,
+   0,
+   0
+  ],
+  "prereg_sha": "1b4579c7a274"
+ },
+ {
+  "run": "nav2_goal_03",
+  "gate_fail": [],
+  "info_fail": [
+   "S4_prereg",
+   "S7_prereg",
+   "G4_prereg"
+  ],
+  "scan_median_abs": 0.0523,
+  "sectors": {
+   "front": 0.015,
+   "left": 0.044,
+   "back": 0.068,
+   "right": 0.066
+  },
+  "rtf_stationary": 1.048,
+  "wd_zero_after": 0.612,
+  "wd_settle": 0.687,
+  "wd_disp": 0.089,
+  "status": "SUCCEEDED",
+  "time_to_goal": 2.853,
+  "wall_to_goal": 2.86,
+  "rtf_goal": 0.999,
+  "start_gt": [
+   -1.881,
+   -0.5,
+   -0.0
+  ],
+  "final_gt": [
+   -1.627,
+   -0.5,
+   -0.0
+  ],
+  "final_vs_goal": [
+   0.227,
+   -0.0
+  ],
+  "at_result_vs_goal": [
+   0.245,
+   -0.0
+  ],
+  "amcl_time_matched": [
+   0.0041,
+   -0.0006
+  ],
+  "tf_est_vs_gt": [
+   0.0037,
+   -0.0005
+  ],
+  "stale_amcl_vs_gt": [
+   0.1111,
+   -0.0004
+  ],
+  "amcl_updates": 1,
+  "path_len": 0.253,
+  "clearance": 0.577,
+  "post_settle": 0.297,
+  "max_cmd": [
+   0.1363,
+   0.0042
+  ],
+  "plans": 3,
+  "feedback": 284,
+  "shutdown": [
+   "sigint",
+   true,
+   9,
+   0,
+   0
+  ],
+  "prereg_sha": "1b4579c7a274"
+ }
+]

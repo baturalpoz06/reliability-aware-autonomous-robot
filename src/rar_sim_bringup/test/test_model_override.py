@@ -9,7 +9,9 @@ import pytest
 HERE = os.path.dirname(os.path.abspath(__file__))
 OVERRIDE = os.path.join(HERE, '..', 'models', 'turtlebot3_waffle_imu_fixed.sdf.xacro')   # IMU fix only, 0.287 reference
 CANDIDATE = os.path.join(HERE, '..', 'models', 'turtlebot3_waffle_imu_sep288.sdf.xacro')  # default since Task 5
+RAR = os.path.join(HERE, '..', 'models', 'turtlebot3_waffle_rar.sdf.xacro')                 # default since Task 6.1
 LAUNCH = os.path.join(HERE, '..', 'launch', 'sim_headless.launch.py')
+WATCHDOG_CMAKE = os.path.join(HERE, '..', '..', 'rar_gz_watchdog', 'CMakeLists.txt')
 UPSTREAM = '/opt/ros/jazzy/share/nav2_minimal_tb3_sim/urdf/gz_waffle.sdf.xacro'
 
 
@@ -97,5 +99,45 @@ def test_wheel_separation_equals_wheel_centre_distance():
     assert abs(sep - (max(ys) - min(ys))) < 1e-9
 
 
-def test_launch_default_is_the_candidate_model():
-    assert 'turtlebot3_waffle_imu_sep288.sdf.xacro' in open(LAUNCH).read()
+def test_launch_default_is_the_watchdog_model():
+    import re
+    text = open(LAUNCH).read()
+    m = re.search(r"'robot_sdf',\s*default_value=os\.path\.join\(pkg, 'models', '([^']+)'\)", text)
+    assert m and m.group(1) == 'turtlebot3_waffle_rar.sdf.xacro', m and m.group(1)
+    assert 'GZ_SIM_SYSTEM_PLUGIN_PATH' in text and "get_package_prefix('rar_gz_watchdog')" in text
+
+
+def test_watchdog_model_differs_from_candidate_only_by_watchdog():
+    """Task 6.1: the only approved change to the Task 5 model is the watchdog block and DiffDrive's input topic."""
+    removed, added = _diff(CANDIDATE, RAR)
+    assert removed == ['<topic>$(arg namespace)/cmd_vel</topic>'], removed
+    code, in_comment = [], False
+    for a in added:
+        if a.startswith('<!--') or in_comment:
+            in_comment = not a.endswith('-->')
+            continue
+        code.append(a)
+    assert code == ['<plugin', 'filename="rar_cmd_vel_watchdog"', 'name="rar_gz_watchdog::CmdVelWatchdog">',
+                    '<input_topic>$(arg namespace)/cmd_vel</input_topic>',
+                    '<output_topic>$(arg namespace)/cmd_vel_guarded</output_topic>',
+                    '<status_topic>$(arg namespace)/cmd_vel_watchdog/status</status_topic>',
+                    '<timeout>0.25</timeout>', '<zero_repeat_period>0.1</zero_repeat_period>',
+                    '<status_period>0.5</status_period>', '</plugin>', '',
+                    '<topic>$(arg namespace)/cmd_vel_guarded</topic>'], code
+
+
+def test_watchdog_feeds_diffdrive_and_matches_the_checks():
+    from rar_sim_bringup import watchdog_checks as wc
+    model = ET.parse(RAR).getroot().find('model')
+    plugins = {p.get('name'): p for p in model.findall('plugin')}
+    wd, dd = plugins['rar_gz_watchdog::CmdVelWatchdog'], plugins['gz::sim::systems::DiffDrive']
+    assert wd.findtext('output_topic') == dd.findtext('topic')            # the watchdog is DiffDrive's only feed
+    assert wd.findtext('input_topic') != dd.findtext('topic')
+    assert float(wd.findtext('timeout')) == wc.T_WD                      # experiments evaluate the same timeout
+    assert float(dd.findtext('max_linear_acceleration')) == wc.A_LIN
+    assert float(dd.findtext('max_angular_acceleration')) == wc.A_ANG
+    names = [p.get('name') for p in model.findall('plugin')]
+    assert names.index('rar_gz_watchdog::CmdVelWatchdog') < names.index('gz::sim::systems::DiffDrive')
+    # the SDF filename is the library built by rar_gz_watchdog
+    assert 'add_library(rar_cmd_vel_watchdog SHARED' in open(WATCHDOG_CMAKE).read()
+    assert wd.get('filename') == 'rar_cmd_vel_watchdog'

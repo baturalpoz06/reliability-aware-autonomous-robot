@@ -1,0 +1,470 @@
+{
+ "run_id": "wd_stop_plant_03",
+ "mode": "stop",
+ "variant": "plant",
+ "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+ "model_sha256": "b31469437d42751d12395df4aa81b2d5b2803843ce8799c617cf9f33fd9124df",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_imu_sep288.sdf.xacro"
+ ],
+ "started": "2026-10-16T11:25:56.647680",
+ "domain_id": 185,
+ "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5",
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "760c4a47fe27a73a74d00935d25f0af47a720ed74d0b4a9fd67638bd3dee89a7",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "2.58 3.01 2.13 1/492 30868",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "stop_plant_0",
+   "command": [
+    0.0,
+    0.5
+   ],
+   "delay": 0.0,
+   "competing": false,
+   "kill_bridge": false,
+   "nav2_kill_smoother": false,
+   "t_match": 3.243,
+   "t_first_input": 3.5940000000000003,
+   "t_loss": 5.601,
+   "graph_cmd_vel": {
+    "publishers": [
+     "rar_cmd_source_stop_plant_0"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   },
+   "t_stop_start": 5.616,
+   "t_stop_exit": 8.466,
+   "stop_exit": 0,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry",
+   "t_zero_at_drive_input": 7.536,
+   "t_gt_still": 7.878,
+   "gt_rate_before_stop": [
+    0.00449130578205269,
+    0.5000000000770547
+   ],
+   "gt_rate_at_exit": [
+    1.0157371567080545e-05,
+    2.482170847462861e-11
+   ],
+   "gt_end_rate": [
+    0.0,
+    0.0
+   ],
+   "t_end": 11.469,
+   "source_exit": -9,
+   "checks": [
+    {
+     "id": "X0",
+     "name": "robot was turning at the held command when --stop started",
+     "pass": true,
+     "value": [
+      0.00449130578205269,
+      0.5000000000770547
+     ],
+     "limit": 0.5,
+     "info": false
+    },
+    {
+     "id": "X1",
+     "name": "rar_move --stop exit 0",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "X2",
+     "name": "zero reached the DiffDrive input (gz /cmd_vel)",
+     "pass": true,
+     "value": 7.536,
+     "limit": "present",
+     "info": false
+    },
+    {
+     "id": "X3",
+     "name": "GT still after the zero and stays still",
+     "pass": true,
+     "value": 0.3420000000000005,
+     "limit": 0.55,
+     "info": false
+    },
+    {
+     "id": "X4",
+     "name": "success reported only after the robot was still",
+     "pass": true,
+     "value": [
+      7.878,
+      8.466
+     ],
+     "limit": "still <= exit",
+     "info": false
+    }
+   ]
+  },
+  {
+   "label": "stop_plant_1",
+   "command": [
+    0.0,
+    0.5
+   ],
+   "delay": 3.0,
+   "competing": false,
+   "kill_bridge": false,
+   "nav2_kill_smoother": false,
+   "t_match": 12.252,
+   "t_first_input": 12.603,
+   "t_loss": 14.613,
+   "graph_cmd_vel": {
+    "publishers": [
+     "rar_cmd_source_stop_plant_0",
+     "rar_cmd_source_stop_plant_1"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   },
+   "t_stop_start": 17.628,
+   "t_stop_exit": 19.56,
+   "stop_exit": 0,
+   "stop_out": "rar_move: sent zero velocity; robot stationary in wheel odometry",
+   "t_zero_at_drive_input": 18.612,
+   "t_gt_still": 18.948,
+   "gt_rate_before_stop": [
+    0.004490691964359344,
+    0.5000000000693929
+   ],
+   "gt_rate_at_exit": [
+    9.756483987650582e-06,
+    2.383073162672324e-11
+   ],
+   "gt_end_rate": [
+    0.0,
+    0.0
+   ],
+   "t_end": 22.56,
+   "source_exit": -9,
+   "checks": [
+    {
+     "id": "X0",
+     "name": "robot was turning at the held command when --stop started",
+     "pass": true,
+     "value": [
+      0.004490691964359344,
+      0.5000000000693929
+     ],
+     "limit": 0.5,
+     "info": false
+    },
+    {
+     "id": "X1",
+     "name": "rar_move --stop exit 0",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "X2",
+     "name": "zero reached the DiffDrive input (gz /cmd_vel)",
+     "pass": true,
+     "value": 18.612,
+     "limit": "present",
+     "info": false
+    },
+    {
+     "id": "X3",
+     "name": "GT still after the zero and stays still",
+     "pass": true,
+     "value": 0.3360000000000021,
+     "limit": 0.55,
+     "info": false
+    },
+    {
+     "id": "X4",
+     "name": "success reported only after the robot was still",
+     "pass": true,
+     "value": [
+      18.948,
+      19.56
+     ],
+     "limit": "still <= exit",
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 3.9274804159999803,
+ "ready_status": null,
+ "final_status": null,
+ "clock_wall": [
+  [
+   4034.014069588,
+   0.006
+  ],
+  [
+   4034.739306705,
+   0.009000000000000001
+  ],
+  [
+   4035.241689299,
+   0.36600000000000005
+  ],
+  [
+   4035.742777207,
+   0.8670000000000001
+  ],
+  [
+   4036.24368262,
+   1.368
+  ],
+  [
+   4036.74472729,
+   1.8690000000000002
+  ],
+  [
+   4037.24565611,
+   2.37
+  ],
+  [
+   4037.746810802,
+   2.871
+  ],
+  [
+   4038.247756332,
+   3.372
+  ],
+  [
+   4038.748699391,
+   3.873
+  ],
+  [
+   4039.249684665,
+   4.374
+  ],
+  [
+   4039.750648615,
+   4.875
+  ],
+  [
+   4040.251724753,
+   5.376
+  ],
+  [
+   4040.752711182,
+   5.877
+  ],
+  [
+   4041.253755021,
+   6.378
+  ],
+  [
+   4041.754698425,
+   6.879
+  ],
+  [
+   4042.255760888,
+   7.38
+  ],
+  [
+   4042.756650449,
+   7.881
+  ],
+  [
+   4043.257767649,
+   8.382
+  ],
+  [
+   4043.758675676,
+   8.883
+  ],
+  [
+   4044.259696711,
+   9.384
+  ],
+  [
+   4044.760729991,
+   9.885
+  ],
+  [
+   4045.261710279,
+   10.386
+  ],
+  [
+   4045.762815414,
+   10.887
+  ],
+  [
+   4046.263701233,
+   11.388
+  ],
+  [
+   4046.764700755,
+   11.889
+  ],
+  [
+   4047.265691729,
+   12.39
+  ],
+  [
+   4047.766690223,
+   12.891
+  ],
+  [
+   4048.267761221,
+   13.392
+  ],
+  [
+   4048.768716389,
+   13.893
+  ],
+  [
+   4049.269761075,
+   14.394
+  ],
+  [
+   4049.770753764,
+   14.895
+  ],
+  [
+   4050.271772563,
+   15.396
+  ],
+  [
+   4050.772729444,
+   15.897
+  ],
+  [
+   4051.273689634,
+   16.398
+  ],
+  [
+   4051.77468619,
+   16.899
+  ],
+  [
+   4052.275711761,
+   17.4
+  ],
+  [
+   4052.77672855,
+   17.901
+  ],
+  [
+   4053.277650995,
+   18.402
+  ],
+  [
+   4053.778770154,
+   18.903
+  ],
+  [
+   4054.27966112,
+   19.404
+  ],
+  [
+   4054.780708775,
+   19.905
+  ],
+  [
+   4055.281725105,
+   20.406
+  ],
+  [
+   4055.782684564,
+   20.907
+  ],
+  [
+   4056.283743914,
+   21.408
+  ],
+  [
+   4056.784699184,
+   21.909
+  ],
+  [
+   4057.285712632,
+   22.41
+  ]
+ ],
+ "stop_result": "sigint",
+ "stop_wall_s": 0.400644358000136,
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 4,
+  "died": [],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [],
+ "run_checks": [
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": false,
+   "limit": false,
+   "info": false
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+Failed batch launch attempts (no experiment started; no batch_start.txt or result file was produced):
+- Attempt 1 (2026-10-16 ~11:02): run_batch.sh had `set -u` before `source install/setup.bash`; it exited at once with
+  "install/setup.bash: line 11: COLCON_TRACE: unbound variable" (written to batch.log).
+- Attempt 2 (~11:04): started by mistake before the script was fixed; same single line. Its redirect overwrote
+  batch.log, so batch.log now holds attempt 2's output (identical text to attempt 1's).
+Fix: `source install/setup.bash` moved before `set -u`. The measured batch writes batch_run3.log.

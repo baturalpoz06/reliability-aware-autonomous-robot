@@ -1,7 +1,9 @@
 """Simulation regression for the default model: GT yaw rate equals the command for both rotation signs.
 
-Runs one fresh launch of the default model through the Task 5 A/B driver (config B == launch default) and
-applies the pre-registered rotation and regression tolerances (results/task5/PREREGISTRATION.md).
+Runs one fresh launch of the Task 5 A/B config B (turtlebot3_waffle_imu_sep288, wheel_separation 0.288) and applies
+the pre-registered rotation and regression tolerances (results/task5/PREREGISTRATION.md). Since Task 6.1 the launch
+default is turtlebot3_waffle_rar.sdf.xacro = this model + the command watchdog only (test_model_override.py); the
+default model's motion is exercised by test_baseline_regression.py and test_watchdog_sim.py.
 RAR_SKIP_SIM=1 skips it.
 """
 
@@ -33,7 +35,7 @@ def test_default_model_rotation_matches_command_in_both_directions(tmp_path):
     r = json.loads(path.read_text())
     assert r['error'] is None, r['error']
     assert r['wheel_separation_plugin'] == 0.288
-    # the model actually launched must be the project default, not an arbitrary file
+    # the model actually launched must be config B (the default model without the watchdog)
     assert r['model_file'].endswith('turtlebot3_waffle_imu_sep288.sdf.xacro')
     ph = r['phases']
     for p in ('rot_pos', 'rot_neg'):

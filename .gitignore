@@ -31,3 +31,10 @@ Thumbs.db
 # Experiment evidence is tracked, including raw series and launch logs under results/ (about 6 MB for Tasks 3-4).
 # Bag recordings stay ignored (*.bag, *.db3 above).
 rosbags/
+
+# Compiled Task 6.2 diagnostic shim (a local build artifact; its source ptrace_any.c stays tracked)
+results/task6_2/tools/*.so
+
+# Task 6.2 suite evidence: pytest's "<name>current" convenience symlinks (absolute /tmp targets, dangling in any other
+# checkout). Each target's real copy sits beside its link and stays tracked; the links stay on disk.
+results/task6_2/suite_pytest_dirs/run*_pytest-*/*current

@@ -1,0 +1,380 @@
+{
+ "run_id": "wd_stop_nav2_01",
+ "mode": "stop",
+ "variant": "nav2",
+ "model": "turtlebot3_waffle_imu_sep288.sdf.xacro",
+ "model_sha256": "b31469437d42751d12395df4aa81b2d5b2803843ce8799c617cf9f33fd9124df",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "nav2_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_imu_sep288.sdf.xacro"
+ ],
+ "started": "2026-10-16T11:26:27.830635",
+ "domain_id": 186,
+ "prereg_sha256": "17545846ff08c40c79095eb165247da234f7f30a11eb25b76cdcbdef2f937af5",
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "760c4a47fe27a73a74d00935d25f0af47a720ed74d0b4a9fd67638bd3dee89a7",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "1.62 2.74 2.06 1/499 31226",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "stop_nav2_0",
+   "command": [
+    0.0,
+    0.5
+   ],
+   "delay": 1.0,
+   "competing": false,
+   "kill_bridge": false,
+   "nav2_kill_smoother": true,
+   "t_match": 8.757,
+   "t_first_input": 9.579,
+   "t_loss": 11.586,
+   "killed_pids": [
+    "31317"
+   ],
+   "graph_cmd_vel": {
+    "publishers": [
+     "collision_monitor"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   },
+   "t_stop_start": 13.626,
+   "t_stop_exit": 16.608,
+   "stop_exit": 0,
+   "stop_out": "rar_move: warning: other /cmd_vel publisher(s) ['collision_monitor'] may override the zero\nrar_move: sent zero velocity; robot stationary in wheel odometry",
+   "t_zero_at_drive_input": 15.63,
+   "t_gt_still": 15.978,
+   "gt_rate_before_stop": [
+    0.004490685755156932,
+    0.5000000000703922
+   ],
+   "gt_rate_at_exit": [
+    0.0,
+    0.0
+   ],
+   "gt_end_rate": [
+    0.0,
+    0.0
+   ],
+   "t_end": 19.614,
+   "source_exit": -9,
+   "checks": [
+    {
+     "id": "X0",
+     "name": "robot was turning at the held command when --stop started",
+     "pass": true,
+     "value": [
+      0.004490685755156932,
+      0.5000000000703922
+     ],
+     "limit": 0.5,
+     "info": false
+    },
+    {
+     "id": "X1",
+     "name": "rar_move --stop exit 0",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "X2",
+     "name": "zero reached the DiffDrive input (gz /cmd_vel)",
+     "pass": true,
+     "value": 15.63,
+     "limit": "present",
+     "info": false
+    },
+    {
+     "id": "X3",
+     "name": "GT still after the zero and stays still",
+     "pass": true,
+     "value": 0.347999999999999,
+     "limit": 0.55,
+     "info": false
+    },
+    {
+     "id": "X4",
+     "name": "success reported only after the robot was still",
+     "pass": true,
+     "value": [
+      15.978,
+      16.608
+     ],
+     "limit": "still <= exit",
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 8.437500217999968,
+ "ready_status": null,
+ "final_status": null,
+ "clock_wall": [
+  [
+   4062.006080921,
+   0.006
+  ],
+  [
+   4062.753954117,
+   0.009000000000000001
+  ],
+  [
+   4063.255251613,
+   0.321
+  ],
+  [
+   4063.756184095,
+   0.8220000000000001
+  ],
+  [
+   4064.257149704,
+   1.323
+  ],
+  [
+   4064.758147548,
+   1.824
+  ],
+  [
+   4065.259214394,
+   2.325
+  ],
+  [
+   4065.760245296,
+   2.826
+  ],
+  [
+   4066.261199292,
+   3.327
+  ],
+  [
+   4066.762228992,
+   3.8280000000000003
+  ],
+  [
+   4067.263145144,
+   4.329
+  ],
+  [
+   4067.764188649,
+   4.83
+  ],
+  [
+   4068.26532695,
+   5.331
+  ],
+  [
+   4068.766231369,
+   5.832
+  ],
+  [
+   4069.267198221,
+   6.333
+  ],
+  [
+   4069.768250995,
+   6.834
+  ],
+  [
+   4070.269153712,
+   7.335
+  ],
+  [
+   4070.770316925,
+   7.836
+  ],
+  [
+   4071.271206869,
+   8.337
+  ],
+  [
+   4071.772157342,
+   8.838000000000001
+  ],
+  [
+   4072.273209731,
+   9.339
+  ],
+  [
+   4072.77421678,
+   9.84
+  ],
+  [
+   4073.275193146,
+   10.341
+  ],
+  [
+   4073.776200241,
+   10.842
+  ],
+  [
+   4074.277168789,
+   11.343
+  ],
+  [
+   4074.778191718,
+   11.844
+  ],
+  [
+   4075.279259939,
+   12.345
+  ],
+  [
+   4075.780201031,
+   12.846
+  ],
+  [
+   4076.281172988,
+   13.347
+  ],
+  [
+   4076.782232317,
+   13.848
+  ],
+  [
+   4077.283236247,
+   14.349
+  ],
+  [
+   4077.784285114,
+   14.85
+  ],
+  [
+   4078.2851697,
+   15.351
+  ],
+  [
+   4078.786215361,
+   15.852
+  ],
+  [
+   4079.287224846,
+   16.353
+  ],
+  [
+   4079.788207406,
+   16.854
+  ],
+  [
+   4080.289192879,
+   17.355
+  ],
+  [
+   4080.790182639,
+   17.856
+  ],
+  [
+   4081.291197701,
+   18.357
+  ],
+  [
+   4081.79227694,
+   18.858
+  ],
+  [
+   4082.293184057,
+   19.359
+  ]
+ ],
+ "stop_result": "sigint",
+ "stop_wall_s": 10.406742858000143,
+ "shutdown": {
+  "started": 18,
+  "finished_cleanly": 16,
+  "died": [
+   {
+    "pid": 31317,
+    "code": -9,
+    "exe": "velocity_smoother"
+   },
+   {
+    "pid": 31351,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "died_sigint": 0,
+  "unexpected_exits": [
+   {
+    "pid": 31351,
+    "code": -9,
+    "exe": "lifecycle_manager"
+   }
+  ],
+  "hang_lines": [
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+   "[ERROR] [lifecycle_manager-18]: process[lifecycle_manager-18] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+  ],
+  "ok": false,
+  "expected_kill": [
+   "velocity_smoother"
+  ],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": false,
+ "watchdog_log_lines": [],
+ "run_checks": [
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": false,
+   "limit": false,
+   "info": false
+  }
+ ]
+}

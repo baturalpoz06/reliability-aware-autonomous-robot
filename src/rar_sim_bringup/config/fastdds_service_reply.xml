@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Task 6.2: Fast DDS profile for service-server reply writers only (rmw_fastrtps uses a <publisher> profile named
+  "service" for every reply writer that has no per-service profile; topic writers are unaffected).
+
+  Why: when a request arrives before the server has matched the client's reply reader, rmw_fastrtps waits at most the
+  reply writer's reliability max_blocking_time (Fast DDS default 100 ms) and then drops the reply ("failed to send
+  response ... client will not receive response"). Nav2 1.3.13's lifecycle manager waits for a change_state reply
+  without timeout, so one dropped reply blocks bring-up forever. Under the Nav2 start-up burst, discovery packets are
+  dropped on the metatraffic UDP sockets (RcvbufErrors; net.core.rmem_max = 212992 here) and are only repaired by
+  the SEDP heartbeat cycle (Fast DDS 2.14 EDPSimple: heartbeat 1 s, NACK response delay 100 ms). 3 s covers two repair
+  cycles. The wait happens only while the reply reader is unmatched; results/task6_2 has the evidence.
+-->
+<dds xmlns="http://www.eprosima.com/XMLSchemas/fastRTPS_Profiles">
+  <profiles>
+    <publisher profile_name="service">
+      <qos>
+        <reliability>
+          <max_blocking_time>
+            <sec>3</sec>
+            <nanosec>0</nanosec>
+          </max_blocking_time>
+        </reliability>
+      </qos>
+    </publisher>
+  </profiles>
+</dds>

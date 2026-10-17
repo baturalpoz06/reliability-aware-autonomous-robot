@@ -1,0 +1,6 @@
+Starting >>> rar_gz_watchdog
+Finished <<< rar_gz_watchdog [0.51s]
+Starting >>> rar_sim_bringup
+Finished <<< rar_sim_bringup [2.51s]
+
+Summary: 2 packages finished [3.20s]

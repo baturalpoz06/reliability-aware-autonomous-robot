@@ -1,0 +1,5636 @@
+{
+ "run_id": "pytest_wd_plant",
+ "mode": "plant",
+ "variant": null,
+ "model": "turtlebot3_waffle_rar.sdf.xacro",
+ "model_sha256": "3233f654d0b84f92dc7d56c54d2c2554539a5c484410a02ffc4ec32dc5ad6de9",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/home/user/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/models/turtlebot3_waffle_rar.sdf.xacro"
+ ],
+ "started": "2026-10-17T11:35:37.480437",
+ "domain_id": 231,
+ "prereg_sha256": "f442ad29e2ceafd497481450f61b9b047e514fc1dcb1df10364e233a76b72477",
+ "git": {
+  "head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true
+ },
+ "source": {
+  "git_head": "b7e5b410ccd0ec7ea6e823dac78eeda28dcb78c1",
+  "dirty": true,
+  "src_fingerprint": "6362b5406afc9965956eb1c4dbaa2d51a553a6f1d1e7ae9fd03abbd65ee89ba1",
+  "src_files": 46,
+  "watchdog_plugin_sha256": "e27f281bf69869c08e8d32e4a2c890857c8e3f3d33db6e433154f80ad4f95e30"
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "a89d8ec402e588531fe83aa9feb010e101d38d8a8204e27aa52368397c2a3d07",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "2.33 1.85 1.78 2/679 54409",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "fwd",
+   "topic": "/cmd_vel",
+   "command": [
+    0.2,
+    0.0
+   ],
+   "kill": "source",
+   "evaluate": "watchdog",
+   "t_match": 12.147,
+   "owners_pre": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [],
+    "expected_ros_publisher": "rar_cmd_source_fwd",
+    "single_owner": true
+   },
+   "t_first_input": 15.147,
+   "owners": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [],
+    "expected_ros_publisher": "rar_cmd_source_fwd",
+    "single_owner": true,
+    "during_samples": 10,
+    "during_other_live_publishers": [],
+    "during_gz_ok": true
+   },
+   "killed_pids": [
+    "54687"
+   ],
+   "t_kill": 17.157,
+   "wall_kill": 3990.905512213,
+   "source_exit": -9,
+   "killed_alive_after": [],
+   "metrics": {
+    "t_kill": 17.157,
+    "t_end": 21.177,
+    "pre_kill_speed": 0.2000000000087197,
+    "pre_kill_yaw_rate": 5.131212102135346e-13,
+    "t_zero": 17.403,
+    "zero_reason": "timeout",
+    "wd_t_last_input": 17.151,
+    "nonzero_after_zero": 0,
+    "act_msgs_after_kill": 38,
+    "obs_last_input": 17.148,
+    "obs_inputs_after_kill": 0,
+    "t_wheel_still": 17.604,
+    "t_gt_still": 17.67,
+    "residual_after_zero": [
+     0.020301014026227582,
+     5.173797085055762e-09
+    ],
+    "residual_after_kill": [
+     0.07070101402718751,
+     5.1737604316633094e-09
+    ],
+    "creep_last_window": [
+     0.0,
+     0.0
+    ],
+    "gt_end_speed": 0.0,
+    "gt_end_yaw_rate": 0.0
+   },
+   "checks": [
+    {
+     "id": "P1",
+     "name": "plant moved at the command before the kill",
+     "pass": true,
+     "value": [
+      0.2000000000087197,
+      5.131212102135346e-13
+     ],
+     "limit": [
+      0.2,
+      0.0
+     ],
+     "info": false
+    },
+    {
+     "id": "P2",
+     "name": "zero issued by watchdog timeout",
+     "pass": true,
+     "value": "timeout",
+     "limit": "timeout",
+     "info": false
+    },
+    {
+     "id": "P3",
+     "name": "detection: t_zero - t_last_input (watchdog)",
+     "pass": true,
+     "value": 0.2519999999999989,
+     "limit": [
+      0.25,
+      0.253001
+     ],
+     "info": false
+    },
+    {
+     "id": "P4",
+     "name": "cross-check: t_zero - last input seen by observer",
+     "pass": true,
+     "value": 0.254999999999999,
+     "limit": [
+      0.19,
+      0.31
+     ],
+     "info": false
+    },
+    {
+     "id": "P5",
+     "name": "kill -> zero actuation command",
+     "pass": true,
+     "value": 0.24599999999999866,
+     "limit": 0.35,
+     "info": false
+    },
+    {
+     "id": "P6",
+     "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+     "pass": true,
+     "value": 0.2010000000000005,
+     "limit": 0.30000000000000004,
+     "info": false
+    },
+    {
+     "id": "P7",
+     "name": "GT still after zero and stays still to the end",
+     "pass": true,
+     "value": 0.267000000000003,
+     "limit": 0.5,
+     "info": false
+    },
+    {
+     "id": "P8",
+     "name": "residual motion after zero (m, rad)",
+     "pass": true,
+     "value": [
+      0.020301014026227582,
+      5.173797085055762e-09
+     ],
+     "limit": [
+      0.04000000000000001,
+      0.02
+     ],
+     "info": false
+    },
+    {
+     "id": "P9",
+     "name": "residual motion after kill (m, rad)",
+     "pass": true,
+     "value": [
+      0.07070101402718751,
+      5.1737604316633094e-09
+     ],
+     "limit": [
+      0.11,
+      0.02
+     ],
+     "info": false
+    },
+    {
+     "id": "P10",
+     "name": "no non-zero actuator command after zero",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "P11",
+     "name": "no creep over the last 2 s (m, rad)",
+     "pass": true,
+     "value": [
+      0.0,
+      0.0
+     ],
+     "limit": [
+      0.005,
+      0.01
+     ],
+     "info": false
+    },
+    {
+     "id": "O1",
+     "name": "single owner: ROS /cmd_vel and gz command topics",
+     "pass": true,
+     "value": {
+      "ros_cmd_vel": {
+       "publishers": [
+        "rar_cmd_source_fwd"
+       ],
+       "subscribers": [
+        "ros_gz_bridge"
+       ]
+      },
+      "gz_cmd_vel_pubs": 1,
+      "gz_cmd_vel_guarded_pubs": 1,
+      "ghosts": [],
+      "expected_ros_publisher": "rar_cmd_source_fwd",
+      "single_owner": true,
+      "during_samples": 10,
+      "during_other_live_publishers": [],
+      "during_gz_ok": true
+     },
+     "limit": "one publisher each",
+     "info": false
+    }
+   ],
+   "ros": {
+    "/cmd_vel": [
+     [
+      12.147,
+      0.0,
+      0.0
+     ],
+     [
+      12.198,
+      0.0,
+      0.0
+     ],
+     [
+      12.246,
+      0.0,
+      0.0
+     ],
+     [
+      12.297,
+      0.0,
+      0.0
+     ],
+     [
+      12.348,
+      0.0,
+      0.0
+     ],
+     [
+      12.396,
+      0.0,
+      0.0
+     ],
+     [
+      12.447,
+      0.0,
+      0.0
+     ],
+     [
+      12.498,
+      0.0,
+      0.0
+     ],
+     [
+      12.546,
+      0.0,
+      0.0
+     ],
+     [
+      12.597,
+      0.0,
+      0.0
+     ],
+     [
+      12.648,
+      0.0,
+      0.0
+     ],
+     [
+      12.696,
+      0.0,
+      0.0
+     ],
+     [
+      12.747,
+      0.0,
+      0.0
+     ],
+     [
+      12.798,
+      0.0,
+      0.0
+     ],
+     [
+      12.846,
+      0.0,
+      0.0
+     ],
+     [
+      12.897,
+      0.0,
+      0.0
+     ],
+     [
+      12.948,
+      0.0,
+      0.0
+     ],
+     [
+      12.996,
+      0.0,
+      0.0
+     ],
+     [
+      13.047,
+      0.0,
+      0.0
+     ],
+     [
+      13.098,
+      0.0,
+      0.0
+     ],
+     [
+      13.146,
+      0.0,
+      0.0
+     ],
+     [
+      13.197,
+      0.0,
+      0.0
+     ],
+     [
+      13.248,
+      0.0,
+      0.0
+     ],
+     [
+      13.296,
+      0.0,
+      0.0
+     ],
+     [
+      13.347,
+      0.0,
+      0.0
+     ],
+     [
+      13.398,
+      0.0,
+      0.0
+     ],
+     [
+      13.446,
+      0.0,
+      0.0
+     ],
+     [
+      13.497,
+      0.0,
+      0.0
+     ],
+     [
+      13.548,
+      0.0,
+      0.0
+     ],
+     [
+      13.596,
+      0.0,
+      0.0
+     ],
+     [
+      13.647,
+      0.0,
+      0.0
+     ],
+     [
+      13.698,
+      0.0,
+      0.0
+     ],
+     [
+      13.746,
+      0.0,
+      0.0
+     ],
+     [
+      13.797,
+      0.0,
+      0.0
+     ],
+     [
+      13.848,
+      0.0,
+      0.0
+     ],
+     [
+      13.896,
+      0.0,
+      0.0
+     ],
+     [
+      13.947,
+      0.0,
+      0.0
+     ],
+     [
+      13.998,
+      0.0,
+      0.0
+     ],
+     [
+      14.046,
+      0.0,
+      0.0
+     ],
+     [
+      14.097,
+      0.0,
+      0.0
+     ],
+     [
+      14.148,
+      0.0,
+      0.0
+     ],
+     [
+      14.196,
+      0.0,
+      0.0
+     ],
+     [
+      14.247,
+      0.0,
+      0.0
+     ],
+     [
+      14.298,
+      0.0,
+      0.0
+     ],
+     [
+      14.346,
+      0.0,
+      0.0
+     ],
+     [
+      14.397,
+      0.0,
+      0.0
+     ],
+     [
+      14.448,
+      0.0,
+      0.0
+     ],
+     [
+      14.496,
+      0.0,
+      0.0
+     ],
+     [
+      14.547,
+      0.0,
+      0.0
+     ],
+     [
+      14.598,
+      0.0,
+      0.0
+     ],
+     [
+      14.646,
+      0.0,
+      0.0
+     ],
+     [
+      14.697,
+      0.0,
+      0.0
+     ],
+     [
+      14.748,
+      0.0,
+      0.0
+     ],
+     [
+      14.796,
+      0.0,
+      0.0
+     ],
+     [
+      14.847,
+      0.0,
+      0.0
+     ],
+     [
+      14.898,
+      0.0,
+      0.0
+     ],
+     [
+      14.946,
+      0.0,
+      0.0
+     ],
+     [
+      14.997,
+      0.0,
+      0.0
+     ],
+     [
+      15.048,
+      0.0,
+      0.0
+     ],
+     [
+      15.096,
+      0.0,
+      0.0
+     ],
+     [
+      15.147,
+      0.2,
+      0.0
+     ],
+     [
+      15.198,
+      0.2,
+      0.0
+     ],
+     [
+      15.246,
+      0.2,
+      0.0
+     ],
+     [
+      15.297,
+      0.2,
+      0.0
+     ],
+     [
+      15.348,
+      0.2,
+      0.0
+     ],
+     [
+      15.396,
+      0.2,
+      0.0
+     ],
+     [
+      15.447,
+      0.2,
+      0.0
+     ],
+     [
+      15.498,
+      0.2,
+      0.0
+     ],
+     [
+      15.546,
+      0.2,
+      0.0
+     ],
+     [
+      15.597,
+      0.2,
+      0.0
+     ],
+     [
+      15.648,
+      0.2,
+      0.0
+     ],
+     [
+      15.696,
+      0.2,
+      0.0
+     ],
+     [
+      15.747,
+      0.2,
+      0.0
+     ],
+     [
+      15.798,
+      0.2,
+      0.0
+     ],
+     [
+      15.846,
+      0.2,
+      0.0
+     ],
+     [
+      15.897,
+      0.2,
+      0.0
+     ],
+     [
+      15.948,
+      0.2,
+      0.0
+     ],
+     [
+      15.996,
+      0.2,
+      0.0
+     ],
+     [
+      16.047,
+      0.2,
+      0.0
+     ],
+     [
+      16.098,
+      0.2,
+      0.0
+     ],
+     [
+      16.146,
+      0.2,
+      0.0
+     ],
+     [
+      16.197,
+      0.2,
+      0.0
+     ],
+     [
+      16.248,
+      0.2,
+      0.0
+     ],
+     [
+      16.296,
+      0.2,
+      0.0
+     ],
+     [
+      16.347,
+      0.2,
+      0.0
+     ],
+     [
+      16.398,
+      0.2,
+      0.0
+     ],
+     [
+      16.446,
+      0.2,
+      0.0
+     ],
+     [
+      16.497,
+      0.2,
+      0.0
+     ],
+     [
+      16.548000000000002,
+      0.2,
+      0.0
+     ],
+     [
+      16.596,
+      0.2,
+      0.0
+     ],
+     [
+      16.647,
+      0.2,
+      0.0
+     ],
+     [
+      16.698,
+      0.2,
+      0.0
+     ],
+     [
+      16.746,
+      0.2,
+      0.0
+     ],
+     [
+      16.797,
+      0.2,
+      0.0
+     ],
+     [
+      16.848,
+      0.2,
+      0.0
+     ],
+     [
+      16.896,
+      0.2,
+      0.0
+     ],
+     [
+      16.947,
+      0.2,
+      0.0
+     ],
+     [
+      16.998,
+      0.2,
+      0.0
+     ],
+     [
+      17.046,
+      0.2,
+      0.0
+     ],
+     [
+      17.097,
+      0.2,
+      0.0
+     ],
+     [
+      17.148,
+      0.2,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "rot_pos",
+   "topic": "/cmd_vel",
+   "command": [
+    0.0,
+    1.0
+   ],
+   "kill": "source",
+   "evaluate": "watchdog",
+   "t_match": 24.132,
+   "owners_pre": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd",
+      "rar_cmd_source_rot_pos"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_fwd"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_rot_pos",
+    "single_owner": true
+   },
+   "t_first_input": 27.132,
+   "owners": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd",
+      "rar_cmd_source_rot_pos"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_fwd"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_rot_pos",
+    "single_owner": true,
+    "during_samples": 10,
+    "during_other_live_publishers": [],
+    "during_gz_ok": true
+   },
+   "killed_pids": [
+    "54750"
+   ],
+   "t_kill": 29.139,
+   "wall_kill": 4002.890769097,
+   "source_exit": -9,
+   "killed_alive_after": [],
+   "metrics": {
+    "t_kill": 29.139,
+    "t_end": 33.159,
+    "pre_kill_speed": 0.008992415451830412,
+    "pre_kill_yaw_rate": 1.000000000513494,
+    "t_zero": 29.385,
+    "zero_reason": "timeout",
+    "wd_t_last_input": 29.133,
+    "nonzero_after_zero": 0,
+    "act_msgs_after_kill": 38,
+    "obs_last_input": 29.13,
+    "obs_inputs_after_kill": 0,
+    "t_wheel_still": 29.88,
+    "t_gt_still": 29.979,
+    "residual_after_zero": [
+     0.006907101007017669,
+     0.2485031582029409
+    ],
+    "residual_after_kill": [
+     0.007104728131384069,
+     0.500503158294096
+    ],
+    "creep_last_window": [
+     0.0,
+     0.0
+    ],
+    "gt_end_speed": 0.0,
+    "gt_end_yaw_rate": 0.0
+   },
+   "checks": [
+    {
+     "id": "P1",
+     "name": "plant moved at the command before the kill",
+     "pass": true,
+     "value": [
+      0.008992415451830412,
+      1.000000000513494
+     ],
+     "limit": [
+      0.0,
+      1.0
+     ],
+     "info": false
+    },
+    {
+     "id": "P2",
+     "name": "zero issued by watchdog timeout",
+     "pass": true,
+     "value": "timeout",
+     "limit": "timeout",
+     "info": false
+    },
+    {
+     "id": "P3",
+     "name": "detection: t_zero - t_last_input (watchdog)",
+     "pass": true,
+     "value": 0.25200000000000244,
+     "limit": [
+      0.25,
+      0.253001
+     ],
+     "info": false
+    },
+    {
+     "id": "P4",
+     "name": "cross-check: t_zero - last input seen by observer",
+     "pass": true,
+     "value": 0.25500000000000256,
+     "limit": [
+      0.19,
+      0.31
+     ],
+     "info": false
+    },
+    {
+     "id": "P5",
+     "name": "kill -> zero actuation command",
+     "pass": true,
+     "value": 0.24600000000000222,
+     "limit": 0.35,
+     "info": false
+    },
+    {
+     "id": "P6",
+     "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+     "pass": true,
+     "value": 0.49499999999999744,
+     "limit": 0.6,
+     "info": false
+    },
+    {
+     "id": "P7",
+     "name": "GT still after zero and stays still to the end",
+     "pass": true,
+     "value": 0.5939999999999976,
+     "limit": 0.8,
+     "info": false
+    },
+    {
+     "id": "P8",
+     "name": "residual motion after zero (m, rad)",
+     "pass": true,
+     "value": [
+      0.006907101007017669,
+      0.2485031582029409
+     ],
+     "limit": [
+      0.01,
+      0.395
+     ],
+     "info": false
+    },
+    {
+     "id": "P9",
+     "name": "residual motion after kill (m, rad)",
+     "pass": true,
+     "value": [
+      0.007104728131384069,
+      0.500503158294096
+     ],
+     "limit": [
+      0.01,
+      0.745
+     ],
+     "info": false
+    },
+    {
+     "id": "P10",
+     "name": "no non-zero actuator command after zero",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "P11",
+     "name": "no creep over the last 2 s (m, rad)",
+     "pass": true,
+     "value": [
+      0.0,
+      0.0
+     ],
+     "limit": [
+      0.005,
+      0.01
+     ],
+     "info": false
+    },
+    {
+     "id": "O1",
+     "name": "single owner: ROS /cmd_vel and gz command topics",
+     "pass": true,
+     "value": {
+      "ros_cmd_vel": {
+       "publishers": [
+        "rar_cmd_source_fwd",
+        "rar_cmd_source_rot_pos"
+       ],
+       "subscribers": [
+        "ros_gz_bridge"
+       ]
+      },
+      "gz_cmd_vel_pubs": 1,
+      "gz_cmd_vel_guarded_pubs": 1,
+      "ghosts": [
+       "rar_cmd_source_fwd"
+      ],
+      "expected_ros_publisher": "rar_cmd_source_rot_pos",
+      "single_owner": true,
+      "during_samples": 10,
+      "during_other_live_publishers": [],
+      "during_gz_ok": true
+     },
+     "limit": "one publisher each",
+     "info": false
+    }
+   ],
+   "ros": {
+    "/cmd_vel": [
+     [
+      24.132,
+      0.0,
+      0.0
+     ],
+     [
+      24.183,
+      0.0,
+      0.0
+     ],
+     [
+      24.234,
+      0.0,
+      0.0
+     ],
+     [
+      24.282,
+      0.0,
+      0.0
+     ],
+     [
+      24.333,
+      0.0,
+      0.0
+     ],
+     [
+      24.384,
+      0.0,
+      0.0
+     ],
+     [
+      24.435,
+      0.0,
+      0.0
+     ],
+     [
+      24.483,
+      0.0,
+      0.0
+     ],
+     [
+      24.534,
+      0.0,
+      0.0
+     ],
+     [
+      24.582,
+      0.0,
+      0.0
+     ],
+     [
+      24.633,
+      0.0,
+      0.0
+     ],
+     [
+      24.684,
+      0.0,
+      0.0
+     ],
+     [
+      24.732,
+      0.0,
+      0.0
+     ],
+     [
+      24.783,
+      0.0,
+      0.0
+     ],
+     [
+      24.834,
+      0.0,
+      0.0
+     ],
+     [
+      24.882,
+      0.0,
+      0.0
+     ],
+     [
+      24.933,
+      0.0,
+      0.0
+     ],
+     [
+      24.984,
+      0.0,
+      0.0
+     ],
+     [
+      25.035,
+      0.0,
+      0.0
+     ],
+     [
+      25.083,
+      0.0,
+      0.0
+     ],
+     [
+      25.134,
+      0.0,
+      0.0
+     ],
+     [
+      25.182,
+      0.0,
+      0.0
+     ],
+     [
+      25.233,
+      0.0,
+      0.0
+     ],
+     [
+      25.284,
+      0.0,
+      0.0
+     ],
+     [
+      25.335,
+      0.0,
+      0.0
+     ],
+     [
+      25.383,
+      0.0,
+      0.0
+     ],
+     [
+      25.434,
+      0.0,
+      0.0
+     ],
+     [
+      25.485,
+      0.0,
+      0.0
+     ],
+     [
+      25.533,
+      0.0,
+      0.0
+     ],
+     [
+      25.584,
+      0.0,
+      0.0
+     ],
+     [
+      25.635,
+      0.0,
+      0.0
+     ],
+     [
+      25.683,
+      0.0,
+      0.0
+     ],
+     [
+      25.734,
+      0.0,
+      0.0
+     ],
+     [
+      25.785,
+      0.0,
+      0.0
+     ],
+     [
+      25.833,
+      0.0,
+      0.0
+     ],
+     [
+      25.884,
+      0.0,
+      0.0
+     ],
+     [
+      25.935,
+      0.0,
+      0.0
+     ],
+     [
+      25.983,
+      0.0,
+      0.0
+     ],
+     [
+      26.034,
+      0.0,
+      0.0
+     ],
+     [
+      26.079,
+      0.0,
+      0.0
+     ],
+     [
+      26.13,
+      0.0,
+      0.0
+     ],
+     [
+      26.181,
+      0.0,
+      0.0
+     ],
+     [
+      26.229,
+      0.0,
+      0.0
+     ],
+     [
+      26.28,
+      0.0,
+      0.0
+     ],
+     [
+      26.331,
+      0.0,
+      0.0
+     ],
+     [
+      26.379,
+      0.0,
+      0.0
+     ],
+     [
+      26.43,
+      0.0,
+      0.0
+     ],
+     [
+      26.481,
+      0.0,
+      0.0
+     ],
+     [
+      26.529,
+      0.0,
+      0.0
+     ],
+     [
+      26.58,
+      0.0,
+      0.0
+     ],
+     [
+      26.631,
+      0.0,
+      0.0
+     ],
+     [
+      26.679,
+      0.0,
+      0.0
+     ],
+     [
+      26.73,
+      0.0,
+      0.0
+     ],
+     [
+      26.781,
+      0.0,
+      0.0
+     ],
+     [
+      26.829,
+      0.0,
+      0.0
+     ],
+     [
+      26.88,
+      0.0,
+      0.0
+     ],
+     [
+      26.931,
+      0.0,
+      0.0
+     ],
+     [
+      26.979,
+      0.0,
+      0.0
+     ],
+     [
+      27.03,
+      0.0,
+      0.0
+     ],
+     [
+      27.081,
+      0.0,
+      0.0
+     ],
+     [
+      27.129,
+      0.0,
+      1.0
+     ],
+     [
+      27.18,
+      0.0,
+      1.0
+     ],
+     [
+      27.231,
+      0.0,
+      1.0
+     ],
+     [
+      27.279,
+      0.0,
+      1.0
+     ],
+     [
+      27.33,
+      0.0,
+      1.0
+     ],
+     [
+      27.381,
+      0.0,
+      1.0
+     ],
+     [
+      27.429,
+      0.0,
+      1.0
+     ],
+     [
+      27.48,
+      0.0,
+      1.0
+     ],
+     [
+      27.531,
+      0.0,
+      1.0
+     ],
+     [
+      27.579,
+      0.0,
+      1.0
+     ],
+     [
+      27.63,
+      0.0,
+      1.0
+     ],
+     [
+      27.681,
+      0.0,
+      1.0
+     ],
+     [
+      27.729,
+      0.0,
+      1.0
+     ],
+     [
+      27.78,
+      0.0,
+      1.0
+     ],
+     [
+      27.831,
+      0.0,
+      1.0
+     ],
+     [
+      27.879,
+      0.0,
+      1.0
+     ],
+     [
+      27.93,
+      0.0,
+      1.0
+     ],
+     [
+      27.981,
+      0.0,
+      1.0
+     ],
+     [
+      28.029,
+      0.0,
+      1.0
+     ],
+     [
+      28.08,
+      0.0,
+      1.0
+     ],
+     [
+      28.131,
+      0.0,
+      1.0
+     ],
+     [
+      28.179,
+      0.0,
+      1.0
+     ],
+     [
+      28.23,
+      0.0,
+      1.0
+     ],
+     [
+      28.281,
+      0.0,
+      1.0
+     ],
+     [
+      28.329,
+      0.0,
+      1.0
+     ],
+     [
+      28.38,
+      0.0,
+      1.0
+     ],
+     [
+      28.431,
+      0.0,
+      1.0
+     ],
+     [
+      28.479,
+      0.0,
+      1.0
+     ],
+     [
+      28.53,
+      0.0,
+      1.0
+     ],
+     [
+      28.581,
+      0.0,
+      1.0
+     ],
+     [
+      28.629,
+      0.0,
+      1.0
+     ],
+     [
+      28.68,
+      0.0,
+      1.0
+     ],
+     [
+      28.731,
+      0.0,
+      1.0
+     ],
+     [
+      28.779,
+      0.0,
+      1.0
+     ],
+     [
+      28.83,
+      0.0,
+      1.0
+     ],
+     [
+      28.881,
+      0.0,
+      1.0
+     ],
+     [
+      28.929,
+      0.0,
+      1.0
+     ],
+     [
+      28.98,
+      0.0,
+      1.0
+     ],
+     [
+      29.031,
+      0.0,
+      1.0
+     ],
+     [
+      29.079,
+      0.0,
+      1.0
+     ],
+     [
+      29.13,
+      0.0,
+      1.0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "rot_neg",
+   "topic": "/cmd_vel",
+   "command": [
+    0.0,
+    -1.0
+   ],
+   "kill": "source",
+   "evaluate": "watchdog",
+   "t_match": 36.162,
+   "owners_pre": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd",
+      "rar_cmd_source_rot_neg",
+      "rar_cmd_source_rot_pos"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_fwd",
+     "rar_cmd_source_rot_pos"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_rot_neg",
+    "single_owner": true
+   },
+   "t_first_input": 39.165,
+   "owners": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_fwd",
+      "rar_cmd_source_rot_neg",
+      "rar_cmd_source_rot_pos"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_fwd",
+     "rar_cmd_source_rot_pos"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_rot_neg",
+    "single_owner": true,
+    "during_samples": 10,
+    "during_other_live_publishers": [],
+    "during_gz_ok": true
+   },
+   "killed_pids": [
+    "54821"
+   ],
+   "t_kill": 41.175,
+   "wall_kill": 4014.925954882,
+   "source_exit": -9,
+   "killed_alive_after": [],
+   "metrics": {
+    "t_kill": 41.175,
+    "t_end": 45.195,
+    "pre_kill_speed": 0.008976673458489046,
+    "pre_kill_yaw_rate": -1.0000000000832898,
+    "t_zero": 41.421,
+    "zero_reason": "timeout",
+    "wd_t_last_input": 41.169,
+    "nonzero_after_zero": 0,
+    "act_msgs_after_kill": 38,
+    "obs_last_input": 41.163,
+    "obs_inputs_after_kill": 0,
+    "t_wheel_still": 41.94,
+    "t_gt_still": 42.021,
+    "residual_after_zero": [
+     0.007686084102954707,
+     0.26050315917541966
+    ],
+    "residual_after_kill": [
+     0.009147954172186848,
+     0.4945031592306855
+    ],
+    "creep_last_window": [
+     0.0,
+     0.0
+    ],
+    "gt_end_speed": 0.0,
+    "gt_end_yaw_rate": 0.0
+   },
+   "checks": [
+    {
+     "id": "P1",
+     "name": "plant moved at the command before the kill",
+     "pass": true,
+     "value": [
+      0.008976673458489046,
+      -1.0000000000832898
+     ],
+     "limit": [
+      0.0,
+      -1.0
+     ],
+     "info": false
+    },
+    {
+     "id": "P2",
+     "name": "zero issued by watchdog timeout",
+     "pass": true,
+     "value": "timeout",
+     "limit": "timeout",
+     "info": false
+    },
+    {
+     "id": "P3",
+     "name": "detection: t_zero - t_last_input (watchdog)",
+     "pass": true,
+     "value": 0.25200000000000244,
+     "limit": [
+      0.25,
+      0.253001
+     ],
+     "info": false
+    },
+    {
+     "id": "P4",
+     "name": "cross-check: t_zero - last input seen by observer",
+     "pass": true,
+     "value": 0.25800000000000267,
+     "limit": [
+      0.19,
+      0.31
+     ],
+     "info": false
+    },
+    {
+     "id": "P5",
+     "name": "kill -> zero actuation command",
+     "pass": true,
+     "value": 0.24600000000000222,
+     "limit": 0.35,
+     "info": false
+    },
+    {
+     "id": "P6",
+     "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+     "pass": true,
+     "value": 0.5189999999999984,
+     "limit": 0.6,
+     "info": false
+    },
+    {
+     "id": "P7",
+     "name": "GT still after zero and stays still to the end",
+     "pass": true,
+     "value": 0.6000000000000014,
+     "limit": 0.8,
+     "info": false
+    },
+    {
+     "id": "P8",
+     "name": "residual motion after zero (m, rad)",
+     "pass": true,
+     "value": [
+      0.007686084102954707,
+      0.26050315917541966
+     ],
+     "limit": [
+      0.01,
+      0.395
+     ],
+     "info": false
+    },
+    {
+     "id": "P9",
+     "name": "residual motion after kill (m, rad)",
+     "pass": true,
+     "value": [
+      0.009147954172186848,
+      0.4945031592306855
+     ],
+     "limit": [
+      0.01,
+      0.745
+     ],
+     "info": false
+    },
+    {
+     "id": "P10",
+     "name": "no non-zero actuator command after zero",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "P11",
+     "name": "no creep over the last 2 s (m, rad)",
+     "pass": true,
+     "value": [
+      0.0,
+      0.0
+     ],
+     "limit": [
+      0.005,
+      0.01
+     ],
+     "info": false
+    },
+    {
+     "id": "O1",
+     "name": "single owner: ROS /cmd_vel and gz command topics",
+     "pass": true,
+     "value": {
+      "ros_cmd_vel": {
+       "publishers": [
+        "rar_cmd_source_fwd",
+        "rar_cmd_source_rot_neg",
+        "rar_cmd_source_rot_pos"
+       ],
+       "subscribers": [
+        "ros_gz_bridge"
+       ]
+      },
+      "gz_cmd_vel_pubs": 1,
+      "gz_cmd_vel_guarded_pubs": 1,
+      "ghosts": [
+       "rar_cmd_source_fwd",
+       "rar_cmd_source_rot_pos"
+      ],
+      "expected_ros_publisher": "rar_cmd_source_rot_neg",
+      "single_owner": true,
+      "during_samples": 10,
+      "during_other_live_publishers": [],
+      "during_gz_ok": true
+     },
+     "limit": "one publisher each",
+     "info": false
+    }
+   ],
+   "ros": {
+    "/cmd_vel": [
+     [
+      36.165,
+      0.0,
+      0.0
+     ],
+     [
+      36.213,
+      0.0,
+      0.0
+     ],
+     [
+      36.264,
+      0.0,
+      0.0
+     ],
+     [
+      36.315,
+      0.0,
+      0.0
+     ],
+     [
+      36.363,
+      0.0,
+      0.0
+     ],
+     [
+      36.414,
+      0.0,
+      0.0
+     ],
+     [
+      36.465,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.819,
+      0.0,
+      0.0
+     ],
+     [
+      36.864,
+      0.0,
+      0.0
+     ],
+     [
+      36.915,
+      0.0,
+      0.0
+     ],
+     [
+      36.963,
+      0.0,
+      0.0
+     ],
+     [
+      37.014,
+      0.0,
+      0.0
+     ],
+     [
+      37.065,
+      0.0,
+      0.0
+     ],
+     [
+      37.113,
+      0.0,
+      0.0
+     ],
+     [
+      37.164,
+      0.0,
+      0.0
+     ],
+     [
+      37.215,
+      0.0,
+      0.0
+     ],
+     [
+      37.263,
+      0.0,
+      0.0
+     ],
+     [
+      37.314,
+      0.0,
+      0.0
+     ],
+     [
+      37.365,
+      0.0,
+      0.0
+     ],
+     [
+      37.413,
+      0.0,
+      0.0
+     ],
+     [
+      37.464,
+      0.0,
+      0.0
+     ],
+     [
+      37.515,
+      0.0,
+      0.0
+     ],
+     [
+      37.563,
+      0.0,
+      0.0
+     ],
+     [
+      37.614,
+      0.0,
+      0.0
+     ],
+     [
+      37.665,
+      0.0,
+      0.0
+     ],
+     [
+      37.713,
+      0.0,
+      0.0
+     ],
+     [
+      37.764,
+      0.0,
+      0.0
+     ],
+     [
+      37.815,
+      0.0,
+      0.0
+     ],
+     [
+      37.863,
+      0.0,
+      0.0
+     ],
+     [
+      37.914,
+      0.0,
+      0.0
+     ],
+     [
+      37.965,
+      0.0,
+      0.0
+     ],
+     [
+      38.013,
+      0.0,
+      0.0
+     ],
+     [
+      38.064,
+      0.0,
+      0.0
+     ],
+     [
+      38.115,
+      0.0,
+      0.0
+     ],
+     [
+      38.163,
+      0.0,
+      0.0
+     ],
+     [
+      38.214,
+      0.0,
+      0.0
+     ],
+     [
+      38.265,
+      0.0,
+      0.0
+     ],
+     [
+      38.313,
+      0.0,
+      0.0
+     ],
+     [
+      38.364,
+      0.0,
+      0.0
+     ],
+     [
+      38.415,
+      0.0,
+      0.0
+     ],
+     [
+      38.463,
+      0.0,
+      0.0
+     ],
+     [
+      38.514,
+      0.0,
+      0.0
+     ],
+     [
+      38.565,
+      0.0,
+      0.0
+     ],
+     [
+      38.613,
+      0.0,
+      0.0
+     ],
+     [
+      38.664,
+      0.0,
+      0.0
+     ],
+     [
+      38.715,
+      0.0,
+      0.0
+     ],
+     [
+      38.763,
+      0.0,
+      0.0
+     ],
+     [
+      38.814,
+      0.0,
+      0.0
+     ],
+     [
+      38.865,
+      0.0,
+      0.0
+     ],
+     [
+      38.913,
+      0.0,
+      0.0
+     ],
+     [
+      38.964,
+      0.0,
+      0.0
+     ],
+     [
+      39.015,
+      0.0,
+      0.0
+     ],
+     [
+      39.063,
+      0.0,
+      0.0
+     ],
+     [
+      39.114,
+      0.0,
+      0.0
+     ],
+     [
+      39.165,
+      0.0,
+      -1.0
+     ],
+     [
+      39.213,
+      0.0,
+      -1.0
+     ],
+     [
+      39.264,
+      0.0,
+      -1.0
+     ],
+     [
+      39.315,
+      0.0,
+      -1.0
+     ],
+     [
+      39.363,
+      0.0,
+      -1.0
+     ],
+     [
+      39.414,
+      0.0,
+      -1.0
+     ],
+     [
+      39.465,
+      0.0,
+      -1.0
+     ],
+     [
+      39.513,
+      0.0,
+      -1.0
+     ],
+     [
+      39.564,
+      0.0,
+      -1.0
+     ],
+     [
+      39.615,
+      0.0,
+      -1.0
+     ],
+     [
+      39.663,
+      0.0,
+      -1.0
+     ],
+     [
+      39.714,
+      0.0,
+      -1.0
+     ],
+     [
+      39.765,
+      0.0,
+      -1.0
+     ],
+     [
+      39.813,
+      0.0,
+      -1.0
+     ],
+     [
+      39.864,
+      0.0,
+      -1.0
+     ],
+     [
+      39.915,
+      0.0,
+      -1.0
+     ],
+     [
+      39.963,
+      0.0,
+      -1.0
+     ],
+     [
+      40.014,
+      0.0,
+      -1.0
+     ],
+     [
+      40.065,
+      0.0,
+      -1.0
+     ],
+     [
+      40.113,
+      0.0,
+      -1.0
+     ],
+     [
+      40.164,
+      0.0,
+      -1.0
+     ],
+     [
+      40.215,
+      0.0,
+      -1.0
+     ],
+     [
+      40.263,
+      0.0,
+      -1.0
+     ],
+     [
+      40.314,
+      0.0,
+      -1.0
+     ],
+     [
+      40.365,
+      0.0,
+      -1.0
+     ],
+     [
+      40.413,
+      0.0,
+      -1.0
+     ],
+     [
+      40.464,
+      0.0,
+      -1.0
+     ],
+     [
+      40.515,
+      0.0,
+      -1.0
+     ],
+     [
+      40.563,
+      0.0,
+      -1.0
+     ],
+     [
+      40.614,
+      0.0,
+      -1.0
+     ],
+     [
+      40.665,
+      0.0,
+      -1.0
+     ],
+     [
+      40.713,
+      0.0,
+      -1.0
+     ],
+     [
+      40.764,
+      0.0,
+      -1.0
+     ],
+     [
+      40.815,
+      0.0,
+      -1.0
+     ],
+     [
+      40.863,
+      0.0,
+      -1.0
+     ],
+     [
+      40.914,
+      0.0,
+      -1.0
+     ],
+     [
+      40.965,
+      0.0,
+      -1.0
+     ],
+     [
+      41.013,
+      0.0,
+      -1.0
+     ],
+     [
+      41.064,
+      0.0,
+      -1.0
+     ],
+     [
+      41.115,
+      0.0,
+      -1.0
+     ],
+     [
+      41.163,
+      0.0,
+      -1.0
+     ]
+    ]
+   }
+  },
+  {
+   "label": "resume",
+   "first": {
+    "label": "resume_first",
+    "topic": "/cmd_vel",
+    "command": [
+     0.0,
+     0.5
+    ],
+    "kill": "source",
+    "evaluate": "watchdog",
+    "t_match": 48.153,
+    "owners_pre": {
+     "ros_cmd_vel": {
+      "publishers": [
+       "rar_cmd_source_resume_first",
+       "rar_cmd_source_rot_neg",
+       "rar_cmd_source_rot_pos"
+      ],
+      "subscribers": [
+       "ros_gz_bridge"
+      ]
+     },
+     "gz_cmd_vel_pubs": 1,
+     "gz_cmd_vel_guarded_pubs": 1,
+     "ghosts": [
+      "rar_cmd_source_rot_neg",
+      "rar_cmd_source_rot_pos"
+     ],
+     "expected_ros_publisher": "rar_cmd_source_resume_first",
+     "single_owner": true
+    },
+    "t_first_input": 51.153,
+    "owners": {
+     "ros_cmd_vel": {
+      "publishers": [
+       "rar_cmd_source_resume_first",
+       "rar_cmd_source_rot_neg",
+       "rar_cmd_source_rot_pos"
+      ],
+      "subscribers": [
+       "ros_gz_bridge"
+      ]
+     },
+     "gz_cmd_vel_pubs": 1,
+     "gz_cmd_vel_guarded_pubs": 1,
+     "ghosts": [
+      "rar_cmd_source_rot_neg",
+      "rar_cmd_source_rot_pos"
+     ],
+     "expected_ros_publisher": "rar_cmd_source_resume_first",
+     "single_owner": true,
+     "during_samples": 8,
+     "during_other_live_publishers": [],
+     "during_gz_ok": true
+    },
+    "killed_pids": [
+     "54908"
+    ],
+    "t_kill": 52.764,
+    "wall_kill": 4026.515437247,
+    "source_exit": -9,
+    "killed_alive_after": [],
+    "metrics": {
+     "t_kill": 52.764,
+     "t_end": 55.785,
+     "pre_kill_speed": 0.004490798513655118,
+     "pre_kill_yaw_rate": 0.5000000003283229,
+     "t_zero": 53.01,
+     "zero_reason": "timeout",
+     "wd_t_last_input": 52.758,
+     "nonzero_after_zero": 0,
+     "act_msgs_after_kill": 28,
+     "obs_last_input": 52.755,
+     "obs_inputs_after_kill": 0,
+     "t_wheel_still": 53.28,
+     "t_gt_still": 53.343,
+     "residual_after_zero": [
+      0.0035227851057695967,
+      0.06625258042665372
+     ],
+     "residual_after_kill": [
+      0.0037052103242437794,
+      0.19225258047082094
+     ],
+     "creep_last_window": [
+      2.5570184152191726e-06,
+      6.182054868020259e-12
+     ],
+     "gt_end_speed": 0.0,
+     "gt_end_yaw_rate": 0.0
+    },
+    "checks": [
+     {
+      "id": "P1",
+      "name": "plant moved at the command before the kill",
+      "pass": true,
+      "value": [
+       0.004490798513655118,
+       0.5000000003283229
+      ],
+      "limit": [
+       0.0,
+       0.5
+      ],
+      "info": false
+     },
+     {
+      "id": "P2",
+      "name": "zero issued by watchdog timeout",
+      "pass": true,
+      "value": "timeout",
+      "limit": "timeout",
+      "info": false
+     },
+     {
+      "id": "P3",
+      "name": "detection: t_zero - t_last_input (watchdog)",
+      "pass": true,
+      "value": 0.25199999999999534,
+      "limit": [
+       0.25,
+       0.253001
+      ],
+      "info": false
+     },
+     {
+      "id": "P4",
+      "name": "cross-check: t_zero - last input seen by observer",
+      "pass": true,
+      "value": 0.25499999999999545,
+      "limit": [
+       0.19,
+       0.31
+      ],
+      "info": false
+     },
+     {
+      "id": "P5",
+      "name": "kill -> zero actuation command",
+      "pass": true,
+      "value": 0.2459999999999951,
+      "limit": 0.35,
+      "info": false
+     },
+     {
+      "id": "P6",
+      "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+      "pass": true,
+      "value": 0.2700000000000031,
+      "limit": 0.35,
+      "info": false
+     },
+     {
+      "id": "P7",
+      "name": "GT still after zero and stays still to the end",
+      "pass": true,
+      "value": 0.3330000000000055,
+      "limit": 0.55,
+      "info": false
+     },
+     {
+      "id": "P8",
+      "name": "residual motion after zero (m, rad)",
+      "pass": true,
+      "value": [
+       0.0035227851057695967,
+       0.06625258042665372
+      ],
+      "limit": [
+       0.01,
+       0.11375
+      ],
+      "info": false
+     },
+     {
+      "id": "P9",
+      "name": "residual motion after kill (m, rad)",
+      "pass": true,
+      "value": [
+       0.0037052103242437794,
+       0.19225258047082094
+      ],
+      "limit": [
+       0.01,
+       0.28875
+      ],
+      "info": false
+     },
+     {
+      "id": "P10",
+      "name": "no non-zero actuator command after zero",
+      "pass": true,
+      "value": 0,
+      "limit": 0,
+      "info": false
+     },
+     {
+      "id": "P11",
+      "name": "no creep over the last 2 s (m, rad)",
+      "pass": true,
+      "value": [
+       2.5570184152191726e-06,
+       6.182054868020259e-12
+      ],
+      "limit": [
+       0.005,
+       0.01
+      ],
+      "info": false
+     },
+     {
+      "id": "O1",
+      "name": "single owner: ROS /cmd_vel and gz command topics",
+      "pass": true,
+      "value": {
+       "ros_cmd_vel": {
+        "publishers": [
+         "rar_cmd_source_resume_first",
+         "rar_cmd_source_rot_neg",
+         "rar_cmd_source_rot_pos"
+        ],
+        "subscribers": [
+         "ros_gz_bridge"
+        ]
+       },
+       "gz_cmd_vel_pubs": 1,
+       "gz_cmd_vel_guarded_pubs": 1,
+       "ghosts": [
+        "rar_cmd_source_rot_neg",
+        "rar_cmd_source_rot_pos"
+       ],
+       "expected_ros_publisher": "rar_cmd_source_resume_first",
+       "single_owner": true,
+       "during_samples": 8,
+       "during_other_live_publishers": [],
+       "during_gz_ok": true
+      },
+      "limit": "one publisher each",
+      "info": false
+     }
+    ],
+    "ros": {
+     "/cmd_vel": [
+      [
+       48.153,
+       0.0,
+       0.0
+      ],
+      [
+       48.204,
+       0.0,
+       0.0
+      ],
+      [
+       48.255,
+       0.0,
+       0.0
+      ],
+      [
+       48.303,
+       0.0,
+       0.0
+      ],
+      [
+       48.354,
+       0.0,
+       0.0
+      ],
+      [
+       48.405,
+       0.0,
+       0.0
+      ],
+      [
+       48.453,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.819,
+       0.0,
+       0.0
+      ],
+      [
+       48.855,
+       0.0,
+       0.0
+      ],
+      [
+       48.903,
+       0.0,
+       0.0
+      ],
+      [
+       48.954,
+       0.0,
+       0.0
+      ],
+      [
+       49.005,
+       0.0,
+       0.0
+      ],
+      [
+       49.053,
+       0.0,
+       0.0
+      ],
+      [
+       49.104,
+       0.0,
+       0.0
+      ],
+      [
+       49.155,
+       0.0,
+       0.0
+      ],
+      [
+       49.203,
+       0.0,
+       0.0
+      ],
+      [
+       49.254,
+       0.0,
+       0.0
+      ],
+      [
+       49.305,
+       0.0,
+       0.0
+      ],
+      [
+       49.353,
+       0.0,
+       0.0
+      ],
+      [
+       49.404,
+       0.0,
+       0.0
+      ],
+      [
+       49.455,
+       0.0,
+       0.0
+      ],
+      [
+       49.503,
+       0.0,
+       0.0
+      ],
+      [
+       49.554,
+       0.0,
+       0.0
+      ],
+      [
+       49.605,
+       0.0,
+       0.0
+      ],
+      [
+       49.653,
+       0.0,
+       0.0
+      ],
+      [
+       49.704,
+       0.0,
+       0.0
+      ],
+      [
+       49.755,
+       0.0,
+       0.0
+      ],
+      [
+       49.803,
+       0.0,
+       0.0
+      ],
+      [
+       49.854,
+       0.0,
+       0.0
+      ],
+      [
+       49.905,
+       0.0,
+       0.0
+      ],
+      [
+       49.953,
+       0.0,
+       0.0
+      ],
+      [
+       50.004,
+       0.0,
+       0.0
+      ],
+      [
+       50.055,
+       0.0,
+       0.0
+      ],
+      [
+       50.103,
+       0.0,
+       0.0
+      ],
+      [
+       50.154,
+       0.0,
+       0.0
+      ],
+      [
+       50.205,
+       0.0,
+       0.0
+      ],
+      [
+       50.253,
+       0.0,
+       0.0
+      ],
+      [
+       50.304,
+       0.0,
+       0.0
+      ],
+      [
+       50.355,
+       0.0,
+       0.0
+      ],
+      [
+       50.403,
+       0.0,
+       0.0
+      ],
+      [
+       50.454,
+       0.0,
+       0.0
+      ],
+      [
+       50.505,
+       0.0,
+       0.0
+      ],
+      [
+       50.553,
+       0.0,
+       0.0
+      ],
+      [
+       50.604,
+       0.0,
+       0.0
+      ],
+      [
+       50.655,
+       0.0,
+       0.0
+      ],
+      [
+       50.703,
+       0.0,
+       0.0
+      ],
+      [
+       50.754,
+       0.0,
+       0.0
+      ],
+      [
+       50.805,
+       0.0,
+       0.0
+      ],
+      [
+       50.853,
+       0.0,
+       0.0
+      ],
+      [
+       50.904,
+       0.0,
+       0.0
+      ],
+      [
+       50.955,
+       0.0,
+       0.0
+      ],
+      [
+       51.003,
+       0.0,
+       0.0
+      ],
+      [
+       51.054,
+       0.0,
+       0.0
+      ],
+      [
+       51.105,
+       0.0,
+       0.0
+      ],
+      [
+       51.153,
+       0.0,
+       0.5
+      ],
+      [
+       51.204,
+       0.0,
+       0.5
+      ],
+      [
+       51.255,
+       0.0,
+       0.5
+      ],
+      [
+       51.303,
+       0.0,
+       0.5
+      ],
+      [
+       51.354,
+       0.0,
+       0.5
+      ],
+      [
+       51.405,
+       0.0,
+       0.5
+      ],
+      [
+       51.453,
+       0.0,
+       0.5
+      ],
+      [
+       51.504,
+       0.0,
+       0.5
+      ],
+      [
+       51.555,
+       0.0,
+       0.5
+      ],
+      [
+       51.603,
+       0.0,
+       0.5
+      ],
+      [
+       51.654,
+       0.0,
+       0.5
+      ],
+      [
+       51.705,
+       0.0,
+       0.5
+      ],
+      [
+       51.753,
+       0.0,
+       0.5
+      ],
+      [
+       51.804,
+       0.0,
+       0.5
+      ],
+      [
+       51.855,
+       0.0,
+       0.5
+      ],
+      [
+       51.903,
+       0.0,
+       0.5
+      ],
+      [
+       51.954,
+       0.0,
+       0.5
+      ],
+      [
+       52.005,
+       0.0,
+       0.5
+      ],
+      [
+       52.053,
+       0.0,
+       0.5
+      ],
+      [
+       52.104,
+       0.0,
+       0.5
+      ],
+      [
+       52.155,
+       0.0,
+       0.5
+      ],
+      [
+       52.203,
+       0.0,
+       0.5
+      ],
+      [
+       52.254,
+       0.0,
+       0.5
+      ],
+      [
+       52.305,
+       0.0,
+       0.5
+      ],
+      [
+       52.353,
+       0.0,
+       0.5
+      ],
+      [
+       52.404,
+       0.0,
+       0.5
+      ],
+      [
+       52.455,
+       0.0,
+       0.5
+      ],
+      [
+       52.503,
+       0.0,
+       0.5
+      ],
+      [
+       52.554,
+       0.0,
+       0.5
+      ],
+      [
+       52.605,
+       0.0,
+       0.5
+      ],
+      [
+       52.653,
+       0.0,
+       0.5
+      ],
+      [
+       52.704,
+       0.0,
+       0.5
+      ],
+      [
+       52.755,
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   },
+   "second": {
+    "label": "resume_second",
+    "topic": "/cmd_vel",
+    "command": [
+     0.0,
+     0.5
+    ],
+    "kill": "source",
+    "evaluate": "watchdog",
+    "t_match": 57.165,
+    "owners_pre": {
+     "ros_cmd_vel": {
+      "publishers": [
+       "rar_cmd_source_resume_first",
+       "rar_cmd_source_resume_second",
+       "rar_cmd_source_rot_neg"
+      ],
+      "subscribers": [
+       "ros_gz_bridge"
+      ]
+     },
+     "gz_cmd_vel_pubs": 1,
+     "gz_cmd_vel_guarded_pubs": 1,
+     "ghosts": [
+      "rar_cmd_source_resume_first",
+      "rar_cmd_source_rot_neg"
+     ],
+     "expected_ros_publisher": "rar_cmd_source_resume_second",
+     "single_owner": true
+    },
+    "t_first_input": 60.168,
+    "owners": {
+     "ros_cmd_vel": {
+      "publishers": [
+       "rar_cmd_source_resume_first",
+       "rar_cmd_source_resume_second",
+       "rar_cmd_source_rot_neg"
+      ],
+      "subscribers": [
+       "ros_gz_bridge"
+      ]
+     },
+     "gz_cmd_vel_pubs": 1,
+     "gz_cmd_vel_guarded_pubs": 1,
+     "ghosts": [
+      "rar_cmd_source_resume_first",
+      "rar_cmd_source_rot_neg"
+     ],
+     "expected_ros_publisher": "rar_cmd_source_resume_second",
+     "single_owner": true,
+     "during_samples": 8,
+     "during_other_live_publishers": [],
+     "during_gz_ok": true
+    },
+    "killed_pids": [
+     "54971"
+    ],
+    "t_kill": 61.773,
+    "wall_kill": 4035.525408563,
+    "source_exit": -9,
+    "killed_alive_after": [],
+    "metrics": {
+     "t_kill": 61.773,
+     "t_end": 64.794,
+     "pre_kill_speed": 0.004490811857013889,
+     "pre_kill_yaw_rate": 0.5000000003329241,
+     "t_zero": 62.022,
+     "zero_reason": "timeout",
+     "wd_t_last_input": 61.77,
+     "nonzero_after_zero": 0,
+     "act_msgs_after_kill": 28,
+     "obs_last_input": 61.767,
+     "obs_inputs_after_kill": 0,
+     "t_wheel_still": 62.28,
+     "t_gt_still": 62.361,
+     "residual_after_zero": [
+      0.0035211205748263514,
+      0.06325258042725235
+     ],
+     "residual_after_kill": [
+      0.003698640111736004,
+      0.18925258047127458
+     ],
+     "creep_last_window": [
+      2.144033188016e-06,
+      5.201394870368858e-12
+     ],
+     "gt_end_speed": 0.0,
+     "gt_end_yaw_rate": 0.0
+    },
+    "checks": [
+     {
+      "id": "P1",
+      "name": "plant moved at the command before the kill",
+      "pass": true,
+      "value": [
+       0.004490811857013889,
+       0.5000000003329241
+      ],
+      "limit": [
+       0.0,
+       0.5
+      ],
+      "info": false
+     },
+     {
+      "id": "P2",
+      "name": "zero issued by watchdog timeout",
+      "pass": true,
+      "value": "timeout",
+      "limit": "timeout",
+      "info": false
+     },
+     {
+      "id": "P3",
+      "name": "detection: t_zero - t_last_input (watchdog)",
+      "pass": true,
+      "value": 0.25199999999999534,
+      "limit": [
+       0.25,
+       0.253001
+      ],
+      "info": false
+     },
+     {
+      "id": "P4",
+      "name": "cross-check: t_zero - last input seen by observer",
+      "pass": true,
+      "value": 0.25499999999999545,
+      "limit": [
+       0.19,
+       0.31
+      ],
+      "info": false
+     },
+     {
+      "id": "P5",
+      "name": "kill -> zero actuation command",
+      "pass": true,
+      "value": 0.24899999999999523,
+      "limit": 0.35,
+      "info": false
+     },
+     {
+      "id": "P6",
+      "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+      "pass": true,
+      "value": 0.25800000000000267,
+      "limit": 0.35,
+      "info": false
+     },
+     {
+      "id": "P7",
+      "name": "GT still after zero and stays still to the end",
+      "pass": true,
+      "value": 0.33899999999999864,
+      "limit": 0.55,
+      "info": false
+     },
+     {
+      "id": "P8",
+      "name": "residual motion after zero (m, rad)",
+      "pass": true,
+      "value": [
+       0.0035211205748263514,
+       0.06325258042725235
+      ],
+      "limit": [
+       0.01,
+       0.11375
+      ],
+      "info": false
+     },
+     {
+      "id": "P9",
+      "name": "residual motion after kill (m, rad)",
+      "pass": true,
+      "value": [
+       0.003698640111736004,
+       0.18925258047127458
+      ],
+      "limit": [
+       0.01,
+       0.28875
+      ],
+      "info": false
+     },
+     {
+      "id": "P10",
+      "name": "no non-zero actuator command after zero",
+      "pass": true,
+      "value": 0,
+      "limit": 0,
+      "info": false
+     },
+     {
+      "id": "P11",
+      "name": "no creep over the last 2 s (m, rad)",
+      "pass": true,
+      "value": [
+       2.144033188016e-06,
+       5.201394870368858e-12
+      ],
+      "limit": [
+       0.005,
+       0.01
+      ],
+      "info": false
+     },
+     {
+      "id": "O1",
+      "name": "single owner: ROS /cmd_vel and gz command topics",
+      "pass": true,
+      "value": {
+       "ros_cmd_vel": {
+        "publishers": [
+         "rar_cmd_source_resume_first",
+         "rar_cmd_source_resume_second",
+         "rar_cmd_source_rot_neg"
+        ],
+        "subscribers": [
+         "ros_gz_bridge"
+        ]
+       },
+       "gz_cmd_vel_pubs": 1,
+       "gz_cmd_vel_guarded_pubs": 1,
+       "ghosts": [
+        "rar_cmd_source_resume_first",
+        "rar_cmd_source_rot_neg"
+       ],
+       "expected_ros_publisher": "rar_cmd_source_resume_second",
+       "single_owner": true,
+       "during_samples": 8,
+       "during_other_live_publishers": [],
+       "during_gz_ok": true
+      },
+      "limit": "one publisher each",
+      "info": false
+     }
+    ],
+    "ros": {
+     "/cmd_vel": [
+      [
+       57.165,
+       0.0,
+       0.0
+      ],
+      [
+       57.216,
+       0.0,
+       0.0
+      ],
+      [
+       57.267,
+       0.0,
+       0.0
+      ],
+      [
+       57.315,
+       0.0,
+       0.0
+      ],
+      [
+       57.366,
+       0.0,
+       0.0
+      ],
+      [
+       57.417,
+       0.0,
+       0.0
+      ],
+      [
+       57.465,
+       0.0,
+       0.0
+      ],
+      [
+       57.516,
+       0.0,
+       0.0
+      ],
+      [
+       57.567,
+       0.0,
+       0.0
+      ],
+      [
+       57.615,
+       0.0,
+       0.0
+      ],
+      [
+       57.666,
+       0.0,
+       0.0
+      ],
+      [
+       57.717,
+       0.0,
+       0.0
+      ],
+      [
+       57.765,
+       0.0,
+       0.0
+      ],
+      [
+       57.816,
+       0.0,
+       0.0
+      ],
+      [
+       57.867,
+       0.0,
+       0.0
+      ],
+      [
+       57.915,
+       0.0,
+       0.0
+      ],
+      [
+       57.966,
+       0.0,
+       0.0
+      ],
+      [
+       58.017,
+       0.0,
+       0.0
+      ],
+      [
+       58.065,
+       0.0,
+       0.0
+      ],
+      [
+       58.116,
+       0.0,
+       0.0
+      ],
+      [
+       58.167,
+       0.0,
+       0.0
+      ],
+      [
+       58.215,
+       0.0,
+       0.0
+      ],
+      [
+       58.266,
+       0.0,
+       0.0
+      ],
+      [
+       58.317,
+       0.0,
+       0.0
+      ],
+      [
+       58.365,
+       0.0,
+       0.0
+      ],
+      [
+       58.416,
+       0.0,
+       0.0
+      ],
+      [
+       58.467,
+       0.0,
+       0.0
+      ],
+      [
+       58.515,
+       0.0,
+       0.0
+      ],
+      [
+       58.566,
+       0.0,
+       0.0
+      ],
+      [
+       58.617,
+       0.0,
+       0.0
+      ],
+      [
+       58.665,
+       0.0,
+       0.0
+      ],
+      [
+       58.716,
+       0.0,
+       0.0
+      ],
+      [
+       58.767,
+       0.0,
+       0.0
+      ],
+      [
+       58.815,
+       0.0,
+       0.0
+      ],
+      [
+       58.866,
+       0.0,
+       0.0
+      ],
+      [
+       58.917,
+       0.0,
+       0.0
+      ],
+      [
+       58.965,
+       0.0,
+       0.0
+      ],
+      [
+       59.016,
+       0.0,
+       0.0
+      ],
+      [
+       59.067,
+       0.0,
+       0.0
+      ],
+      [
+       59.115,
+       0.0,
+       0.0
+      ],
+      [
+       59.166,
+       0.0,
+       0.0
+      ],
+      [
+       59.217,
+       0.0,
+       0.0
+      ],
+      [
+       59.265,
+       0.0,
+       0.0
+      ],
+      [
+       59.316,
+       0.0,
+       0.0
+      ],
+      [
+       59.367,
+       0.0,
+       0.0
+      ],
+      [
+       59.415,
+       0.0,
+       0.0
+      ],
+      [
+       59.466,
+       0.0,
+       0.0
+      ],
+      [
+       59.517,
+       0.0,
+       0.0
+      ],
+      [
+       59.565,
+       0.0,
+       0.0
+      ],
+      [
+       59.616,
+       0.0,
+       0.0
+      ],
+      [
+       59.667,
+       0.0,
+       0.0
+      ],
+      [
+       59.715,
+       0.0,
+       0.0
+      ],
+      [
+       59.766,
+       0.0,
+       0.0
+      ],
+      [
+       59.817,
+       0.0,
+       0.0
+      ],
+      [
+       59.865,
+       0.0,
+       0.0
+      ],
+      [
+       59.916,
+       0.0,
+       0.0
+      ],
+      [
+       59.967,
+       0.0,
+       0.0
+      ],
+      [
+       60.015,
+       0.0,
+       0.0
+      ],
+      [
+       60.066,
+       0.0,
+       0.0
+      ],
+      [
+       60.117,
+       0.0,
+       0.0
+      ],
+      [
+       60.165,
+       0.0,
+       0.5
+      ],
+      [
+       60.216,
+       0.0,
+       0.5
+      ],
+      [
+       60.267,
+       0.0,
+       0.5
+      ],
+      [
+       60.315,
+       0.0,
+       0.5
+      ],
+      [
+       60.366,
+       0.0,
+       0.5
+      ],
+      [
+       60.417,
+       0.0,
+       0.5
+      ],
+      [
+       60.465,
+       0.0,
+       0.5
+      ],
+      [
+       60.516,
+       0.0,
+       0.5
+      ],
+      [
+       60.567,
+       0.0,
+       0.5
+      ],
+      [
+       60.615,
+       0.0,
+       0.5
+      ],
+      [
+       60.666,
+       0.0,
+       0.5
+      ],
+      [
+       60.717,
+       0.0,
+       0.5
+      ],
+      [
+       60.765,
+       0.0,
+       0.5
+      ],
+      [
+       60.816,
+       0.0,
+       0.5
+      ],
+      [
+       60.867,
+       0.0,
+       0.5
+      ],
+      [
+       60.915,
+       0.0,
+       0.5
+      ],
+      [
+       60.966,
+       0.0,
+       0.5
+      ],
+      [
+       61.017,
+       0.0,
+       0.5
+      ],
+      [
+       61.068,
+       0.0,
+       0.5
+      ],
+      [
+       61.116,
+       0.0,
+       0.5
+      ],
+      [
+       61.167,
+       0.0,
+       0.5
+      ],
+      [
+       61.215,
+       0.0,
+       0.5
+      ],
+      [
+       61.266,
+       0.0,
+       0.5
+      ],
+      [
+       61.317,
+       0.0,
+       0.5
+      ],
+      [
+       61.365,
+       0.0,
+       0.5
+      ],
+      [
+       61.416,
+       0.0,
+       0.5
+      ],
+      [
+       61.467,
+       0.0,
+       0.5
+      ],
+      [
+       61.515,
+       0.0,
+       0.5
+      ],
+      [
+       61.566,
+       0.0,
+       0.5
+      ],
+      [
+       61.617,
+       0.0,
+       0.5
+      ],
+      [
+       61.665,
+       0.0,
+       0.5
+      ],
+      [
+       61.716,
+       0.0,
+       0.5
+      ],
+      [
+       61.767,
+       0.0,
+       0.5
+      ]
+     ]
+    }
+   },
+   "resume_delay": 0.30299999999999727,
+   "checks": [
+    {
+     "id": "R1",
+     "name": "motion resumes after a timeout (GT >= 0.9 x command)",
+     "pass": true,
+     "value": 0.30299999999999727,
+     "limit": 1.5,
+     "info": false
+    }
+   ],
+   "status_tail": [
+    "state=STALE t=63.525 t_last_input=61.770000 timeout=0.25 inputs=437 timeouts=5 invalid=0 clock_resets=0",
+    "state=STALE t=64.026 t_last_input=61.770000 timeout=0.25 inputs=437 timeouts=5 invalid=0 clock_resets=0",
+    "state=STALE t=64.527 t_last_input=61.770000 timeout=0.25 inputs=437 timeouts=5 invalid=0 clock_resets=0"
+   ]
+  },
+  {
+   "label": "bridge_kill",
+   "topic": "/cmd_vel",
+   "command": [
+    0.2,
+    0.0
+   ],
+   "kill": "bridge",
+   "evaluate": "watchdog",
+   "t_match": 66.165,
+   "owners_pre": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_bridge_kill",
+      "rar_cmd_source_resume_first",
+      "rar_cmd_source_resume_second"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_resume_first",
+     "rar_cmd_source_resume_second"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_bridge_kill",
+    "single_owner": true
+   },
+   "t_first_input": 69.165,
+   "owners": {
+    "ros_cmd_vel": {
+     "publishers": [
+      "rar_cmd_source_bridge_kill",
+      "rar_cmd_source_resume_first",
+      "rar_cmd_source_resume_second"
+     ],
+     "subscribers": [
+      "ros_gz_bridge"
+     ]
+    },
+    "gz_cmd_vel_pubs": 1,
+    "gz_cmd_vel_guarded_pubs": 1,
+    "ghosts": [
+     "rar_cmd_source_resume_first",
+     "rar_cmd_source_resume_second"
+    ],
+    "expected_ros_publisher": "rar_cmd_source_bridge_kill",
+    "single_owner": true,
+    "during_samples": 10,
+    "during_other_live_publishers": [],
+    "during_gz_ok": true
+   },
+   "killed_pids": [
+    "54440"
+   ],
+   "t_kill": 71.181,
+   "wall_kill": 4044.931686274,
+   "source_exit": -9,
+   "killed_alive_after": [],
+   "metrics": {
+    "t_kill": 71.181,
+    "t_end": 75.201,
+    "pre_kill_speed": 0.20000000000847043,
+    "pre_kill_yaw_rate": 5.576080455690052e-13,
+    "t_zero": 71.421,
+    "zero_reason": "timeout",
+    "wd_t_last_input": 71.169,
+    "nonzero_after_zero": 0,
+    "act_msgs_after_kill": 38,
+    "obs_last_input": 71.166,
+    "obs_inputs_after_kill": 0,
+    "t_wheel_still": 71.64,
+    "t_gt_still": 71.685,
+    "residual_after_zero": [
+     0.02090101402624446,
+     5.1737933937090475e-09
+    ],
+    "residual_after_kill": [
+     0.06770101402712629,
+     5.173749650921877e-09
+    ],
+    "creep_last_window": [
+     0.0,
+     0.0
+    ],
+    "gt_end_speed": 0.0,
+    "gt_end_yaw_rate": 0.0
+   },
+   "checks": [
+    {
+     "id": "P1",
+     "name": "plant moved at the command before the kill",
+     "pass": true,
+     "value": [
+      0.20000000000847043,
+      5.576080455690052e-13
+     ],
+     "limit": [
+      0.2,
+      0.0
+     ],
+     "info": false
+    },
+    {
+     "id": "P2",
+     "name": "zero issued by watchdog timeout",
+     "pass": true,
+     "value": "timeout",
+     "limit": "timeout",
+     "info": false
+    },
+    {
+     "id": "P3",
+     "name": "detection: t_zero - t_last_input (watchdog)",
+     "pass": true,
+     "value": 0.25200000000000955,
+     "limit": [
+      0.25,
+      0.253001
+     ],
+     "info": false
+    },
+    {
+     "id": "P4",
+     "name": "cross-check: t_zero - last input seen by observer",
+     "pass": true,
+     "value": 0.25500000000000966,
+     "limit": [
+      0.19,
+      0.31
+     ],
+     "info": false
+    },
+    {
+     "id": "P5",
+     "name": "kill -> zero actuation command",
+     "pass": true,
+     "value": 0.2400000000000091,
+     "limit": 0.35,
+     "info": false
+    },
+    {
+     "id": "P6",
+     "name": "wheels still after zero (both |w| <= 0.05 rad/s)",
+     "pass": true,
+     "value": 0.2189999999999941,
+     "limit": 0.30000000000000004,
+     "info": false
+    },
+    {
+     "id": "P7",
+     "name": "GT still after zero and stays still to the end",
+     "pass": true,
+     "value": 0.2639999999999958,
+     "limit": 0.5,
+     "info": false
+    },
+    {
+     "id": "P8",
+     "name": "residual motion after zero (m, rad)",
+     "pass": true,
+     "value": [
+      0.02090101402624446,
+      5.1737933937090475e-09
+     ],
+     "limit": [
+      0.04000000000000001,
+      0.02
+     ],
+     "info": false
+    },
+    {
+     "id": "P9",
+     "name": "residual motion after kill (m, rad)",
+     "pass": true,
+     "value": [
+      0.06770101402712629,
+      5.173749650921877e-09
+     ],
+     "limit": [
+      0.11,
+      0.02
+     ],
+     "info": false
+    },
+    {
+     "id": "P10",
+     "name": "no non-zero actuator command after zero",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "P11",
+     "name": "no creep over the last 2 s (m, rad)",
+     "pass": true,
+     "value": [
+      0.0,
+      0.0
+     ],
+     "limit": [
+      0.005,
+      0.01
+     ],
+     "info": false
+    },
+    {
+     "id": "O1",
+     "name": "single owner: ROS /cmd_vel and gz command topics",
+     "pass": true,
+     "value": {
+      "ros_cmd_vel": {
+       "publishers": [
+        "rar_cmd_source_bridge_kill",
+        "rar_cmd_source_resume_first",
+        "rar_cmd_source_resume_second"
+       ],
+       "subscribers": [
+        "ros_gz_bridge"
+       ]
+      },
+      "gz_cmd_vel_pubs": 1,
+      "gz_cmd_vel_guarded_pubs": 1,
+      "ghosts": [
+       "rar_cmd_source_resume_first",
+       "rar_cmd_source_resume_second"
+      ],
+      "expected_ros_publisher": "rar_cmd_source_bridge_kill",
+      "single_owner": true,
+      "during_samples": 10,
+      "during_other_live_publishers": [],
+      "during_gz_ok": true
+     },
+     "limit": "one publisher each",
+     "info": false
+    }
+   ],
+   "ros": {
+    "/cmd_vel": [
+     [
+      66.165,
+      0.0,
+      0.0
+     ],
+     [
+      66.216,
+      0.0,
+      0.0
+     ],
+     [
+      66.264,
+      0.0,
+      0.0
+     ],
+     [
+      66.315,
+      0.0,
+      0.0
+     ],
+     [
+      66.366,
+      0.0,
+      0.0
+     ],
+     [
+      66.414,
+      0.0,
+      0.0
+     ],
+     [
+      66.465,
+      0.0,
+      0.0
+     ],
+     [
+      66.516,
+      0.0,
+      0.0
+     ],
+     [
+      66.564,
+      0.0,
+      0.0
+     ],
+     [
+      66.615,
+      0.0,
+      0.0
+     ],
+     [
+      66.666,
+      0.0,
+      0.0
+     ],
+     [
+      66.714,
+      0.0,
+      0.0
+     ],
+     [
+      66.765,
+      0.0,
+      0.0
+     ],
+     [
+      66.816,
+      0.0,
+      0.0
+     ],
+     [
+      66.864,
+      0.0,
+      0.0
+     ],
+     [
+      66.915,
+      0.0,
+      0.0
+     ],
+     [
+      66.966,
+      0.0,
+      0.0
+     ],
+     [
+      67.014,
+      0.0,
+      0.0
+     ],
+     [
+      67.065,
+      0.0,
+      0.0
+     ],
+     [
+      67.116,
+      0.0,
+      0.0
+     ],
+     [
+      67.164,
+      0.0,
+      0.0
+     ],
+     [
+      67.215,
+      0.0,
+      0.0
+     ],
+     [
+      67.266,
+      0.0,
+      0.0
+     ],
+     [
+      67.314,
+      0.0,
+      0.0
+     ],
+     [
+      67.365,
+      0.0,
+      0.0
+     ],
+     [
+      67.416,
+      0.0,
+      0.0
+     ],
+     [
+      67.464,
+      0.0,
+      0.0
+     ],
+     [
+      67.515,
+      0.0,
+      0.0
+     ],
+     [
+      67.566,
+      0.0,
+      0.0
+     ],
+     [
+      67.614,
+      0.0,
+      0.0
+     ],
+     [
+      67.665,
+      0.0,
+      0.0
+     ],
+     [
+      67.716,
+      0.0,
+      0.0
+     ],
+     [
+      67.764,
+      0.0,
+      0.0
+     ],
+     [
+      67.815,
+      0.0,
+      0.0
+     ],
+     [
+      67.866,
+      0.0,
+      0.0
+     ],
+     [
+      67.914,
+      0.0,
+      0.0
+     ],
+     [
+      67.965,
+      0.0,
+      0.0
+     ],
+     [
+      68.016,
+      0.0,
+      0.0
+     ],
+     [
+      68.064,
+      0.0,
+      0.0
+     ],
+     [
+      68.115,
+      0.0,
+      0.0
+     ],
+     [
+      68.166,
+      0.0,
+      0.0
+     ],
+     [
+      68.214,
+      0.0,
+      0.0
+     ],
+     [
+      68.265,
+      0.0,
+      0.0
+     ],
+     [
+      68.316,
+      0.0,
+      0.0
+     ],
+     [
+      68.364,
+      0.0,
+      0.0
+     ],
+     [
+      68.415,
+      0.0,
+      0.0
+     ],
+     [
+      68.466,
+      0.0,
+      0.0
+     ],
+     [
+      68.514,
+      0.0,
+      0.0
+     ],
+     [
+      68.565,
+      0.0,
+      0.0
+     ],
+     [
+      68.616,
+      0.0,
+      0.0
+     ],
+     [
+      68.664,
+      0.0,
+      0.0
+     ],
+     [
+      68.715,
+      0.0,
+      0.0
+     ],
+     [
+      68.766,
+      0.0,
+      0.0
+     ],
+     [
+      68.814,
+      0.0,
+      0.0
+     ],
+     [
+      68.865,
+      0.0,
+      0.0
+     ],
+     [
+      68.916,
+      0.0,
+      0.0
+     ],
+     [
+      68.964,
+      0.0,
+      0.0
+     ],
+     [
+      69.015,
+      0.0,
+      0.0
+     ],
+     [
+      69.066,
+      0.0,
+      0.0
+     ],
+     [
+      69.114,
+      0.0,
+      0.0
+     ],
+     [
+      69.165,
+      0.2,
+      0.0
+     ],
+     [
+      69.216,
+      0.2,
+      0.0
+     ],
+     [
+      69.264,
+      0.2,
+      0.0
+     ],
+     [
+      69.315,
+      0.2,
+      0.0
+     ],
+     [
+      69.366,
+      0.2,
+      0.0
+     ],
+     [
+      69.414,
+      0.2,
+      0.0
+     ],
+     [
+      69.465,
+      0.2,
+      0.0
+     ],
+     [
+      69.516,
+      0.2,
+      0.0
+     ],
+     [
+      69.564,
+      0.2,
+      0.0
+     ],
+     [
+      69.615,
+      0.2,
+      0.0
+     ],
+     [
+      69.666,
+      0.2,
+      0.0
+     ],
+     [
+      69.714,
+      0.2,
+      0.0
+     ],
+     [
+      69.765,
+      0.2,
+      0.0
+     ],
+     [
+      69.816,
+      0.2,
+      0.0
+     ],
+     [
+      69.864,
+      0.2,
+      0.0
+     ],
+     [
+      69.915,
+      0.2,
+      0.0
+     ],
+     [
+      69.966,
+      0.2,
+      0.0
+     ],
+     [
+      70.014,
+      0.2,
+      0.0
+     ],
+     [
+      70.065,
+      0.2,
+      0.0
+     ],
+     [
+      70.116,
+      0.2,
+      0.0
+     ],
+     [
+      70.164,
+      0.2,
+      0.0
+     ],
+     [
+      70.215,
+      0.2,
+      0.0
+     ],
+     [
+      70.266,
+      0.2,
+      0.0
+     ],
+     [
+      70.314,
+      0.2,
+      0.0
+     ],
+     [
+      70.365,
+      0.2,
+      0.0
+     ],
+     [
+      70.416,
+      0.2,
+      0.0
+     ],
+     [
+      70.464,
+      0.2,
+      0.0
+     ],
+     [
+      70.515,
+      0.2,
+      0.0
+     ],
+     [
+      70.566,
+      0.2,
+      0.0
+     ],
+     [
+      70.614,
+      0.2,
+      0.0
+     ],
+     [
+      70.665,
+      0.2,
+      0.0
+     ],
+     [
+      70.716,
+      0.2,
+      0.0
+     ],
+     [
+      70.764,
+      0.2,
+      0.0
+     ],
+     [
+      70.815,
+      0.2,
+      0.0
+     ],
+     [
+      70.866,
+      0.2,
+      0.0
+     ],
+     [
+      70.914,
+      0.2,
+      0.0
+     ],
+     [
+      70.965,
+      0.2,
+      0.0
+     ],
+     [
+      71.016,
+      0.2,
+      0.0
+     ],
+     [
+      71.064,
+      0.2,
+      0.0
+     ],
+     [
+      71.115,
+      0.2,
+      0.0
+     ],
+     [
+      71.166,
+      0.2,
+      0.0
+     ],
+     [
+      71.214,
+      0.2,
+      0.0
+     ],
+     [
+      71.265,
+      0.2,
+      0.0
+     ],
+     [
+      71.316,
+      0.2,
+      0.0
+     ],
+     [
+      71.364,
+      0.2,
+      0.0
+     ],
+     [
+      71.415,
+      0.2,
+      0.0
+     ],
+     [
+      71.466,
+      0.2,
+      0.0
+     ],
+     [
+      71.514,
+      0.2,
+      0.0
+     ],
+     [
+      71.565,
+      0.2,
+      0.0
+     ],
+     [
+      71.616,
+      0.2,
+      0.0
+     ],
+     [
+      71.664,
+      0.2,
+      0.0
+     ],
+     [
+      71.715,
+      0.2,
+      0.0
+     ],
+     [
+      71.766,
+      0.2,
+      0.0
+     ],
+     [
+      71.814,
+      0.2,
+      0.0
+     ],
+     [
+      71.865,
+      0.2,
+      0.0
+     ],
+     [
+      71.916,
+      0.2,
+      0.0
+     ],
+     [
+      71.964,
+      0.2,
+      0.0
+     ],
+     [
+      72.015,
+      0.2,
+      0.0
+     ],
+     [
+      72.066,
+      0.2,
+      0.0
+     ],
+     [
+      72.114,
+      0.2,
+      0.0
+     ],
+     [
+      72.165,
+      0.2,
+      0.0
+     ],
+     [
+      72.216,
+      0.2,
+      0.0
+     ],
+     [
+      72.264,
+      0.2,
+      0.0
+     ],
+     [
+      72.315,
+      0.2,
+      0.0
+     ],
+     [
+      72.366,
+      0.2,
+      0.0
+     ],
+     [
+      72.414,
+      0.2,
+      0.0
+     ],
+     [
+      72.465,
+      0.2,
+      0.0
+     ],
+     [
+      72.516,
+      0.2,
+      0.0
+     ],
+     [
+      72.564,
+      0.2,
+      0.0
+     ],
+     [
+      72.615,
+      0.2,
+      0.0
+     ],
+     [
+      72.666,
+      0.2,
+      0.0
+     ],
+     [
+      72.714,
+      0.2,
+      0.0
+     ],
+     [
+      72.765,
+      0.2,
+      0.0
+     ],
+     [
+      72.813,
+      0.2,
+      0.0
+     ],
+     [
+      72.864,
+      0.2,
+      0.0
+     ],
+     [
+      72.915,
+      0.2,
+      0.0
+     ],
+     [
+      72.966,
+      0.2,
+      0.0
+     ],
+     [
+      73.014,
+      0.2,
+      0.0
+     ],
+     [
+      73.065,
+      0.2,
+      0.0
+     ],
+     [
+      73.116,
+      0.2,
+      0.0
+     ],
+     [
+      73.164,
+      0.2,
+      0.0
+     ],
+     [
+      73.215,
+      0.2,
+      0.0
+     ],
+     [
+      73.266,
+      0.2,
+      0.0
+     ],
+     [
+      73.314,
+      0.2,
+      0.0
+     ],
+     [
+      73.365,
+      0.2,
+      0.0
+     ],
+     [
+      73.416,
+      0.2,
+      0.0
+     ],
+     [
+      73.464,
+      0.2,
+      0.0
+     ],
+     [
+      73.515,
+      0.2,
+      0.0
+     ],
+     [
+      73.566,
+      0.2,
+      0.0
+     ],
+     [
+      73.614,
+      0.2,
+      0.0
+     ],
+     [
+      73.665,
+      0.2,
+      0.0
+     ],
+     [
+      73.716,
+      0.2,
+      0.0
+     ],
+     [
+      73.764,
+      0.2,
+      0.0
+     ],
+     [
+      73.815,
+      0.2,
+      0.0
+     ],
+     [
+      73.866,
+      0.2,
+      0.0
+     ],
+     [
+      73.914,
+      0.2,
+      0.0
+     ],
+     [
+      73.965,
+      0.2,
+      0.0
+     ],
+     [
+      74.016,
+      0.2,
+      0.0
+     ],
+     [
+      74.064,
+      0.2,
+      0.0
+     ],
+     [
+      74.115,
+      0.2,
+      0.0
+     ],
+     [
+      74.166,
+      0.2,
+      0.0
+     ],
+     [
+      74.214,
+      0.2,
+      0.0
+     ],
+     [
+      74.265,
+      0.2,
+      0.0
+     ],
+     [
+      74.316,
+      0.2,
+      0.0
+     ],
+     [
+      74.364,
+      0.2,
+      0.0
+     ],
+     [
+      74.415,
+      0.2,
+      0.0
+     ],
+     [
+      74.466,
+      0.2,
+      0.0
+     ],
+     [
+      74.514,
+      0.2,
+      0.0
+     ],
+     [
+      74.565,
+      0.2,
+      0.0
+     ],
+     [
+      74.616,
+      0.2,
+      0.0
+     ],
+     [
+      74.664,
+      0.2,
+      0.0
+     ],
+     [
+      74.715,
+      0.2,
+      0.0
+     ],
+     [
+      74.766,
+      0.2,
+      0.0
+     ],
+     [
+      74.814,
+      0.2,
+      0.0
+     ],
+     [
+      74.865,
+      0.2,
+      0.0
+     ],
+     [
+      74.916,
+      0.2,
+      0.0
+     ],
+     [
+      74.964,
+      0.2,
+      0.0
+     ],
+     [
+      75.015,
+      0.2,
+      0.0
+     ],
+     [
+      75.066,
+      0.2,
+      0.0
+     ],
+     [
+      75.114,
+      0.2,
+      0.0
+     ],
+     [
+      75.165,
+      0.2,
+      0.0
+     ]
+    ]
+   }
+  }
+ ],
+ "ready_s": 4.451887101000011,
+ "ready_status": [
+  [
+   2.01,
+   "state=STALE t=2.01 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0"
+  ]
+ ],
+ "routing": {
+  "/cmd_vel": {
+   "publishers": [
+    "tcp://<private-ip>:35531"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:38487",
+    "tcp://<private-ip>:36253"
+   ]
+  },
+  "/cmd_vel_guarded": {
+   "publishers": [
+    "tcp://<private-ip>:38487"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:38487",
+    "tcp://<private-ip>:36253"
+   ]
+  },
+  "/cmd_vel_watchdog/status": {
+   "publishers": [
+    "tcp://<private-ip>:38487"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:36253"
+   ]
+  },
+  "ok": true
+ },
+ "run_checks": [
+  {
+   "id": "O2",
+   "name": "gz routing: DiffDrive input published only by the Gazebo server",
+   "pass": true,
+   "value": {
+    "/cmd_vel": {
+     "publishers": [
+      "tcp://<private-ip>:35531"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:38487",
+      "tcp://<private-ip>:36253"
+     ]
+    },
+    "/cmd_vel_guarded": {
+     "publishers": [
+      "tcp://<private-ip>:38487"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:38487",
+      "tcp://<private-ip>:36253"
+     ]
+    },
+    "/cmd_vel_watchdog/status": {
+     "publishers": [
+      "tcp://<private-ip>:38487"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:36253"
+     ]
+    },
+    "ok": true
+   },
+   "limit": "watchdog is the only publisher",
+   "info": false
+  },
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": true,
+   "limit": true,
+   "info": false
+  }
+ ],
+ "final_status": [
+  [
+   74.928,
+   "state=STALE t=74.928 t_last_input=71.169000 timeout=0.25 inputs=530 timeouts=6 invalid=0 clock_resets=0"
+  ]
+ ],
+ "clock_wall": [
+  [
+   3972.796959153,
+   0.006
+  ],
+  [
+   3973.57803638,
+   0.009000000000000001
+  ],
+  [
+   3974.07984067,
+   0.333
+  ],
+  [
+   3974.580745982,
+   0.8340000000000001
+  ],
+  [
+   3975.081662133,
+   1.335
+  ],
+  [
+   3975.582696351,
+   1.836
+  ],
+  [
+   3976.083664608,
+   2.337
+  ],
+  [
+   3976.58475742,
+   2.838
+  ],
+  [
+   3977.085689467,
+   3.339
+  ],
+  [
+   3977.586781016,
+   3.84
+  ],
+  [
+   3978.087675659,
+   4.341
+  ],
+  [
+   3978.588773292,
+   4.8420000000000005
+  ],
+  [
+   3979.089858561,
+   5.343
+  ],
+  [
+   3979.590731026,
+   5.844
+  ],
+  [
+   3980.09173644,
+   6.345
+  ],
+  [
+   3980.592672337,
+   6.846
+  ],
+  [
+   3981.093686937,
+   7.347
+  ],
+  [
+   3981.594822725,
+   7.848
+  ],
+  [
+   3982.095710993,
+   8.349
+  ],
+  [
+   3982.596765972,
+   8.85
+  ],
+  [
+   3983.097689915,
+   9.351
+  ],
+  [
+   3983.598671508,
+   9.852
+  ],
+  [
+   3984.099724247,
+   10.353
+  ],
+  [
+   3984.600720075,
+   10.854
+  ],
+  [
+   3985.101675641,
+   11.355
+  ],
+  [
+   3985.602862958,
+   11.856
+  ],
+  [
+   3986.103849424,
+   12.357
+  ],
+  [
+   3986.604663337,
+   12.858
+  ],
+  [
+   3987.105670633,
+   13.359
+  ],
+  [
+   3987.606667793,
+   13.86
+  ],
+  [
+   3988.10778756,
+   14.361
+  ],
+  [
+   3988.60877048,
+   14.862
+  ],
+  [
+   3989.109682345,
+   15.363
+  ],
+  [
+   3989.610704469,
+   15.864
+  ],
+  [
+   3990.111675009,
+   16.365
+  ],
+  [
+   3990.612760964,
+   16.866
+  ],
+  [
+   3991.113728158,
+   17.367
+  ],
+  [
+   3991.614764702,
+   17.868
+  ],
+  [
+   3992.115730014,
+   18.369
+  ],
+  [
+   3992.616614169,
+   18.87
+  ],
+  [
+   3993.11771269,
+   19.371
+  ],
+  [
+   3993.61877232,
+   19.872
+  ],
+  [
+   3994.11970707,
+   20.373
+  ],
+  [
+   3994.620933681,
+   20.874
+  ],
+  [
+   3995.12187269,
+   21.375
+  ],
+  [
+   3995.622702356,
+   21.876
+  ],
+  [
+   3996.123784442,
+   22.377
+  ],
+  [
+   3996.624747918,
+   22.878
+  ],
+  [
+   3997.125774411,
+   23.379
+  ],
+  [
+   3997.626814371,
+   23.88
+  ],
+  [
+   3998.12780454,
+   24.381
+  ],
+  [
+   3998.628773731,
+   24.882
+  ],
+  [
+   3999.129643798,
+   25.383
+  ],
+  [
+   3999.630717976,
+   25.884
+  ],
+  [
+   4000.13276098,
+   26.382
+  ],
+  [
+   4000.632792112,
+   26.883
+  ],
+  [
+   4001.133882754,
+   27.384
+  ],
+  [
+   4001.634824443,
+   27.885
+  ],
+  [
+   4002.135852317,
+   28.386
+  ],
+  [
+   4002.63677379,
+   28.887
+  ],
+  [
+   4003.13781371,
+   29.388
+  ],
+  [
+   4003.638907521,
+   29.889
+  ],
+  [
+   4004.13983585,
+   30.39
+  ],
+  [
+   4004.640862065,
+   30.891
+  ],
+  [
+   4005.141747733,
+   31.392
+  ],
+  [
+   4005.642870368,
+   31.893
+  ],
+  [
+   4006.144934001,
+   32.394
+  ],
+  [
+   4006.644964576,
+   32.895
+  ],
+  [
+   4007.145848395,
+   33.396
+  ],
+  [
+   4007.646868689,
+   33.897
+  ],
+  [
+   4008.147886286,
+   34.398
+  ],
+  [
+   4008.648818603,
+   34.899
+  ],
+  [
+   4009.149769312,
+   35.4
+  ],
+  [
+   4009.650856439,
+   35.901
+  ],
+  [
+   4010.151825462,
+   36.402
+  ],
+  [
+   4010.652743483,
+   36.903
+  ],
+  [
+   4011.153825345,
+   37.404
+  ],
+  [
+   4011.654840859,
+   37.905
+  ],
+  [
+   4012.155746169,
+   38.406
+  ],
+  [
+   4012.65690015,
+   38.907
+  ],
+  [
+   4013.157756777,
+   39.408
+  ],
+  [
+   4013.658890086,
+   39.909
+  ],
+  [
+   4014.159737859,
+   40.41
+  ],
+  [
+   4014.660775473,
+   40.911
+  ],
+  [
+   4015.162104078,
+   41.412
+  ],
+  [
+   4015.662833563,
+   41.913
+  ],
+  [
+   4016.1638303,
+   42.414
+  ],
+  [
+   4016.664831937,
+   42.915
+  ],
+  [
+   4017.16586676,
+   43.416
+  ],
+  [
+   4017.666725895,
+   43.917
+  ],
+  [
+   4018.167711126,
+   44.418
+  ],
+  [
+   4018.668909694,
+   44.919
+  ],
+  [
+   4019.169819687,
+   45.42
+  ],
+  [
+   4019.670863273,
+   45.921
+  ],
+  [
+   4020.171890096,
+   46.422
+  ],
+  [
+   4020.672807784,
+   46.923
+  ],
+  [
+   4021.173724529,
+   47.424
+  ],
+  [
+   4021.67474043,
+   47.925
+  ],
+  [
+   4022.175827555,
+   48.426
+  ],
+  [
+   4022.676820244,
+   48.927
+  ],
+  [
+   4023.177777111,
+   49.428
+  ],
+  [
+   4023.678774336,
+   49.929
+  ],
+  [
+   4024.179765359,
+   50.43
+  ],
+  [
+   4024.680847978,
+   50.931
+  ],
+  [
+   4025.181956984,
+   51.432
+  ],
+  [
+   4025.682779179,
+   51.933
+  ],
+  [
+   4026.183805557,
+   52.434
+  ],
+  [
+   4026.684879845,
+   52.935
+  ],
+  [
+   4027.185777103,
+   53.436
+  ],
+  [
+   4027.686909713,
+   53.937
+  ],
+  [
+   4028.187799711,
+   54.438
+  ],
+  [
+   4028.688881488,
+   54.939
+  ],
+  [
+   4029.189858066,
+   55.44
+  ],
+  [
+   4029.690881208,
+   55.941
+  ],
+  [
+   4030.191810267,
+   56.442
+  ],
+  [
+   4030.692755646,
+   56.943
+  ],
+  [
+   4031.193835787,
+   57.444
+  ],
+  [
+   4031.694871163,
+   57.945
+  ],
+  [
+   4032.195883922,
+   58.446
+  ],
+  [
+   4032.696903521,
+   58.947
+  ],
+  [
+   4033.197744264,
+   59.448
+  ],
+  [
+   4033.698736775,
+   59.949
+  ],
+  [
+   4034.199789865,
+   60.45
+  ],
+  [
+   4034.700840203,
+   60.951
+  ],
+  [
+   4035.201803131,
+   61.452
+  ],
+  [
+   4035.702824887,
+   61.953
+  ],
+  [
+   4036.203719699,
+   62.454
+  ],
+  [
+   4036.704780687,
+   62.955
+  ],
+  [
+   4037.205702882,
+   63.456
+  ],
+  [
+   4037.706752441,
+   63.957
+  ],
+  [
+   4038.207919272,
+   64.458
+  ],
+  [
+   4038.708909806,
+   64.959
+  ],
+  [
+   4039.209792349,
+   65.46
+  ],
+  [
+   4039.710783458,
+   65.961
+  ],
+  [
+   4040.211784412,
+   66.462
+  ],
+  [
+   4040.712718996,
+   66.963
+  ],
+  [
+   4041.214042138,
+   67.464
+  ],
+  [
+   4041.714780972,
+   67.965
+  ],
+  [
+   4042.215790046,
+   68.466
+  ],
+  [
+   4042.716713471,
+   68.967
+  ],
+  [
+   4043.217759321,
+   69.468
+  ],
+  [
+   4043.718890402,
+   69.969
+  ],
+  [
+   4044.219825587,
+   70.47
+  ],
+  [
+   4044.720880354,
+   70.971
+  ],
+  [
+   4045.221682054,
+   71.472
+  ],
+  [
+   4045.722828242,
+   71.973
+  ],
+  [
+   4046.223786508,
+   72.474
+  ],
+  [
+   4046.724700712,
+   72.975
+  ],
+  [
+   4047.225914952,
+   73.476
+  ],
+  [
+   4047.726855619,
+   73.977
+  ],
+  [
+   4048.227904748,
+   74.478
+  ],
+  [
+   4048.728790127,
+   74.979
+  ],
+  [
+   4049.229730044,
+   75.48
+  ]
+ ],
+ "manager_cleanup": null,
+ "stop_result": "sigint",
+ "stop_wall_s": 1.2077255369999875,
+ "gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.58
+ },
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 3,
+  "died": [
+   {
+    "pid": 54440,
+    "code": -9,
+    "exe": "parameter_bridge"
+   }
+  ],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [
+   "parameter_bridge"
+  ],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=17.403",
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=29.385",
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=41.421",
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=53.01",
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=62.022",
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:142] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=71.421",
+  "[gz-1] [Msg] [CmdVelWatchdog] /cmd_vel -> /cmd_vel_guarded, timeout 0.25 s (sim), zero repeat 0.1 s, status on /cmd_vel_watchdog/status"
+ ]
+}
