@@ -1,0 +1,66 @@
+test_watchdog_config exit 0
+test_command_watchdog exit 0
+=== 16:31:10 c67_fc_invalid_config_01
+c67_fc_invalid_config_01 exit=0
+=== 16:31:26 c67_fc_malformed_timeout_01
+c67_fc_malformed_timeout_01 exit=0
+=== 16:31:40 c67_fc_oversized_timeout_01
+c67_fc_oversized_timeout_01 exit=0
+=== 16:31:57 c67_fc_missing_timeout_01
+c67_fc_missing_timeout_01 exit=0
+=== 16:32:13 c67_fc_aliased_topics_01
+c67_fc_aliased_topics_01 exit=0
+=== 16:32:30 c67_fc_missing_plugin_01
+c67_fc_missing_plugin_01 exit=0
+=== 16:32:45 c67_fc_valid_control_01
+c67_fc_valid_control_01 exit=0
+=== 16:33:09 c67_control_01
+c67_control_01 exit=0
+=== 16:33:32 c67_chain_01
+c67_chain_01 exit=0
+=== 16:34:23 c67_fc_invalid_config_02
+c67_fc_invalid_config_02 exit=0
+=== 16:34:40 c67_fc_malformed_timeout_02
+c67_fc_malformed_timeout_02 exit=0
+=== 16:34:55 c67_fc_oversized_timeout_02
+c67_fc_oversized_timeout_02 exit=0
+=== 16:35:10 c67_fc_missing_timeout_02
+c67_fc_missing_timeout_02 exit=0
+=== 16:35:31 c67_fc_aliased_topics_02
+c67_fc_aliased_topics_02 exit=0
+=== 16:35:45 c67_fc_missing_plugin_02
+c67_fc_missing_plugin_02 exit=0
+=== 16:36:04 c67_fc_valid_control_02
+c67_fc_valid_control_02 exit=0
+=== 16:36:46 c67_control_02
+c67_control_02 exit=0
+=== 16:37:12 c67_chain_02
+c67_chain_02 exit=0
+=== 16:38:02 c67_fc_invalid_config_03
+c67_fc_invalid_config_03 exit=0
+=== 16:38:20 c67_fc_malformed_timeout_03
+c67_fc_malformed_timeout_03 exit=0
+=== 16:38:54 c67_fc_oversized_timeout_03
+c67_fc_oversized_timeout_03 exit=0
+=== 16:39:12 c67_fc_missing_timeout_03
+c67_fc_missing_timeout_03 exit=0
+=== 16:39:33 c67_fc_aliased_topics_03
+c67_fc_aliased_topics_03 exit=0
+=== 16:39:48 c67_fc_missing_plugin_03
+c67_fc_missing_plugin_03 exit=0
+=== 16:40:06 c67_fc_valid_control_03
+c67_fc_valid_control_03 exit=0
+=== 16:40:33 c67_control_03
+c67_control_03 exit=0
+=== 16:40:54 c67_chain_03
+c67_chain_03 exit=0
+=== 16:41:46 c67_plant_01
+c67_plant_01 exit=0
+=== 16:43:15 c67_smoother_01
+c67_smoother_01 exit=0
+=== 16:43:55 c67_goal_01
+c67_goal_01 exit=0
+=== 16:44:34 full suite
+Summary: 140 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0
+=== 16:54:58 campaign done

@@ -1,0 +1,8 @@
+PASS run                      F3   the defect is reported in the launch log             ["[gz-1] [Err] [cmd_vel_watchdog.cpp:167] [CmdVelWatchdog] invalid configuration: <timeout
+PASS run                      O3   watchdog plugin loaded iff the model has it          false
+PASS failclosed_malformed_timeout F0   commands reached gz /cmd_vel (the test really comman 61
+PASS failclosed_malformed_timeout F1   robot did not move (GT max displacement, rotation)   [0.0, 0.0]
+PASS failclosed_malformed_timeout F2   nothing published on the DiffDrive input             0
+PASS failclosed_malformed_timeout F4   watchdog status topic silent (no watchdog running)   0
+run=dev_malformed_timeout mode=failclosed model=rar_failclosed__b5axxzo.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/dev/dev_malformed_timeout.json

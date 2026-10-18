@@ -1,0 +1,354 @@
+{
+ "run_id": "dev2_valid_control",
+ "mode": "failclosed",
+ "variant": "valid_control",
+ "model": "rar_failclosed_w41x0z9x.sdf.xacro",
+ "model_sha256": "3233f654d0b84f92dc7d56c54d2c2554539a5c484410a02ffc4ec32dc5ad6de9",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/tmp/rar_failclosed_w41x0z9x.sdf.xacro"
+ ],
+ "started": "2026-10-17T16:30:23.241180",
+ "domain_id": 172,
+ "prereg_sha256": "0580a31319226bdad838153c5ca4d0ddde73d0283b65897ef5a7b177b5b6e599",
+ "git": {
+  "head": "01d98695535b630a0fc2632c12f2b7b2df83a657",
+  "dirty": true
+ },
+ "source": {
+  "git_head": "01d98695535b630a0fc2632c12f2b7b2df83a657",
+  "dirty": true,
+  "src_fingerprint": "09a7532efdde16500d4044d135bed0e84ad4fb47561de8ec16ce9200bd01d212",
+  "src_files": 50,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "494b13b7d98ba9dc598785cb911da391320abcc4c3d3d70c46dbc2199b933fc3",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "855bbb0785f816eb7099222120fa5291218fc4fe13cefa521281383b2d9d8d78",
+ "loadavg_at_start": "0.37 0.26 0.21 2/577 120670",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "failclosed_valid_control",
+   "command": [
+    0.2,
+    0.0
+   ],
+   "expect_motion": true,
+   "t_match": 9.459,
+   "t_first_input": 9.459,
+   "source_exit": -9,
+   "t0": 9.468,
+   "t1": 12.474,
+   "gt_max_disp": 0.5807639865630978,
+   "gt_max_rot": 4.990134963880246e-09,
+   "guarded_msgs": 60,
+   "inputs_at_watchdog_input": 60,
+   "max_wheel_speed": 6.0606060606060606,
+   "status_msgs_whole_run": 26,
+   "checks": [
+    {
+     "id": "M0",
+     "name": "commands reached gz /cmd_vel",
+     "pass": true,
+     "value": 60,
+     "limit": "> 0",
+     "info": false
+    },
+    {
+     "id": "M1",
+     "name": "robot moved (GT max displacement)",
+     "pass": true,
+     "value": 0.5807639865630978,
+     "limit": 0.30000000000000004,
+     "info": false
+    },
+    {
+     "id": "M2",
+     "name": "commands published on the DiffDrive input",
+     "pass": true,
+     "value": 60,
+     "limit": "> 0",
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 4.43858156600254,
+ "ready_status": [
+  [
+   2.01,
+   "state=STALE t=2.01 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0"
+  ]
+ ],
+ "routing": {
+  "/cmd_vel": {
+   "publishers": [
+    "tcp://<private-ip>:42239"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:46193",
+    "tcp://<private-ip>:38355"
+   ]
+  },
+  "/cmd_vel_guarded": {
+   "publishers": [
+    "tcp://<private-ip>:38355"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:46193",
+    "tcp://<private-ip>:38355"
+   ]
+  },
+  "/cmd_vel_watchdog/status": {
+   "publishers": [
+    "tcp://<private-ip>:38355"
+   ],
+   "subscribers": [
+    "tcp://<private-ip>:46193"
+   ]
+  },
+  "ok": true
+ },
+ "run_checks": [
+  {
+   "id": "O2",
+   "name": "gz routing: DiffDrive input published only by the Gazebo server",
+   "pass": true,
+   "value": {
+    "/cmd_vel": {
+     "publishers": [
+      "tcp://<private-ip>:42239"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:46193",
+      "tcp://<private-ip>:38355"
+     ]
+    },
+    "/cmd_vel_guarded": {
+     "publishers": [
+      "tcp://<private-ip>:38355"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:46193",
+      "tcp://<private-ip>:38355"
+     ]
+    },
+    "/cmd_vel_watchdog/status": {
+     "publishers": [
+      "tcp://<private-ip>:38355"
+     ],
+     "subscribers": [
+      "tcp://<private-ip>:46193"
+     ]
+    },
+    "ok": true
+   },
+   "limit": "watchdog is the only publisher",
+   "info": false
+  },
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": {
+    "status_topic": true,
+    "log_line": true
+   },
+   "limit": true,
+   "info": false
+  }
+ ],
+ "final_status": [
+  [
+   12.471,
+   "state=ACTIVE t=12.471 t_last_input=12.462000 timeout=0.25 inputs=61 timeouts=0 invalid=0 clock_resets=0"
+  ]
+ ],
+ "status_msgs_total": 26,
+ "clock_wall": [
+  [
+   16912.807689583,
+   0.006
+  ],
+  [
+   16913.665041928,
+   0.009000000000000001
+  ],
+  [
+   16914.165097906,
+   0.321
+  ],
+  [
+   16914.666047989,
+   0.8220000000000001
+  ],
+  [
+   16915.167219566,
+   1.323
+  ],
+  [
+   16915.668181268,
+   1.824
+  ],
+  [
+   16916.169169536,
+   2.325
+  ],
+  [
+   16916.670147472,
+   2.826
+  ],
+  [
+   16917.171080617,
+   3.327
+  ],
+  [
+   16917.672295808,
+   3.8280000000000003
+  ],
+  [
+   16918.173100031,
+   4.329
+  ],
+  [
+   16918.674134269,
+   4.83
+  ],
+  [
+   16919.175112142,
+   5.331
+  ],
+  [
+   16919.6766023,
+   5.832
+  ],
+  [
+   16920.177087923,
+   6.333
+  ],
+  [
+   16920.678273901,
+   6.834
+  ],
+  [
+   16921.179464559,
+   7.335
+  ],
+  [
+   16921.680202957,
+   7.836
+  ],
+  [
+   16922.181119566,
+   8.337
+  ],
+  [
+   16922.682289979,
+   8.838000000000001
+  ],
+  [
+   16923.183209866,
+   9.339
+  ],
+  [
+   16923.684273369,
+   9.84
+  ],
+  [
+   16924.185176989,
+   10.341
+  ],
+  [
+   16924.686253386,
+   10.842
+  ],
+  [
+   16925.187097545,
+   11.343
+  ],
+  [
+   16925.688189882,
+   11.844
+  ],
+  [
+   16926.189111732,
+   12.345
+  ]
+ ],
+ "manager_cleanup": null,
+ "stop_result": "sigint",
+ "stop_wall_s": 0.9815506720005942,
+ "gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.56
+ },
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 4,
+  "died": [],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [
+  "[gz-1] [Wrn] [cmd_vel_watchdog.cpp:119] [CmdVelWatchdog] zero velocity applied (timeout) at sim t=12.714",
+  "[gz-1] [Msg] [CmdVelWatchdog] /cmd_vel -> /cmd_vel_guarded, timeout 0.25 s (sim), zero repeat 0.1 s, status on /cmd_vel_watchdog/status"
+ ],
+ "watchdog_loaded": {
+  "status_topic": true,
+  "log_line": true
+ }
+}

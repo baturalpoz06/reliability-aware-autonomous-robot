@@ -8,8 +8,10 @@ Modes (pre-registered in results/task6_1/PREREGISTRATION.md):
   chain     nav2_headless: inject 0.15 m/s on cmd_vel_nav, SIGKILL the source (the smoother must stop it); inject
             again, SIGKILL collision_monitor (the final ROS /cmd_vel publisher)
   stop      Stage 5: explicit `rar_move --stop` trials, --variant plant | nav2 | competing | no_bridge
-  failclosed  the watchdog model with an invalid watchdog <timeout> (--variant invalid_config) or an unloadable plugin
-            (--variant missing_plugin): a 0.2 m/s source must not move the robot (Amendment 2)
+  failclosed  the watchdog model with one deliberate defect (FAILCLOSED_VARIANTS: invalid, malformed, oversized or
+            missing <timeout>, or an unloadable plugin): a 0.2 m/s source must not move the robot (Task 6.1
+            Amendment 2, Task 6.7). --variant valid_control is the unmodified model through the same path, and must
+            move (positive control of the trial)
 Plant observations (ground truth, wheel joint velocities, watchdog input/output, status, clock) use gz-transport
 directly, so they do not depend on ros_gz_bridge. Every run stops its own launch and kills only processes it started
 (or the named simulation process it injects a fault into).
@@ -41,6 +43,20 @@ ROBOT = 'turtlebot3_waffle'
 KILL_PATTERNS = {'bridge': 'ros_gz_bridge/parameter_bridge', 'smoother': 'nav2_velocity_smoother/velocity_smoother',
                  'collision_monitor': 'nav2_collision_monitor/collision_monitor'}
 LAUNCH_EXE = {'bridge': 'parameter_bridge', 'smoother': 'velocity_smoother', 'collision_monitor': 'collision_monitor'}
+# failclosed variants: (text in the watchdog model, replacement, plugin expected to load, launch-log pattern of the defect)
+_TIMEOUT = '<timeout>0.25</timeout>'
+FAILCLOSED_VARIANTS = {
+    'invalid_config': (_TIMEOUT, '<timeout>-1</timeout>', False, 'invalid configuration'),
+    'malformed_timeout': (_TIMEOUT, '<timeout>0.25s</timeout>', False, 'invalid configuration'),
+    'oversized_timeout': (_TIMEOUT, '<timeout>1e9</timeout>', False, 'invalid configuration'),
+    'missing_timeout': (_TIMEOUT, '', False, 'invalid configuration'),
+    # input = output as gz-transport resolves it (trailing slash): would make the watchdog consume its own output
+    'aliased_topics': ('<input_topic>$(arg namespace)/cmd_vel</input_topic>',
+                       '<input_topic>$(arg namespace)/cmd_vel_guarded/</input_topic>', False, 'invalid configuration'),
+    'missing_plugin': ('filename="rar_cmd_vel_watchdog"', 'filename="rar_cmd_vel_watchdog_missing"', False,
+                       'rar_cmd_vel_watchdog_missing'),
+    'valid_control': (_TIMEOUT, _TIMEOUT, True, None),
+}
 
 
 # --- test command source (separate process, so a SIGKILL is a real publisher crash) --------------------------------
@@ -458,9 +474,9 @@ def stop_trial(ctx, label, w=0.5, delay=0.0, competing=False, kill_bridge=False,
     return rec
 
 
-def failclosed_trial(ctx, label, v=0.2, drive_s=3.0):
+def failclosed_trial(ctx, label, v=0.2, drive_s=3.0, expect_motion=False):
     gz, env = ctx['gz'], ctx['env']
-    rec = {'label': label, 'command': [v, 0.0]}
+    rec = {'label': label, 'command': [v, 0.0], 'expect_motion': expect_motion}
     src = Source(env, '/cmd_vel', v, 0.0, name='rar_cmd_source_' + label)
     if not src.matched.wait(15.0):
         src.kill(ctx)
@@ -480,13 +496,24 @@ def failclosed_trial(ctx, label, v=0.2, drive_s=3.0):
     rot = [abs(angle_diff(b[3], g[0][3])) for b in g] if g else [None]
     rec.update({'t0': t0, 't1': t1, 'gt_max_disp': max(disp), 'gt_max_rot': max(rot),
                 'guarded_msgs': len(snap['act']), 'inputs_at_watchdog_input': len(snap['obs_in']),
-                'max_wheel_speed': max((max(abs(x[1]), abs(x[2])) for x in snap['wheels']), default=None)})
+                'max_wheel_speed': max((max(abs(x[1]), abs(x[2])) for x in snap['wheels']), default=None),
+                'status_msgs_whole_run': len(gz.snapshot()['status'])})
+    if expect_motion:   # positive control (Task 6.7): the same trial with a valid model must detect motion
+        return dict(rec, checks=[
+            wc._chk('M0', 'commands reached gz /cmd_vel', rec['inputs_at_watchdog_input'] > 0,
+                    rec['inputs_at_watchdog_input'], '> 0'),
+            wc._chk('M1', 'robot moved (GT max displacement)', bool(g) and rec['gt_max_disp'] >= 0.5 * v * drive_s,
+                    rec['gt_max_disp'], 0.5 * v * drive_s),
+            wc._chk('M2', 'commands published on the DiffDrive input', rec['guarded_msgs'] > 0, rec['guarded_msgs'],
+                    '> 0')])
     rec['checks'] = [
         wc._chk('F0', 'commands reached gz /cmd_vel (the test really commanded)', rec['inputs_at_watchdog_input'] > 0,
                 rec['inputs_at_watchdog_input'], '> 0'),
         wc._chk('F1', 'robot did not move (GT max displacement, rotation)', g and rec['gt_max_disp'] <= 0.005 and
                 rec['gt_max_rot'] <= 0.01, [rec['gt_max_disp'], rec['gt_max_rot']], [0.005, 0.01]),
-        wc._chk('F2', 'nothing published on the DiffDrive input', rec['guarded_msgs'] == 0, rec['guarded_msgs'], 0)]
+        wc._chk('F2', 'nothing published on the DiffDrive input', rec['guarded_msgs'] == 0, rec['guarded_msgs'], 0),
+        wc._chk('F4', 'watchdog status topic silent', rec['status_msgs_whole_run'] == 0,
+                rec['status_msgs_whole_run'], 0)]
     return rec
 
 
@@ -533,8 +560,7 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
         # the default watchdog model with one deliberate defect, written to a temporary file (deleted at the end)
         with open(os.path.join(share, 'models', MODELS['rar'])) as f:
             text = f.read()
-        old, new = {'invalid_config': ('<timeout>0.25</timeout>', '<timeout>-1</timeout>'),
-                    'missing_plugin': ('filename="rar_cmd_vel_watchdog"', 'filename="rar_cmd_vel_watchdog_missing"')}[model]
+        old, new = FAILCLOSED_VARIANTS[model][:2]
         assert text.count(old) == 1
         fd, model_path = tempfile.mkstemp(prefix='rar_failclosed_', suffix='.sdf.xacro')
         with os.fdopen(fd, 'w') as f:
@@ -558,7 +584,9 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
     sim = SimSession(cmd, env, log)
     pgid = sim.start()
     t_launch = time.monotonic()
-    ctx = {'env': env, 'pgid': pgid, 'nav2': nav2, 'watchdog': model == 'rar', 'raw': {}, 'dead_sources': set()}
+    # the plugin is expected to run: the default model, or the unmodified model of failclosed valid_control (Task 6.7)
+    wd_expected = model == 'rar' or (mode == 'failclosed' and FAILCLOSED_VARIANTS[variant][2])
+    ctx = {'env': env, 'pgid': pgid, 'nav2': nav2, 'watchdog': wd_expected, 'raw': {}, 'dead_sources': set()}
     try:
         gz = GzObserver()
         ctx['gz'] = gz
@@ -568,7 +596,7 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
             deadline = time.monotonic() + 120.0
             while time.monotonic() < deadline:
                 s = gz.snapshot()
-                ready = gz.now is not None and s['gt'] and s['wheels'] and (s['status'] or model != 'rar') \
+                ready = gz.now is not None and s['gt'] and s['wheels'] and (s['status'] or not wd_expected) \
                     and 'ros_gz_bridge' in ros.graph('/cmd_vel')['subscribers']
                 if nav2:
                     with open(log, errors='replace') as f:
@@ -582,8 +610,8 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
             res['ready_s'] = time.monotonic() - t_launch
             gz_publishers(gz, '/cmd_vel')       # first topic_info() call blocks ~2 s (discovery init): warm up
             wait_sim(gz, 2.0)
-            res['ready_status'] = gz.snapshot()['status'][-1:] if model == 'rar' else None
-            if model == 'rar':
+            res['ready_status'] = gz.snapshot()['status'][-1:] if wd_expected else None
+            if wd_expected:
                 res['routing'] = routing_check(ctx)
                 res['run_checks'] = [wc._chk('O2', 'gz routing: DiffDrive input published only by the Gazebo server',
                                              res['routing']['ok'], res['routing'], 'watchdog is the only publisher')]
@@ -612,8 +640,10 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
                     if variant in ('nav2', 'no_bridge'):
                         break                       # the injected fault cannot be undone within this launch
             elif mode == 'failclosed':
-                res['trials'].append(failclosed_trial(ctx, 'failclosed_' + variant))
-            res['final_status'] = gz.snapshot()['status'][-1:] if model == 'rar' else None
+                res['trials'].append(failclosed_trial(ctx, 'failclosed_' + variant,
+                                                      expect_motion=FAILCLOSED_VARIANTS[variant][2]))
+            res['final_status'] = gz.snapshot()['status'][-1:] if wd_expected else None
+            res['status_msgs_total'] = len(gz.snapshot()['status'])
             res['clock_wall'] = gz.clock_wall
         finally:
             ros.close()
@@ -650,16 +680,22 @@ def run(mode, domain_id, out_dir, run_id, prereg, variant=None, delays=(0.0,)):
     res['cleanup_ok'] = not sd['leftover_processes'] and not sd['group_alive'] and not sd['stray_world_files']
     res['shutdown_ok'] = sd['ok'] and res['stop_result'] == 'sigint' and res['cleanup_ok']
     res['watchdog_log_lines'] = [nc.ANSI.sub('', ln).strip()[:200] for ln in lines if 'CmdVelWatchdog' in ln][:40]
+    expect_loaded = wd_expected
     if mode == 'failclosed':
         os.remove(model_path)
-        pat = 'invalid configuration' if variant == 'invalid_config' else 'rar_cmd_vel_watchdog_missing'
-        hits = [nc.ANSI.sub('', ln).strip()[:240] for ln in lines if pat in ln][:5]
-        res['failclosed_log'] = hits
-        res.setdefault('run_checks', []).append(wc._chk('F3', 'the defect is reported in the launch log', bool(hits),
-                                                       hits[:2], pat))
-    loaded = any('/cmd_vel -> /cmd_vel_guarded' in ln for ln in res['watchdog_log_lines'])
-    res.setdefault('run_checks', []).append(wc._chk('O3', 'watchdog plugin loaded iff the model has it', loaded == (
-        model == 'rar'), loaded, model == 'rar'))
+        expect_loaded, pat = FAILCLOSED_VARIANTS[variant][2:]
+        if pat is not None:
+            hits = [nc.ANSI.sub('', ln).strip()[:240] for ln in lines if pat in ln][:5]
+            res['failclosed_log'] = hits
+            res.setdefault('run_checks', []).append(wc._chk('F3', 'the defect is reported in the launch log',
+                                                           bool(hits), hits[:2], pat))
+    # Task 6.7: "loaded" = the configured watchdog published status over gz-transport. The log line is recorded too,
+    # but gz's buffered stdout is lost when gz is SIGKILLed (results/task6_7/prefix/prefix_oversized_timeout).
+    loaded_log = any('/cmd_vel -> /cmd_vel_guarded' in ln for ln in res['watchdog_log_lines'])
+    loaded = bool(res.get('status_msgs_total'))
+    res['watchdog_loaded'] = {'status_topic': loaded, 'log_line': loaded_log}
+    res.setdefault('run_checks', []).append(wc._chk('O3', 'watchdog plugin loaded iff the model has it',
+                                                   loaded == expect_loaded, res['watchdog_loaded'], expect_loaded))
     path = os.path.join(out_dir, '%s.json' % run_id)
     with open(path, 'w') as f:
         json.dump(res, f, indent=1, default=str)
@@ -699,8 +735,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='cmd', required=True)
     r = sub.add_parser('run')
     r.add_argument('--mode', choices=['plant', 'control', 'smoother', 'chain', 'stop', 'failclosed'], required=True)
-    r.add_argument('--variant', choices=['plant', 'nav2', 'competing', 'no_bridge', 'invalid_config',
-                                         'missing_plugin'])
+    r.add_argument('--variant', choices=['plant', 'nav2', 'competing', 'no_bridge'] + sorted(FAILCLOSED_VARIANTS))
     r.add_argument('--delays', default='0.0', help='comma-separated wall delays (s) before --stop')
     r.add_argument('--run-id', required=True)
     r.add_argument('--domain-id', type=int, default=170)

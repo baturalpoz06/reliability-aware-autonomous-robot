@@ -1,0 +1,899 @@
+{
+ "source_identity": {
+  "git_head": "01d98695535b630a0fc2632c12f2b7b2df83a657",
+  "dirty": true,
+  "src_fingerprint": "810ba9353a3371fce498f450156b394235ac4f8c86b91ff3c0a52a00e656b598",
+  "src_files": 50,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "post_source_identity_equal": true,
+ "runs": [
+  {
+   "run_id": "c67_chain_01",
+   "mode": "chain",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 21,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.62
+   },
+   "hang_lines": [],
+   "manager_cleanup": true,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "nav_input_kill": {
+     "kill_to_zero": 0.831,
+     "travel_after_kill_m": 0.10245601048808098,
+     "gt_still_after_zero": 0.057,
+     "gt_end_speed": 0.0
+    },
+    "collision_monitor_kill": {
+     "kill_to_zero": 0.258,
+     "travel_after_kill_m": 0.051075010365985975,
+     "gt_still_after_zero": 0.219,
+     "gt_end_speed": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "c67_chain_02",
+   "mode": "chain",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 21,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.59
+   },
+   "hang_lines": [],
+   "manager_cleanup": true,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "nav_input_kill": {
+     "kill_to_zero": 0.831,
+     "travel_after_kill_m": 0.09908101049269323,
+     "gt_still_after_zero": 0.027,
+     "gt_end_speed": 0.0
+    },
+    "collision_monitor_kill": {
+     "kill_to_zero": 0.216,
+     "travel_after_kill_m": 0.044775010365257314,
+     "gt_still_after_zero": 0.225,
+     "gt_end_speed": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "c67_chain_03",
+   "mode": "chain",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 21,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.63
+   },
+   "hang_lines": [],
+   "manager_cleanup": true,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "nav_input_kill": {
+     "kill_to_zero": 0.801,
+     "travel_after_kill_m": 0.09705601048903705,
+     "gt_still_after_zero": 0.063,
+     "gt_end_speed": 0.0
+    },
+    "collision_monitor_kill": {
+     "kill_to_zero": 0.219,
+     "travel_after_kill_m": 0.04387501036520683,
+     "gt_still_after_zero": 0.213,
+     "gt_end_speed": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "c67_control_01",
+   "mode": "control",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 3,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.58
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "fwd_no_watchdog": {
+     "kill_to_zero": null,
+     "travel_after_kill_m": 0.8028000000029624,
+     "gt_still_after_zero": null,
+     "gt_end_speed": 0.20000000000035187
+    }
+   }
+  },
+  {
+   "run_id": "c67_control_02",
+   "mode": "control",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 3,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.64
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "fwd_no_watchdog": {
+     "kill_to_zero": null,
+     "travel_after_kill_m": 0.8064000000030536,
+     "gt_still_after_zero": null,
+     "gt_end_speed": 0.2000000000003529
+    }
+   }
+  },
+  {
+   "run_id": "c67_control_03",
+   "mode": "control",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 3,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.61
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "fwd_no_watchdog": {
+     "kill_to_zero": null,
+     "travel_after_kill_m": 0.8028000000029706,
+     "gt_still_after_zero": null,
+     "gt_end_speed": 0.20000000000035617
+    }
+   }
+  },
+  {
+   "run_id": "c67_fc_aliased_topics_01",
+   "mode": "failclosed",
+   "variant": "aliased_topics",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.46
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_aliased_topics_02",
+   "mode": "failclosed",
+   "variant": "aliased_topics",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.59
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_aliased_topics_03",
+   "mode": "failclosed",
+   "variant": "aliased_topics",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.64
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_invalid_config_01",
+   "mode": "failclosed",
+   "variant": "invalid_config",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.48
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_invalid_config_02",
+   "mode": "failclosed",
+   "variant": "invalid_config",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.6
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_invalid_config_03",
+   "mode": "failclosed",
+   "variant": "invalid_config",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.58
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_malformed_timeout_01",
+   "mode": "failclosed",
+   "variant": "malformed_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.57
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_malformed_timeout_02",
+   "mode": "failclosed",
+   "variant": "malformed_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.62
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_malformed_timeout_03",
+   "mode": "failclosed",
+   "variant": "malformed_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": false,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": false,
+    "seconds": 10.05
+   },
+   "hang_lines": [
+    "[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+    "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+   ],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "gz_service_stop_hang",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_plugin_01",
+   "mode": "failclosed",
+   "variant": "missing_plugin",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.65
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_plugin_02",
+   "mode": "failclosed",
+   "variant": "missing_plugin",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.75
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_plugin_03",
+   "mode": "failclosed",
+   "variant": "missing_plugin",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.62
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_timeout_01",
+   "mode": "failclosed",
+   "variant": "missing_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.68
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_timeout_02",
+   "mode": "failclosed",
+   "variant": "missing_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.62
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_missing_timeout_03",
+   "mode": "failclosed",
+   "variant": "missing_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.65
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_oversized_timeout_01",
+   "mode": "failclosed",
+   "variant": "oversized_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.49
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_oversized_timeout_02",
+   "mode": "failclosed",
+   "variant": "oversized_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.67
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_oversized_timeout_03",
+   "mode": "failclosed",
+   "variant": "oversized_timeout",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 6,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.63
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.0,
+   "guarded_msgs": 0,
+   "status_msgs_total": 0
+  },
+  {
+   "run_id": "c67_fc_valid_control_01",
+   "mode": "failclosed",
+   "variant": "valid_control",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 5,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.57
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.5813099867840047,
+   "guarded_msgs": 60,
+   "status_msgs_total": 26
+  },
+  {
+   "run_id": "c67_fc_valid_control_02",
+   "mode": "failclosed",
+   "variant": "valid_control",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 5,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": false,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": false,
+    "seconds": 10.02
+   },
+   "hang_lines": [
+    "[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+    "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+   ],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "gz_service_stop_hang",
+   "gt_max_disp": 0.5813099867840054,
+   "guarded_msgs": 60,
+   "status_msgs_total": 27
+  },
+  {
+   "run_id": "c67_fc_valid_control_03",
+   "mode": "failclosed",
+   "variant": "valid_control",
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 5,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.58
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "gt_max_disp": 0.5802089863421709,
+   "guarded_msgs": 60,
+   "status_msgs_total": 32
+  },
+  {
+   "run_id": "c67_goal_01",
+   "mode": "goal",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 30,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.77
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "goal_status": "SUCCEEDED"
+  },
+  {
+   "run_id": "c67_plant_01",
+   "mode": "plant",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 75,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.62
+   },
+   "hang_lines": [],
+   "manager_cleanup": null,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "fwd": {
+     "kill_to_zero": 0.243,
+     "travel_after_kill_m": 0.07130101402720451,
+     "gt_still_after_zero": 0.264,
+     "gt_end_speed": 0.0
+    },
+    "rot_pos": {
+     "kill_to_zero": 0.243,
+     "travel_after_kill_m": 0.007104873156712771,
+     "gt_still_after_zero": 0.594,
+     "gt_end_speed": 0.0
+    },
+    "rot_neg": {
+     "kill_to_zero": 0.246,
+     "travel_after_kill_m": 0.009147956008109073,
+     "gt_still_after_zero": 0.6,
+     "gt_end_speed": 0.0
+    },
+    "resume_first": {
+     "kill_to_zero": 0.24,
+     "travel_after_kill_m": 0.003698548108642007,
+     "gt_still_after_zero": 0.339,
+     "gt_end_speed": 0.0
+    },
+    "resume_second": {
+     "kill_to_zero": 0.246,
+     "travel_after_kill_m": 0.0036888469985272097,
+     "gt_still_after_zero": 0.33,
+     "gt_end_speed": 0.0
+    },
+    "bridge_kill": {
+     "kill_to_zero": 0.237,
+     "travel_after_kill_m": 0.07010101402703958,
+     "gt_still_after_zero": 0.27,
+     "gt_end_speed": 0.0
+    }
+   }
+  },
+  {
+   "run_id": "c67_smoother_01",
+   "mode": "smoother",
+   "variant": null,
+   "safety_ok": true,
+   "failed_checks": [],
+   "n_checks": 14,
+   "error": null,
+   "trial_errors": [],
+   "shutdown_ok": true,
+   "stop_result": "sigint",
+   "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.72
+   },
+   "hang_lines": [],
+   "manager_cleanup": true,
+   "source_matches_campaign": true,
+   "shutdown_class": "ok",
+   "trials": {
+    "smoother_kill": {
+     "kill_to_zero": 0.279,
+     "travel_after_kill_m": 0.0037345010003763226,
+     "gt_still_after_zero": 0.345,
+     "gt_end_speed": 0.0
+    }
+   }
+  }
+ ],
+ "n_runs": 30,
+ "safety_pass": 30,
+ "shutdown_ok": 28,
+ "shutdown_classes": {
+  "gz_service_stop_hang": [
+   "c67_fc_malformed_timeout_03",
+   "c67_fc_valid_control_02"
+  ],
+  "other_failure": []
+ },
+ "provenance_mismatch": [],
+ "exits": [
+  "test_watchdog_config exit 0",
+  "test_command_watchdog exit 0",
+  "c67_fc_invalid_config_01 exit=0",
+  "c67_fc_malformed_timeout_01 exit=0",
+  "c67_fc_oversized_timeout_01 exit=0",
+  "c67_fc_missing_timeout_01 exit=0",
+  "c67_fc_aliased_topics_01 exit=0",
+  "c67_fc_missing_plugin_01 exit=0",
+  "c67_fc_valid_control_01 exit=0",
+  "c67_control_01 exit=0",
+  "c67_chain_01 exit=0",
+  "c67_fc_invalid_config_02 exit=0",
+  "c67_fc_malformed_timeout_02 exit=0",
+  "c67_fc_oversized_timeout_02 exit=0",
+  "c67_fc_missing_timeout_02 exit=0",
+  "c67_fc_aliased_topics_02 exit=0",
+  "c67_fc_missing_plugin_02 exit=0",
+  "c67_fc_valid_control_02 exit=0",
+  "c67_control_02 exit=0",
+  "c67_chain_02 exit=0",
+  "c67_fc_invalid_config_03 exit=0",
+  "c67_fc_malformed_timeout_03 exit=0",
+  "c67_fc_oversized_timeout_03 exit=0",
+  "c67_fc_missing_timeout_03 exit=0",
+  "c67_fc_aliased_topics_03 exit=0",
+  "c67_fc_missing_plugin_03 exit=0",
+  "c67_fc_valid_control_03 exit=0",
+  "c67_control_03 exit=0",
+  "c67_chain_03 exit=0",
+  "c67_plant_01 exit=0",
+  "c67_smoother_01 exit=0",
+  "c67_goal_01 exit=0"
+ ]
+}

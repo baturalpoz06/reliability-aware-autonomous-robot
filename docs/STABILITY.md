@@ -89,7 +89,9 @@ thread is inside the allocator.
 
 **Second, distinct upstream hang, with the service stop of §4c:** `Server::~Server → SensorsPrivate::Stop() → join()`
 waits in normal thread context while 5 system worker threads wait at a `Barrier` (`hang_launch_s62_fix_crash_02.txt`).
-It was seen once in 17 service stops. The cause is not determined: there are no debug symbols.
+It was seen once in 17 service stops. The cause is not determined: there are no debug symbols. Unlike mode 1, this run
+used the watchdog model, so plugin involvement is **not excluded**. Task 6.7 saw the same symptom 4 times in 41
+`sim_headless` launches, with the plugin active, inert and old (`docs/CMD_WATCHDOG.md` §10).
 
 ### 3.1 Fast DDS shared-memory send stall (evidence: 5 gdb captures; trigger not determined)
 
@@ -328,17 +330,23 @@ rule and one build line in `run_stage4.sh` only.
   manager alone first and require it to still be alive, so that the test detects the bug instead of assuming it.
   `nav2_experiment.py` crash mode has no manager cleanup.
 - **Fast DDS profile:** verify with the rmw source or a negative control, then an interleaved A/B (§4, fix b).
-- **Watchdog configuration (`src/rar_gz_watchdog/src/cmd_vel_watchdog.cpp`, `Configure`):**
-  - `timeout` has no upper bound: a very large finite value passes validation and silently disables the watchdog.
-  - The parse flag of `sdf->Get<double>(...)` (`.second`) is ignored, so a non-numeric `<timeout>` probably falls back
-    to the 0.25 s default (inferred, not run). Only a negative timeout was exercised in simulation.
+- **Watchdog configuration: addressed in Task 6.7 (`docs/CMD_WATCHDOG.md` §10).**
+  - What was wrong: `timeout` had no upper bound, and the parse flag was ignored. The pre-fix runs show `1e9` and
+    `0.25s` were both accepted.
+  - What is in place now: 0.01–0.5 s bounds, strict parsing, required and unknown or repeated elements checked, and
+    canonical topic distinctness. These are unit-tested.
+  - Simulation: 18 fail-closed runs passed every safety check, with a positive and a negative control. One of them
+    (`c67_fc_malformed_timeout_03`) failed its shutdown verdict on the gz service-stop hang.
+  - Still open: the 0.5 s maximum is a policy bound whose stop-time cross-check is a model prediction. The `Configure`
+    exception paths have never been exercised.
 - **Watchdog bypass and self-failure assumptions:** another gz publisher on `/cmd_vel_guarded`, or a model without the
   watchdog (`robot_sdf:=`), bypasses it, and only `watchdog_experiment` checks. That DiffDrive reads only
-  `/cmd_vel_guarded` is inferred from the SDF and from two fail-closed runs (n = 1 each), not shown independently.
+  `/cmd_vel_guarded` is inferred. It rests on the SDF, on O2 in every default-model run, and since Task 6.7 on 18
+  fail-closed runs (`docs/CMD_WATCHDOG.md` §10). Gazebo's DiffDrive source was not inspected.
   A plugin crash or hang, a stale-but-live publisher, SIGSTOP of a source, a world reset and NaN input in a running
-  simulation are untested (§3 failure model in `docs/CMD_WATCHDOG.md`). Fail-closed, the negative control and the
-  collision-monitor kill have no automated test, and the 31 Task 6.1 `wd_*.json` files record no plugin hash (only
-  Stage 4 does).
+  simulation are untested (§3 failure model in `docs/CMD_WATCHDOG.md`). Since Task 6.7, fail-closed (six variants),
+  the positive and negative controls and the collision-monitor kill are automated tests (`test_watchdog_sim.py`), and
+  every Task 6.7 result records the plugin hash. The 31 Task 6.1 `wd_*.json` files still record none.
 - **All stopping evidence is simulated**, from a deterministic physics engine at RTF about 1 on an idle machine. Ground
   truth comes from the simulator and does not exist on a real robot. Nothing here is a real-world safety guarantee.
 - **Earlier acceptance criteria that failed or were set post hoc stay open:** the failed 50 ms LiDAR stamp-lag

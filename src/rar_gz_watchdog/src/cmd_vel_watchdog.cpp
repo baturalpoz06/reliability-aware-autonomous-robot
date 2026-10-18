@@ -3,17 +3,23 @@
 //
 //   ros_gz_bridge -> gz <input_topic> -> CmdVelWatchdog -> gz <output_topic> -> DiffDrive (<topic> = output_topic)
 //
-// SDF parameters (inside the <plugin> element):
-//   <input_topic>         gz topic carrying the commands (default /cmd_vel)
-//   <output_topic>        gz topic the DiffDrive system subscribes to (required, must differ from the input)
-//   <status_topic>        gz.msgs.StringMsg diagnostics (default /cmd_vel_watchdog/status)
-//   <timeout>             seconds of simulation time without a valid command before zero is applied (default 0.25)
-//   <zero_repeat_period>  seconds between repeated zeros while stale (default 0.1)
-//   <status_period>       seconds between periodic status messages (default 0.5)
+// SDF parameters (inside the <plugin> element; validated by watchdog_config.hpp, Task 6.7):
+//   <input_topic>         gz topic carrying the commands (optional, default /cmd_vel)
+//   <output_topic>        gz topic the DiffDrive system subscribes to (required)
+//   <status_topic>        gz.msgs.StringMsg diagnostics (optional, default /cmd_vel_watchdog/status)
+//   <timeout>             seconds of simulation time without a valid command before zero is applied (required,
+//                         0.01 <= timeout <= 0.5)
+//   <zero_repeat_period>  seconds between repeated zeros while stale (optional, default 0.1, 0.01 <= value <= timeout)
+//   <status_period>       seconds between periodic status messages (optional, default 0.5, 0.01 <= value <= 10)
+// Numbers must parse completely; unknown or repeated elements are rejected; topics must be valid as written (no
+// repair) and pairwise different as gz-transport resolves them ("cmd_vel" = "/cmd_vel" = "/cmd_vel/").
 //
 // Every message on the output topic carries the simulation time of the step that issued it (header.stamp) and a
 // header data entry "rar_watchdog" = input | initial | timeout | repeat | clock_reset | invalid_input.
-// On an invalid configuration nothing is advertised: DiffDrive then receives no command at all (fails closed).
+// On an invalid configuration, or any exception while configuring, nothing is advertised or subscribed and PreUpdate
+// does nothing, and the status topic stays silent. This fails closed only as far as the model routes DiffDrive's
+// input exclusively through <output_topic> and nothing else publishes there (simulation; checked by the model tests
+// and experiment check O2, not by this plugin).
 #include <cmath>
 #include <cstdint>
 #include <mutex>
@@ -30,6 +36,8 @@
 #include <gz/transport/Node.hh>
 
 #include "rar_gz_watchdog/command_watchdog.hpp"
+#include "rar_gz_watchdog/gz_topic.hpp"
+#include "rar_gz_watchdog/watchdog_config.hpp"
 
 namespace rar_gz_watchdog
 {
@@ -40,11 +48,6 @@ bool Finite(const gz::msgs::Twist & m)
 {
   return std::isfinite(m.linear().x()) && std::isfinite(m.linear().y()) && std::isfinite(m.linear().z()) &&
          std::isfinite(m.angular().x()) && std::isfinite(m.angular().y()) && std::isfinite(m.angular().z());
-}
-
-int64_t ToNs(double seconds)
-{
-  return static_cast<int64_t>(std::llround(seconds * 1e9));
 }
 
 double ToS(int64_t ns)
@@ -75,39 +78,13 @@ public:
     const gz::sim::Entity &, const std::shared_ptr<const sdf::Element> & sdf,
     gz::sim::EntityComponentManager &, gz::sim::EventManager &) override
   {
-    const std::string input = sdf->Get<std::string>("input_topic", "/cmd_vel").first;
-    const std::string output = sdf->HasElement("output_topic") ? sdf->Get<std::string>("output_topic") : "";
-    const std::string status = sdf->Get<std::string>("status_topic", "/cmd_vel_watchdog/status").first;
-    const double timeout = sdf->Get<double>("timeout", 0.25).first;
-    const double repeat = sdf->Get<double>("zero_repeat_period", 0.1).first;
-    const double status_period = sdf->Get<double>("status_period", 0.5).first;
-
-    const std::string in = gz::transport::TopicUtils::AsValidTopic(input);
-    const std::string out = gz::transport::TopicUtils::AsValidTopic(output);
-    const std::string st = gz::transport::TopicUtils::AsValidTopic(status);
-    if (in.empty() || out.empty() || st.empty() || in == out || out == st || in == st ||
-      !(std::isfinite(timeout) && timeout > 0.0) || !(std::isfinite(repeat) && repeat > 0.0) ||
-      !(std::isfinite(status_period) && status_period > 0.0))
-    {
-      gzerr << "[CmdVelWatchdog] invalid configuration (input [" << input << "], output [" << output
-            << "], status [" << status << "], timeout " << timeout << ", zero_repeat_period " << repeat
-            << ", status_period " << status_period << "); not forwarding any command: the drive receives none"
-            << std::endl;
-      return;
+    try {
+      this->ConfigureOrFailClosed(sdf);
+    } catch (const std::exception & ex) {
+      this->FailClosed(std::string("exception while configuring: ") + ex.what());
+    } catch (...) {
+      this->FailClosed("unknown exception while configuring");
     }
-    this->logic_ = std::make_unique<CommandWatchdog>(ToNs(timeout), ToNs(repeat));
-    this->status_period_ns_ = ToNs(status_period);
-    this->out_pub_ = this->node_.Advertise<gz::msgs::Twist>(out);
-    this->status_pub_ = this->node_.Advertise<gz::msgs::StringMsg>(st);
-    if (!this->out_pub_ || !this->status_pub_ ||
-      !this->node_.Subscribe(in, &CmdVelWatchdog::OnCmd, this))
-    {
-      gzerr << "[CmdVelWatchdog] could not advertise/subscribe; not forwarding any command" << std::endl;
-      this->logic_.reset();
-      return;
-    }
-    gzmsg << "[CmdVelWatchdog] " << in << " -> " << out << ", timeout " << timeout << " s (sim), zero repeat "
-          << repeat << " s, status on " << st << std::endl;
   }
 
   void PreUpdate(const gz::sim::UpdateInfo & info, gz::sim::EntityComponentManager &) override
@@ -151,6 +128,53 @@ public:
   }
 
 private:
+  void ConfigureOrFailClosed(const std::shared_ptr<const sdf::Element> & sdf)
+  {
+    // Raw child texts, every occurrence, no defaults and no sdformat type conversion (its parse result was ignored).
+    RawElements raw;
+    for (sdf::ElementPtr e = sdf ? sdf->GetFirstElement() : nullptr; e; e = e->GetNextElement()) {
+      raw[e->GetName()].push_back(e->GetValue() ? e->GetValue()->GetAsString() : std::string());
+    }
+    const ConfigResult r = ValidateConfig(raw, CanonicalGzTopic);
+    if (!r.ok) {
+      std::string all;
+      for (const std::string & err : r.errors) {
+        all += (all.empty() ? "" : "; ") + err;
+      }
+      this->FailClosed(all);
+      return;
+    }
+    const WatchdogConfig & c = r.config;
+    this->logic_ = std::make_unique<CommandWatchdog>(c.timeout_ns, c.zero_repeat_ns);
+    this->status_period_ns_ = c.status_period_ns;
+    this->out_pub_ = this->node_.Advertise<gz::msgs::Twist>(c.output_topic);
+    this->status_pub_ = this->node_.Advertise<gz::msgs::StringMsg>(c.status_topic);
+    if (!this->out_pub_ || !this->status_pub_ || !this->node_.Subscribe(c.input_topic, &CmdVelWatchdog::OnCmd, this)) {
+      this->FailClosed("could not advertise " + c.output_topic + " / " + c.status_topic + " or subscribe " +
+        c.input_topic);
+      return;
+    }
+    gzmsg << "[CmdVelWatchdog] " << c.input_topic << " -> " << c.output_topic << ", timeout " << c.timeout_s
+          << " s (sim), zero repeat " << c.zero_repeat_s << " s, status on " << c.status_topic << std::endl;
+  }
+
+  // Leaves the system inert: no logic (PreUpdate returns at once), nothing advertised, nothing subscribed. Called from
+  // Configure's exception handlers too, so nothing here may throw out of it.
+  void FailClosed(const std::string & why) noexcept
+  {
+    this->logic_.reset();               // first: PreUpdate is inert even if the cleanup below fails
+    try {
+      for (const std::string & t : this->node_.SubscribedTopics()) {
+        this->node_.Unsubscribe(t);
+      }
+      this->out_pub_ = gz::transport::Node::Publisher();
+      this->status_pub_ = gz::transport::Node::Publisher();
+      gzerr << "[CmdVelWatchdog] invalid configuration: " << why
+            << "; not forwarding any command: the drive receives none from this plugin" << std::endl;
+    } catch (...) {
+    }
+  }
+
   void OnCmd(const gz::msgs::Twist & msg)
   {
     std::lock_guard<std::mutex> lock(this->mutex_);
@@ -180,7 +204,8 @@ private:
   std::mutex mutex_;
   gz::msgs::Twist latest_;
   bool pending_{false};
-  // Declared last so it is destroyed first: its subscription callback (OnCmd) uses mutex_ and latest_.
+  // Declared after mutex_ and latest_, so it is destroyed (and unsubscribes OnCmd, which uses them) before them. The
+  // publishers below are destroyed before it.
   gz::transport::Node node_;
   gz::transport::Node::Publisher out_pub_;
   gz::transport::Node::Publisher status_pub_;

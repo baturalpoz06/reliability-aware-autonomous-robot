@@ -1,0 +1,5 @@
+PASS run                      O3   watchdog plugin loaded iff the model has it          {"status_topic": false, "log_line": false}
+PASS fwd_no_watchdog          C1   without the watchdog the plant keeps the last comman [0.2000000000003529, 8.355263419104458e-13]
+PASS fwd_no_watchdog          C2   no actuator-topic zero (no watchdog present)         null
+run=c67_control_02 mode=control model=turtlebot3_waffle_imu_sep288.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/campaign/c67_control_02.json

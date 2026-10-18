@@ -141,3 +141,30 @@ def test_watchdog_feeds_diffdrive_and_matches_the_checks():
     # the SDF filename is the library built by rar_gz_watchdog
     assert 'add_library(rar_cmd_vel_watchdog SHARED' in open(WATCHDOG_CMAKE).read()
     assert wd.get('filename') == 'rar_cmd_vel_watchdog'
+
+
+def test_nav2_launch_cannot_select_the_no_watchdog_model():
+    """Task 6.7: Nav2 bring-up inherits sim_headless's default (the watchdog model) and never names another model."""
+    text = open(os.path.join(HERE, '..', 'launch', 'nav2_headless.launch.py')).read()
+    assert 'robot_sdf' not in text and 'sep288' not in text and 'imu_fixed' not in text
+    assert "'sim_headless.launch.py'" in text
+
+
+def test_watchdog_model_config_is_within_the_validated_bounds():
+    """Task 6.7: the model's values satisfy the plugin's validation bounds (results/task6_7/PREREGISTRATION.md §3)."""
+    wd = {p.get('name'): p for p in ET.parse(RAR).getroot().find('model').findall('plugin')}[
+        'rar_gz_watchdog::CmdVelWatchdog']
+    timeout, repeat, status = (float(wd.findtext(k)) for k in ('timeout', 'zero_repeat_period', 'status_period'))
+    assert 0.01 <= timeout <= 0.5 and 0.01 <= repeat <= timeout and 0.01 <= status <= 10.0
+    assert sorted(c.tag for c in wd) == sorted(['input_topic', 'output_topic', 'status_topic', 'timeout',
+                                                'zero_repeat_period', 'status_period'])
+
+
+def test_failclosed_variants_each_change_the_model_exactly_once():
+    """Each simulated defect must really alter the watchdog model (an absent anchor would test the valid model)."""
+    from rar_sim_bringup.watchdog_experiment import FAILCLOSED_VARIANTS
+    text = open(RAR).read()
+    for name, (old, new, loads, pattern) in FAILCLOSED_VARIANTS.items():
+        assert text.count(old) == 1, name
+        assert (old == new) == (name == 'valid_control') and loads == (name == 'valid_control'), name
+        assert (pattern is None) == (name == 'valid_control'), name

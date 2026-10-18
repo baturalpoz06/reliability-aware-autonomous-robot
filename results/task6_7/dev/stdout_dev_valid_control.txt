@@ -1,0 +1,6 @@
+PASS run                      O3   watchdog plugin loaded iff the model has it          true
+PASS failclosed_valid_control M0   commands reached gz /cmd_vel                         60
+PASS failclosed_valid_control M1   robot moved (GT max displacement)                    0.5820899856401265
+PASS failclosed_valid_control M2   commands published on the DiffDrive input            60
+run=dev_valid_control mode=failclosed model=rar_failclosed_b8wgss29.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/dev/dev_valid_control.json

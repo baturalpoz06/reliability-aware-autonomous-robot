@@ -1,0 +1,7 @@
+PASS run                      O2   gz routing: DiffDrive input published only by the Ga {"/cmd_vel": {"publishers": ["tcp://<private-ip>:38365"], "subscribers": ["tcp://172.22.
+PASS run                      O3   watchdog plugin loaded iff the model has it          {"status_topic": true, "log_line": false}
+PASS failclosed_valid_control M0   commands reached gz /cmd_vel                         60
+PASS failclosed_valid_control M1   robot moved (GT max displacement)                    0.5813099867840054
+PASS failclosed_valid_control M2   commands published on the DiffDrive input            60
+run=c67_fc_valid_control_02 mode=failclosed model=rar_failclosed_tw4s5f2r.sdf.xacro stop=sigint shutdown_ok=False cleanup_ok=True error=None
+-> results/task6_7/campaign/c67_fc_valid_control_02.json

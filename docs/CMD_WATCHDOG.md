@@ -50,9 +50,14 @@ ros_gz_bridge ─ gz /cmd_vel ─> CmdVelWatchdog ─ gz /cmd_vel_guarded ─> D
   - ROS `/cmd_vel`: `collision_monitor` under Nav2 (or one manual or test publisher); the only subscriber is the bridge.
   - gz `/cmd_vel`: the bridge.
   - gz `/cmd_vel_guarded`: the watchdog only.
-- **Fails closed:** an invalid configuration, or a plugin that does not load, leaves DiffDrive with no command source,
-  so the robot cannot move. This was demonstrated once for each case (Amendment 2, §5). Experiment check O3 verifies in
-  every run that the plugin loaded exactly when expected.
+- **Fails closed (as far as the model's routing goes):** a plugin that does not load, or a configuration the plugin
+  rejects, leaves DiffDrive with no command source, so the robot cannot be driven through this path.
+  - Task 6.1 showed this once each, for `timeout -1` and for a missing library (Amendment 2, §5).
+  - Since Task 6.7 the plugin rejects malformed, out-of-range, missing, repeated and unknown parameters, as well as
+    aliased topics (§10). Before Task 6.7 it accepted `0.25s` and `1e9`.
+  - This holds only while DiffDrive's input is exclusively `/cmd_vel_guarded` and nothing else publishes there (§7).
+  - Experiment check O3 verifies in every run that the watchdog runs exactly when expected. Since Task 6.7 it does
+    so from its status topic.
 
 ## 3. Failure model
 
@@ -250,6 +255,17 @@ The robot was turning at 0.5 rad/s with no live publisher.
   are unit-tested in the pure logic only. A watchdog crash or hang, and a Gazebo crash, are not tested; their effects in
   §3 are inferred.
 - DiffDrive's own limits (0.46 m/s, 1.9 rad/s) are not an approved operating point and were not tested.
+- **Configuration (Task 6.7, §10).**
+  - The 0.5 s maximum timeout is a layering policy: never slower than the smoother's freshness timeout. Its
+    stop-time argument is a model prediction (braking at 0.46 m/s was never measured), and it assumes the collision
+    monitor was correct before it died.
+  - Only `1e9` among the out-of-range values was run in simulation; the boundaries are unit-tested.
+  - Namespaced models (a non-empty `namespace`) are untested.
+  - The exception handlers and the partial advertise/subscribe failure branch in `Configure` are implemented but
+    were never exercised.
+  - An exception in `PreUpdate` is not caught.
+  - The configuration check cannot see a DiffDrive that is left on `/cmd_vel`, or another publisher on
+    `/cmd_vel_guarded`. Only the model tests and O2 cover these.
 - The watchdog is not latching. Any fresh command resumes motion at once, which is Nav2-compatible but not a safe-stop
   state.
 - Nav2 bring-up can fail intermittently (`wd_chain_02` and suite run 3: a lifecycle `change_state` response timeout,
@@ -287,6 +303,8 @@ Each JSON records:
   - deadline exactly at T and within one step;
   - one timeout per loss, then repeats;
   - resume; invalid input; clock reset; paused simulation; large jump.
+  - Since Task 6.7, also 14 cases on configuration validation (`test_watchdog_config`) and 5 on topic
+    canonicalisation against the installed gz-transport (`test_gz_topic`). See §10.
 - **`rar_sim_bringup` unit tests:**
   - `test_watchdog_checks.py` (12): metrics and checks on synthetic series, including a held command, a late zero and a
     non-zero after the zero;
@@ -294,7 +312,9 @@ Each JSON records:
     acceleration limits equal the constants used by the checks;
   - `test_manual_motion_ownership.py`: `--stop` exits 0, 8 and 8.
 - **Simulation tests:**
-  - `test_watchdog_sim.py`: the `plant` mode and the `smoother` mode, every check required;
+  - `test_watchdog_sim.py`: the `plant` mode and the `smoother` mode, every check required. Since Task 6.7 also
+    `chain` (collision-monitor kill), six fail-closed variants, the `valid_control` positive control and the
+    no-watchdog negative control (§10);
   - `test_nav2_bringup.py`: additionally requires N1–N3.
 - **Coverage change:** `test_wheel_separation_regression.py` still runs Task 5 config B (`sep288`, the default model
   without the watchdog). The default model's motion is exercised by the baseline and watchdog simulation tests.
@@ -323,3 +343,116 @@ Each JSON records:
       suites), against 0 of 8 in Task 6. The difference is not statistically meaningful. Whether the watchdog model
       contributes is unknown. It adds no ROS participant, which makes a contribution unlikely, but that was not tested.
     - The assertions were **not** relaxed.
+
+## 10. Configuration validation and safety regressions (Task 6.7)
+
+Simulation only. Criteria were written before any change or measured run (`results/task6_7/PREREGISTRATION.md`,
+including Amendment 1, which came from the pre-campaign safety review pass).
+
+**Defects fixed:**
+
+- `timeout` had no upper bound: `1e9` was accepted.
+- The sdformat parse flag was ignored: `0.25s` was accepted as 0.25.
+- A positive timeout below 0.5 ns would have reached a throwing constructor in `Configure`. This was not run.
+- Topic names were compared as written. `cmd_vel_guarded` and `/cmd_vel_guarded/` are the same gz topic, so the
+  watchdog could have been configured to consume its own output.
+
+Pre-fix evidence (old binary `e27f281b`, `results/task6_7/prefix/`): `0.25s` and `1e9` were both accepted, and a live
+0.2 m/s source then moved the robot 0.58 m. This shows the configurations were accepted. It does not show a held stale
+command, which was not exercised.
+
+**Bounds (basis in the pre-registration §2):**
+
+| Parameter | Bound | Basis |
+|---|---|---|
+| `timeout` | 0.01 s ≤ T ≤ 0.5 s, required | **Maximum (policy):** never slower than the smoother's 0.5 s freshness timeout that the watchdog backs up. **Cross-check (model prediction, not measured):** at DiffDrive's 0.46 m/s cap with 1 m/s² braking, T + 0.46 s ≤ 1.2 s, the collision monitor's approach horizon (needs T ≤ 0.74 s). **Minimum:** resolution only (three 3 ms steps). **Default:** 0.25 s, unchanged; 3.1 × the largest measured command gap of 0.081 s |
+| `zero_repeat_period` | 0.01 s ≤ value ≤ T | a lost zero must be re-sent within one more timeout. Optional, default 0.1 s, which must also satisfy the bound |
+| `status_period` | 0.01 s ≤ value ≤ 10 s | diagnostics only. Optional, default 0.5 s |
+
+Worst cases at `T_max`, predicted by v·T + v²/(2a): at Nav2's 0.15 m/s limit, 0.086 m of travel and a 0.65 s stop; at
+0.46 m/s, 0.336 m and 0.96 s. The measurement at 0.2 m/s with T = 0.25 s matches the model (0.07 m).
+
+**Rules** (`include/rar_gz_watchdog/watchdog_config.hpp`, `gz_topic.hpp`):
+
+- Numbers are parsed strictly and locale-independently: the whole text, apart from surrounding whitespace, must be one
+  number. They must be finite and inside the bounds.
+- `timeout` and `output_topic` are required. A parameter given explicitly but invalid is never replaced by a default.
+- Repeated elements and unknown elements are rejected.
+- Topics must be valid as written: no repair, and no whitespace or control characters inside the name. Surrounding
+  whitespace is trimmed first; DiffDrive is not known to trim, which is untested. Topics must be pairwise different as
+  gz-transport resolves them.
+- On any violation, or any exception while configuring, the plugin logs every reason at error level ("invalid
+  configuration: …") and stays inert: nothing advertised, nothing subscribed, and `PreUpdate` does nothing. The status
+  topic is then silent.
+
+**Final campaign** (`results/task6_7/campaign/`, `summary.md`):
+
+- Source fingerprint `810ba935…`, plugin `29b3378b…`, unchanged after the campaign. The fingerprint differs from the
+  last dev runs (`dev2_*`, `09a7…`) because of one change after them: `test_watchdog_sim.py` was made to expect O2 in
+  the positive control. The plugin and harness hashes are equal between the two.
+- 30 runs, sequential, with the three repetitions interleaved and no retries.
+- Physics is deterministic, so repetitions are repeats, not independent samples.
+
+| Scenario | Runs | Result |
+|---|---|---|
+| Fail closed: `timeout -1`, `0.25s`, `1e9`, `<timeout>` missing, input aliasing output, plugin library missing | 6 × 3 | every F0–F4 and O3 check passed. Ground-truth displacement 0.000 m, 0 messages on `/cmd_vel_guarded`, status silent. Each run logged the specific cause: `'-1' is outside [0.01, 0.5] s`, `'0.25s' is not a number`, `'1e9' is outside …`, `<timeout> is required`, `topics must be pairwise different`, `Failed to load system plugin` (F3 itself matches only the generic text). For fail-closed variants, O3 (status topic) is the same observation as F4 |
+| Positive control `valid_control` (same trial, unmodified model) | 3 | moved 0.580–0.581 m; 60 messages on `/cmd_vel_guarded`; O2 single publisher |
+| Negative control (no-watchdog model, isolated launch) | 3 | after the source kill the robot kept 0.2 m/s and travelled 0.803–0.806 m; no zero |
+| Collision-monitor SIGKILL at 0.15 m/s (`chain`) | 3 | watchdog zero 0.216–0.258 s after the kill; 0.044–0.051 m of travel; every P check passed. The preceding input-source kill was stopped by the smoother (0.80–0.83 s), as before |
+| `plant` (source and bridge kills, rotations, resume) | 1 | every check passed. Forward kill → zero 0.243 s, 0.071 m; bridge kill 0.237 s, 0.070 m |
+| `smoother` kill | 1 | every check passed (0.279 s) |
+| Nav2 goal | 1 | SUCCEEDED; every gated check passed |
+
+- **Safety verdict:** 30 of 30 passed.
+- **Shutdown verdict:** 28 of 30. Two runs (`c67_fc_malformed_timeout_03`, `c67_fc_valid_control_02`) are in the
+  pre-declared symptom class "gz service-stop hang". It is unattributed; its symptom matches `docs/STABILITY.md` §3
+  mode 2, and the class is defined by symptom, so a plugin-teardown deadlock would look the same:
+  - `/server_control` replied true, but gz did not exit;
+  - gz ignored SIGINT and SIGTERM and was SIGKILLed;
+  - every other process exited cleanly.
+
+  All four occurrences in Task 6.7:
+  - `c67_fc_malformed_timeout_03`: plugin inert;
+  - `c67_fc_valid_control_02`: plugin active;
+  - `dev/pytest_dev_01/…/pytest_wd_failclosed_missing_timeout`: plugin inert;
+  - `prefix/prefix_oversized_timeout`: old binary, active.
+  The two campaign captures show the same thread-state signature (8 futex, 2 epoll and 3 poll waits). Without the
+  shim there are no backtraces (`campaign/hang_diag/`). That the Task 6.7 change is unrelated is therefore likely
+  but not proven: an inert plugin has almost nothing to tear down, but plugin involvement is not excluded.
+- **Hang distribution:** all hangs seen in Task 6.7 were in short `sim_headless` runs. Counting dev and pre-fix runs,
+  that is 4 of 41 `sim_headless` launches outside the suite; none occurred in this task's Nav2 runs or in the final
+  suite.
+- **Transient stall:** in `c67_chain_01`, `planner_server` and `bt_navigator` were still alive 2.5 s after SIGINT
+  (`campaign/hang_diag/hang_launch_c67_chain_01.txt`). They then exited without escalation, and `shutdown_ok` is true.
+- **gtest records:** `campaign/exits.txt` records only two of the three gtest binaries; the campaign script's list
+  missed `test_gz_topic`. All three ran in the suite (`colcon_test_task6_7.log`).
+
+**Full suite after the campaign:** `colcon test-result` reported **140 tests, 0 errors, 0 failures, 0 skipped**
+(exit 0). That is 30 gtest cases, 107 pytest cases (25 simulation tests) and 3 CTest entries
+(`results/task6_7/colcon_test_result_task6_7.txt`).
+
+- This was one suite run. Because the fail-closed tests keep the strict shutdown assertion, the gz service-stop hang
+  will occasionally fail a suite: the one dev-pass failure of this kind is recorded in `results/task6_7/dev/`.
+- No test retries anything. Suite reliability is **unverified** (one suite run). At the observed hang rate, a suite
+  without a hang is not the expected outcome, so do not describe the suite as reliably green.
+
+**Not shown or not tested:**
+
+- the `catch` and partial advertise/subscribe paths in `Configure`;
+- out-of-range values other than `1e9` in simulation;
+- namespaced models: `CanonicalGzTopic` is expected to accept names such as `/robot1/cmd_vel`, but no test covers
+  them. A namespace ending in `/` would make the plugin inert (fail closed, losing availability);
+- an exception in `PreUpdate`;
+- the hazard of a held stale command under a too-large timeout (the fix prevents the configuration, and the
+  rejection is what was tested);
+- any real robot.
+
+**Follow-ups (open):**
+- Quantify the suite's flake rate, or report the shutdown verdict of the simulation tests separately while keeping
+  the safety assertions strict.
+- Rename `test_nav2_launch_cannot_select_the_no_watchdog_model`: it only checks the launch default, because
+  `robot_sdf:=` still selects any model.
+- Unit tests for empty optional topics, input/status aliasing and namespaced names.
+- Pre-fix runs for the other variants.
+- Include `test_gz_topic` in the campaign's gtest list.
+- A backtrace of the gz service-stop hang (needs the diagnostic shim).

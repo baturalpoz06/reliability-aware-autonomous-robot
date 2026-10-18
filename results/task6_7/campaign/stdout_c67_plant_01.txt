@@ -1,0 +1,77 @@
+PASS run                      O2   gz routing: DiffDrive input published only by the Ga {"/cmd_vel": {"publishers": ["tcp://<private-ip>:34231"], "subscribers": ["tcp://172.22.
+PASS run                      O3   watchdog plugin loaded iff the model has it          {"status_topic": true, "log_line": true}
+PASS fwd                      P1   plant moved at the command before the kill           [0.20000000000859094, 5.614963211826184e-13]
+PASS fwd                      P2   zero issued by watchdog timeout                      "timeout"
+PASS fwd                      P3   detection: t_zero - t_last_input (watchdog)          0.2519999999999989
+PASS fwd                      P4   cross-check: t_zero - last input seen by observer    0.254999999999999
+PASS fwd                      P5   kill -> zero actuation command                       0.24299999999999855
+PASS fwd                      P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.21600000000000108
+PASS fwd                      P7   GT still after zero and stays still to the end       0.2640000000000029
+PASS fwd                      P8   residual motion after zero (m, rad)                  [0.020901014026241033, 5.173821999704895e-09]
+PASS fwd                      P9   residual motion after kill (m, rad)                  [0.07130101402720451, 5.173787295791805e-09]
+PASS fwd                      P10  no non-zero actuator command after zero              0
+PASS fwd                      P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS fwd                      O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_fwd"], "subscribers": ["ros_gz_bridge"]}, 
+PASS rot_pos                  P1   plant moved at the command before the kill           [0.008992411276767068, 1.0000000005119116]
+PASS rot_pos                  P2   zero issued by watchdog timeout                      "timeout"
+PASS rot_pos                  P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000244
+PASS rot_pos                  P4   cross-check: t_zero - last input seen by observer    0.25500000000000256
+PASS rot_pos                  P5   kill -> zero actuation command                       0.2430000000000021
+PASS rot_pos                  P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.509999999999998
+PASS rot_pos                  P7   GT still after zero and stays still to the end       0.5939999999999976
+PASS rot_pos                  P8   residual motion after zero (m, rad)                  [0.006907295534307835, 0.24850315820325664]
+PASS rot_pos                  P9   residual motion after kill (m, rad)                  [0.007104873156712771, 0.5005031582942454]
+PASS rot_pos                  P10  no non-zero actuator command after zero              0
+PASS rot_pos                  P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS rot_pos                  O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_fwd", "rar_cmd_source_rot_pos"], "subscrib
+PASS rot_neg                  P1   plant moved at the command before the kill           [0.008976673488521525, -1.0000000000832787]
+PASS rot_neg                  P2   zero issued by watchdog timeout                      "timeout"
+PASS rot_neg                  P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000244
+PASS rot_neg                  P4   cross-check: t_zero - last input seen by observer    0.25500000000000256
+PASS rot_neg                  P5   kill -> zero actuation command                       0.24600000000000222
+PASS rot_neg                  P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.49799999999999756
+PASS rot_neg                  P7   GT still after zero and stays still to the end       0.6000000000000014
+PASS rot_neg                  P8   residual motion after zero (m, rad)                  [0.007686086131749174, 0.2605031591754167]
+PASS rot_neg                  P9   residual motion after kill (m, rad)                  [0.009147956008109073, 0.4945031592306743]
+PASS rot_neg                  P10  no non-zero actuator command after zero              0
+PASS rot_neg                  P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS rot_neg                  O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_fwd", "rar_cmd_source_rot_neg", "rar_cmd_s
+PASS resume                   R1   motion resumes after a timeout (GT >= 0.9 x command) 0.29699999999999704
+PASS resume_first             P1   plant moved at the command before the kill           [0.0044907887015533535, 0.5000000003249374]
+PASS resume_first             P2   zero issued by watchdog timeout                      "timeout"
+PASS resume_first             P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000244
+PASS resume_first             P4   cross-check: t_zero - last input seen by observer    0.25500000000000256
+PASS resume_first             P5   kill -> zero actuation command                       0.240000000000002
+PASS resume_first             P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.27299999999999613
+PASS resume_first             P7   GT still after zero and stays still to the end       0.33899999999999864
+PASS resume_first             P8   residual motion after zero (m, rad)                  [0.003521010625122184, 0.06325258042573967]
+PASS resume_first             P9   residual motion after kill (m, rad)                  [0.003698548108642007, 0.1892525804696095]
+PASS resume_first             P10  no non-zero actuator command after zero              0
+PASS resume_first             P11  no creep over the last 2 s (m, rad)                  [2.557017695232431e-06, 6.181166689600559e-12]
+PASS resume_first             O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_resume_first", "rar_cmd_source_rot_neg", "
+PASS resume_second            P1   plant moved at the command before the kill           [0.004490796829696644, 0.5000000003277292]
+PASS resume_second            P2   zero issued by watchdog timeout                      "timeout"
+PASS resume_second            P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000244
+PASS resume_second            P4   cross-check: t_zero - last input seen by observer    0.25500000000000256
+PASS resume_second            P5   kill -> zero actuation command                       0.24600000000000222
+PASS resume_second            P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.2639999999999958
+PASS resume_second            P7   GT still after zero and stays still to the end       0.3299999999999983
+PASS resume_second            P8   residual motion after zero (m, rad)                  [0.0035238277735156276, 0.06775258042862631]
+PASS resume_second            P9   residual motion after kill (m, rad)                  [0.0036888469985272097, 0.18475258046944187]
+PASS resume_second            P10  no non-zero actuator command after zero              0
+PASS resume_second            P11  no creep over the last 2 s (m, rad)                  [2.1440331834401724e-06, 5.196287844455583e-12]
+PASS resume_second            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_resume_first", "rar_cmd_source_resume_seco
+PASS bridge_kill              P1   plant moved at the command before the kill           [0.20000000000854104, 5.433087298148486e-13]
+PASS bridge_kill              P2   zero issued by watchdog timeout                      "timeout"
+PASS bridge_kill              P3   detection: t_zero - t_last_input (watchdog)          0.25200000000000955
+PASS bridge_kill              P4   cross-check: t_zero - last input seen by observer    0.25500000000000966
+PASS bridge_kill              P5   kill -> zero actuation command                       0.23700000000000898
+PASS bridge_kill              P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.2219999999999942
+PASS bridge_kill              P7   GT still after zero and stays still to the end       0.269999999999996
+PASS bridge_kill              P8   residual motion after zero (m, rad)                  [0.01970101402608013, 5.173914185974127e-09]
+PASS bridge_kill              P9   residual motion after kill (m, rad)                  [0.07010101402703958, 5.173877770658919e-09]
+PASS bridge_kill              P10  no non-zero actuator command after zero              0
+PASS bridge_kill              P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS bridge_kill              O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["rar_cmd_source_bridge_kill", "rar_cmd_source_resume_first
+run=c67_plant_01 mode=plant model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/campaign/c67_plant_01.json

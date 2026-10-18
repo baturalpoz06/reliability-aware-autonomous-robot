@@ -1,0 +1,13 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+ 125741  125734 Ssl  do_epoll_wait                          00:30 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup sim_headless.launch.py robot_sdf:=/tmp/rar_failclosed_tw4s5f2r.sdf.xacro
+ 125777  125741 Sl   futex_wait_queue                       00:28 gz sim -r -s -v3 /tmp/rar_world_bkftcral.sdf
+
+== pid 125777: gz sim -r -s -v3 /tmp/rar_world_bkftcral.sdf                                             
+thread states: {'S futex_wait_queue': 8, 'S do_epoll_wait': 2, 'S do_sys_poll': 3}
+
+==== gdb pid 125777
+Could not attach to process.  If your uid matches the uid of the target
+process, check the setting of /proc/sys/kernel/yama/ptrace_scope, or try
+again as the root user.  For more details, see /etc/sysctl.d/10-ptrace.conf
+ptrace: Inappropriate ioctl for device.
+

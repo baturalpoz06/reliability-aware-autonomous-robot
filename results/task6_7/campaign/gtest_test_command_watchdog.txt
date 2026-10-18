@@ -1,0 +1,31 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 11 tests from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 11 tests from CommandWatchdog
+[ RUN      ] CommandWatchdog.RejectsNonPositiveConfiguration
+[       OK ] CommandWatchdog.RejectsNonPositiveConfiguration (0 ms)
+[ RUN      ] CommandWatchdog.FirstStepWithoutInputRequestsZero
+[       OK ] CommandWatchdog.FirstStepWithoutInputRequestsZero (0 ms)
+[ RUN      ] CommandWatchdog.ForwardsValidInputAndRefreshesDeadline
+[       OK ] CommandWatchdog.ForwardsValidInputAndRefreshesDeadline (0 ms)
+[ RUN      ] CommandWatchdog.TimesOutExactlyAtTheDeadlineAndOnlyOnce
+[       OK ] CommandWatchdog.TimesOutExactlyAtTheDeadlineAndOnlyOnce (0 ms)
+[ RUN      ] CommandWatchdog.RepeatsZeroWhileStaleAndNeverForwardsWithoutInput
+[       OK ] CommandWatchdog.RepeatsZeroWhileStaleAndNeverForwardsWithoutInput (0 ms)
+[ RUN      ] CommandWatchdog.ResumesAfterTimeoutWithFreshInput
+[       OK ] CommandWatchdog.ResumesAfterTimeoutWithFreshInput (0 ms)
+[ RUN      ] CommandWatchdog.InvalidInputRequestsZeroAndDoesNotRefreshDeadline
+[       OK ] CommandWatchdog.InvalidInputRequestsZeroAndDoesNotRefreshDeadline (0 ms)
+[ RUN      ] CommandWatchdog.ClockResetIsStaleImmediately
+[       OK ] CommandWatchdog.ClockResetIsStaleImmediately (0 ms)
+[ RUN      ] CommandWatchdog.ClockResetWithInputForwardsTheNewInput
+[       OK ] CommandWatchdog.ClockResetWithInputForwardsTheNewInput (0 ms)
+[ RUN      ] CommandWatchdog.PausedSimulationDoesNotAdvanceTheDeadline
+[       OK ] CommandWatchdog.PausedSimulationDoesNotAdvanceTheDeadline (0 ms)
+[ RUN      ] CommandWatchdog.LargeForwardJumpTimesOut
+[       OK ] CommandWatchdog.LargeForwardJumpTimesOut (0 ms)
+[----------] 11 tests from CommandWatchdog (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 11 tests from 1 test suite ran. (0 ms total)
+[  PASSED  ] 11 tests.

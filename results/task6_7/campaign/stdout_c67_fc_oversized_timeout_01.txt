@@ -1,0 +1,8 @@
+PASS run                      F3   the defect is reported in the launch log             ["[gz-1] [Err] [cmd_vel_watchdog.cpp:172] [CmdVelWatchdog] invalid configuration: <timeout
+PASS run                      O3   watchdog plugin loaded iff the model has it          {"status_topic": false, "log_line": false}
+PASS failclosed_oversized_timeout F0   commands reached gz /cmd_vel (the test really comman 60
+PASS failclosed_oversized_timeout F1   robot did not move (GT max displacement, rotation)   [0.0, 0.0]
+PASS failclosed_oversized_timeout F2   nothing published on the DiffDrive input             0
+PASS failclosed_oversized_timeout F4   watchdog status topic silent                         0
+run=c67_fc_oversized_timeout_01 mode=failclosed model=rar_failclosed_5s0v_4w1.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/campaign/c67_fc_oversized_timeout_01.json

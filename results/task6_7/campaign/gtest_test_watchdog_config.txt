@@ -1,0 +1,40 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 14 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from ParseStrictDouble
+[ RUN      ] ParseStrictDouble.AcceptsPlainDecimalForms
+[       OK ] ParseStrictDouble.AcceptsPlainDecimalForms (0 ms)
+[ RUN      ] ParseStrictDouble.RejectsMalformedText
+[       OK ] ParseStrictDouble.RejectsMalformedText (0 ms)
+[----------] 2 tests from ParseStrictDouble (0 ms total)
+
+[----------] 12 tests from ValidateConfig
+[ RUN      ] ValidateConfig.AcceptsTheModelConfigurationUnchanged
+[       OK ] ValidateConfig.AcceptsTheModelConfigurationUnchanged (0 ms)
+[ RUN      ] ValidateConfig.TimeoutBoundsAreInclusive
+[       OK ] ValidateConfig.TimeoutBoundsAreInclusive (0 ms)
+[ RUN      ] ValidateConfig.RejectsTimeoutOutsideBoundsOrNotFinite
+[       OK ] ValidateConfig.RejectsTimeoutOutsideBoundsOrNotFinite (0 ms)
+[ RUN      ] ValidateConfig.RejectsMalformedTimeoutWithoutSubstitutingADefault
+[       OK ] ValidateConfig.RejectsMalformedTimeoutWithoutSubstitutingADefault (0 ms)
+[ RUN      ] ValidateConfig.TimeoutAndOutputTopicAreRequired
+[       OK ] ValidateConfig.TimeoutAndOutputTopicAreRequired (0 ms)
+[ RUN      ] ValidateConfig.OptionalParametersUseDefaultsOnlyWhenAbsent
+[       OK ] ValidateConfig.OptionalParametersUseDefaultsOnlyWhenAbsent (0 ms)
+[ RUN      ] ValidateConfig.ZeroRepeatPeriodBounds
+[       OK ] ValidateConfig.ZeroRepeatPeriodBounds (0 ms)
+[ RUN      ] ValidateConfig.DefaultRepeatPeriodMustAlsoFitTheTimeout
+[       OK ] ValidateConfig.DefaultRepeatPeriodMustAlsoFitTheTimeout (0 ms)
+[ RUN      ] ValidateConfig.StatusPeriodBounds
+[       OK ] ValidateConfig.StatusPeriodBounds (0 ms)
+[ RUN      ] ValidateConfig.RejectsDuplicateAndUnknownElements
+[       OK ] ValidateConfig.RejectsDuplicateAndUnknownElements (0 ms)
+[ RUN      ] ValidateConfig.TopicsMustBeValidAndPairwiseDifferent
+[       OK ] ValidateConfig.TopicsMustBeValidAndPairwiseDifferent (0 ms)
+[ RUN      ] ValidateConfig.ReportsEveryViolation
+[       OK ] ValidateConfig.ReportsEveryViolation (0 ms)
+[----------] 12 tests from ValidateConfig (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 14 tests from 2 test suites ran. (1 ms total)
+[  PASSED  ] 14 tests.

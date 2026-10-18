@@ -1,0 +1,16 @@
+PASS run                      O2   gz routing: DiffDrive input published only by the Ga {"/cmd_vel": {"publishers": ["tcp://<private-ip>:39613"], "subscribers": ["tcp://172.22.
+PASS run                      O3   watchdog plugin loaded iff the model has it          {"status_topic": true, "log_line": true}
+PASS smoother_kill            P1   plant moved at the command before the kill           [0.004490495840346652, 0.5000000002059852]
+PASS smoother_kill            P2   zero issued by watchdog timeout                      "timeout"
+PASS smoother_kill            P3   detection: t_zero - t_last_input (watchdog)          0.2519999999999989
+PASS smoother_kill            P4   cross-check: t_zero - last input seen by observer    0.254999999999999
+PASS smoother_kill            P5   kill -> zero actuation command                       0.2789999999999999
+PASS smoother_kill            P6   wheels still after zero (both |w| <= 0.05 rad/s)     0.2789999999999999
+PASS smoother_kill            P7   GT still after zero and stays still to the end       0.34499999999999886
+PASS smoother_kill            P8   residual motion after zero (m, rad)                  [0.003525961244163328, 0.06925258042024929]
+PASS smoother_kill            P9   residual motion after kill (m, rad)                  [0.0037345010003763226, 0.2042525804538441]
+PASS smoother_kill            P10  no non-zero actuator command after zero              0
+PASS smoother_kill            P11  no creep over the last 2 s (m, rad)                  [0.0, 0.0]
+PASS smoother_kill            O1   single owner: ROS /cmd_vel and gz command topics     {"ros_cmd_vel": {"publishers": ["collision_monitor"], "subscribers": ["ros_gz_bridge"]}, "
+run=c67_smoother_01 mode=smoother model=turtlebot3_waffle_rar.sdf.xacro stop=sigint shutdown_ok=True cleanup_ok=True error=None
+-> results/task6_7/campaign/c67_smoother_01.json

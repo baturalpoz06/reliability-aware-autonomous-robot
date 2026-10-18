@@ -1,0 +1,22 @@
+Running main() from /opt/ros/jazzy/src/gtest_vendor/src/gtest_main.cc
+[==========] Running 5 tests from 2 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from CanonicalGzTopic
+[ RUN      ] CanonicalGzTopic.EquivalentSpellingsMapToOneName
+[       OK ] CanonicalGzTopic.EquivalentSpellingsMapToOneName (0 ms)
+[ RUN      ] CanonicalGzTopic.InvalidNamesAreRejectedNotRepaired
+[       OK ] CanonicalGzTopic.InvalidNamesAreRejectedNotRepaired (0 ms)
+[----------] 2 tests from CanonicalGzTopic (0 ms total)
+
+[----------] 3 tests from ValidateConfigWithGzTopics
+[ RUN      ] ValidateConfigWithGzTopics.ModelConfigurationIsAccepted
+[       OK ] ValidateConfigWithGzTopics.ModelConfigurationIsAccepted (0 ms)
+[ RUN      ] ValidateConfigWithGzTopics.SpellingsOfTheSameTopicAreNotDistinct
+[       OK ] ValidateConfigWithGzTopics.SpellingsOfTheSameTopicAreNotDistinct (0 ms)
+[ RUN      ] ValidateConfigWithGzTopics.RepairableButInvalidTopicsAreRejected
+[       OK ] ValidateConfigWithGzTopics.RepairableButInvalidTopicsAreRejected (0 ms)
+[----------] 3 tests from ValidateConfigWithGzTopics (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 5 tests from 2 test suites ran. (0 ms total)
+[  PASSED  ] 5 tests.
