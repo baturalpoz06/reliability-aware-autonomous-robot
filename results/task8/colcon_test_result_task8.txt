@@ -1,0 +1,18 @@
+build/rar_sim_bringup/pytest.xml: 139 tests, 0 errors, 2 failures, 0 skipped
+- rar_sim_bringup.test.test_nav2_cm_sim test_collision_monitor_stops_robot_before_pillar
+  <<< failure message
+    AssertionError: [('C7', [1, 0.009000000000000341])]
+    assert [('C7', [1, 0...00000000341])] == []
+      Left contains one more item: ('C7', [1, 0.009000000000000341])
+      Use -v to get more diff
+  >>>
+- rar_sim_bringup.test.test_watchdog_sim test_nav2_velocity_smoother_crash_stops_the_robot
+  <<< failure message
+    AssertionError: [{'code': -9, 'exe': 'gz', 'pid': 59760}]
+    assert [{'code': -9,...'pid': 59760}] == []
+      Left contains one more item: {'code': -9, 'exe': 'gz', 'pid': 59760}
+      Use -v to get more diff
+  >>>
+
+Summary: 172 tests, 0 errors, 2 failures, 0 skipped
+test-result exit=1

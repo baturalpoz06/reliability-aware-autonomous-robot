@@ -1,0 +1,37 @@
+PASS S1        lifecycle_all_active                     {'map_server': 'active', 'amcl': 'active', 'controller_server': 'active', 'smoother_server': 'active', 'planner_server': 'active', 'route_server': 'active', 'behavior_server': 'active', 'bt_navigator': 'active', 'waypoint_follower': 'active', 'velocity_smoother': 'active', 'collision_monitor': 'active', 'docking_server': 'active'}
+PASS S2        navigate_to_pose_available               True
+PASS S3        map_matches_file                         {'width': 384, 'height': 384, 'resolution': 0.05000000074505806, 'origin': [-10.0, -10.0], 'data_matches_file': True}
+PASS* S4_prereg scan_matches_map_at_gt_pose              {'n': 360, 'median': 0.036981499195099854, 'p90': 0.09332227706909091, 'frac_within': 0.9138888888888889}
+PASS S4        scan_matches_map_amendment1              {'median_abs': 0.036981499195099854, 'frac_within': 0.9138888888888889, 'median_signed': 0.035914373397828214}
+PASS S5        initial_amcl_vs_gt                       [0.0005142096039922661, 6.23096673474377e-06]
+PASS S6        tf_lookups_unique_parents_odom_rate      {'lookups': {'map->base_footprint': 1, 'odom->base_footprint': 1, 'base_link->base_scan': 1}, 'multi_parent': [], 'odom_rate': 27.59448110377925}
+FAIL* S7_prereg tf_stamps_vs_probe_clock                 {'odom_lag': 0.0030000000000001137, 'map_odom_minus_clock': 1.2519999999999998}
+PASS S7        tf_stamps_vs_source_amendment1           {'map_odom=scan+1s': [50, 50], 'odom_tf_in_odom': [276, 276], 'map_base_scan_at_scan_stamp': 1, 'odom_lag': 0.0030000000000001137}
+PASS S8        single_cmd_vel_owner                     {'publishers': ['collision_monitor'], 'types': ['geometry_msgs/msg/Twist'], 'subscribers': ['ros_gz_bridge']}
+PASS S9        scan_qos_compatible                      {'publisher': ['RELIABLE'], 'subscribers': ['BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT'], 'subscriber_nodes': ['amcl', 'local_costmap', 'global_costmap', 'collision_monitor']}
+PASS S10       no_message_filter_drops                  {'active_marker_found': True, 'count': 0, 'first': []}
+PASS S11       rtf                                      1.0450765663696178
+PASS S12       at_rest                                  [0.0, 0]
+PASS T1        nav2_result_succeeded                    SUCCEEDED
+PASS T2        gt_final_position_error                  0.06075018788508509
+PASS T3        gt_final_heading_error                   -0.01287809775529869
+PASS* T2i       gt_final_within_checker_tolerance        [0.06075018788508509, -0.01287809775529869]
+PASS T4        footprint_pillar_clearance               0.22344069201881314
+PASS T5        footprint_map_clearance                  0.1741053396488293
+PASS T6        no_contact_indicators                    {'max_tilt': 0.005692475477459614, 'odom_drift': (0.04308781823285237, 0.0030007060905859477)}
+PASS T7        time_to_goal                             37.152
+PASS T8        motion_ceases_after_result               [0.5189999999999984, True, 0]
+PASS T9        localization_error_m2                    {'valid': True, 'amcl': [0.053515010230709065, -0.0076588829346224685], 'tf': [0.05042480006241182, -0.007658472940218264]}
+PASS* T9_legacy localization_error_nearest_before        {'amcl_time_matched': (0.053567320280449165, -0.010808883034421957), 'tf_estimate_vs_gt': (0.05042480006241182, -0.007658472940218264)}
+PASS* T9w_fit   localization_error_unvalidated_frame_fit {'amcl': [0.033886924908588516, 0.012935661994387004], 'tf': [0.03311765880797407, 0.01293607198879121]}
+PASS* T9w_icp   localization_error_unvalidated_frame_icp {'amcl': [0.04366276099259985, 0.0054231170653773475], 'tf': [0.04147475937344631, 0.005423527059781552]}
+PASS T10       no_recoveries                            0
+PASS T11       cmd_within_bounds                        [0.15, 0.5]
+PASS T12       plan_and_feedback                        [37, 3712]
+PASS T13       rtf_during_goal                          0.9999317055419362
+PASS N1        Nav2 commands reached the DiffDrive input through the watchdog 741
+PASS N2        no watchdog timeout while the goal is active 0
+PASS N3        drive input zero after the result, no later non-zero [[56.508, 0.0, 0.0, 'repeat'], 0]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task8_3/runs/t83_heldout8.json

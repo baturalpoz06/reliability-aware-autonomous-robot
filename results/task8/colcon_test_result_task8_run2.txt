@@ -1,0 +1,26 @@
+build/rar_sim_bringup/pytest.xml: 140 tests, 0 errors, 2 failures, 0 skipped
+- rar_sim_bringup.test.test_baseline_regression test_motion_wrapping_yaw_ground_truth_and_stop
+  <<< failure message
+    AssertionError: runner produced no result (rc=1): c/rar_sim_bringup/rar_sim_bringup/sim_process.py", line 174, in stop
+          self.gz_stop = stop_gz_server(self.proc.pid, self.env)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/home/user/projects/reliability-aware-autonomous-robot/src/rar_sim_bringup/rar_sim_bringup/sim_process.py", line 101, in stop_gz_server
+          and open('/proc/%s/stat' % p).read().rsplit(')', 1)[1].split()[0] != 'Z']
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+      ProcessLookupError: [Errno 3] No such process
+      
+    assert False
+     +  where False = <function exists at 0x7da1a3d9f600>('/tmp/pytest-of-user/pytest-5/test_motion_wrapping_yaw_groun0/out/pytest_motion_yaw3.json')
+     +    where <function exists at 0x7da1a3d9f600> = <module 'posixpath' (frozen)>.exists
+     +      where <module 'posixpath' (frozen)> = os.path
+  >>>
+- rar_sim_bringup.test.test_nav2_scenario_sim test_nav2_scenario_around_reaches_goal_by_ground_truth
+  <<< failure message
+    AssertionError: [('T9', {'amcl_time_matched': [0.07662452049591417, -0.06275853492291691], 'tf_estimate_vs_gt': [0.08469261906228842, -0.06290066166392705]})]
+    assert [('T9', {'amc...6166392705]})] == []
+      Left contains one more item: ('T9', {'amcl_time_matched': [0.07662452049591417, -0.06275853492291691], 'tf_estimate_vs_gt': [0.08469261906228842, -0.06290066166392705]})
+      Use -v to get more diff
+  >>>
+
+Summary: 173 tests, 0 errors, 2 failures, 0 skipped
+test-result exit=1

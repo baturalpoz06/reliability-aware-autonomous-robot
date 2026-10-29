@@ -1,0 +1,261 @@
+{
+ "run_id": "pytest_wd_failclosed_malformed_timeout",
+ "mode": "failclosed",
+ "variant": "malformed_timeout",
+ "model": "rar_failclosed_juqpyjof.sdf.xacro",
+ "model_sha256": "4f561cf66d406601113f6577adcbfc82b0c33a10afc8270c7297667661380dd5",
+ "launch": [
+  "ros2",
+  "launch",
+  "rar_sim_bringup",
+  "sim_headless.launch.py",
+  "robot_sdf:=/tmp/rar_failclosed_juqpyjof.sdf.xacro"
+ ],
+ "started": "2026-10-20T14:18:39.406246",
+ "domain_id": 230,
+ "prereg_sha256": "0580a31319226bdad838153c5ca4d0ddde73d0283b65897ef5a7b177b5b6e599",
+ "git": {
+  "head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+  "dirty": true
+ },
+ "source": {
+  "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+  "dirty": true,
+  "src_fingerprint": "0a19ebb1f6c799fdf989ed37e882a4e8fcdfe812efc975ad1578065a05ef1eb1",
+  "src_files": 56,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "code_sha256": {
+  "watchdog_checks.py": "fcbeaf862a40e25427692b60b2531ef13b17261d00a85f090346847efd86d096",
+  "watchdog_experiment.py": "494b13b7d98ba9dc598785cb911da391320abcc4c3d3d70c46dbc2199b933fc3",
+  "manual_motion.py": "dcd488137c69cfe5fa77009f7c90b5594e5b20b87279244786bea72da3ec35ae"
+ },
+ "params_sha256": "bd1fd9e3b8eef435b3694bb41afdf4b9c048ac54fdbec1f8b2bda41ddd796e30",
+ "loadavg_at_start": "3.89 3.18 2.94 1/726 55500",
+ "package_versions": [
+  "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+  "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+  "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+  "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+ ],
+ "tolerances": {
+  "motion_valid_frac": 0.9,
+  "detect_slack": 0.003001,
+  "obs_xcheck": 0.06,
+  "kill_extra": 0.1,
+  "wheel_margin": 0.1,
+  "gt_margin": 0.3,
+  "wheel_still": 0.05,
+  "gt_still_v": 0.01,
+  "gt_still_w": 0.02,
+  "rate_window": 0.1,
+  "brake_factor": 1.5,
+  "brake_abs_lin": 0.01,
+  "brake_abs_ang": 0.02,
+  "creep_window": 2.0,
+  "creep_lin": 0.005,
+  "creep_ang": 0.01,
+  "resume_frac": 0.9,
+  "resume_within": 1.5
+ },
+ "constants": {
+  "T_WD": 0.25,
+  "STEP": 0.003,
+  "A_LIN": 1.0,
+  "A_ANG": 2.0,
+  "SMOOTHER": {
+   "timeout": 0.5,
+   "decel_lin": 0.5,
+   "decel_ang": 1.0
+  }
+ },
+ "error": null,
+ "trials": [
+  {
+   "label": "failclosed_malformed_timeout",
+   "command": [
+    0.2,
+    0.0
+   ],
+   "expect_motion": false,
+   "t_match": 3.348,
+   "t_first_input": 3.501,
+   "source_exit": -9,
+   "t0": 3.51,
+   "t1": 6.516,
+   "gt_max_disp": 0.0,
+   "gt_max_rot": 0.0,
+   "guarded_msgs": 0,
+   "inputs_at_watchdog_input": 60,
+   "max_wheel_speed": 2.7030928976590716e-18,
+   "status_msgs_whole_run": 0,
+   "checks": [
+    {
+     "id": "F0",
+     "name": "commands reached gz /cmd_vel (the test really commanded)",
+     "pass": true,
+     "value": 60,
+     "limit": "> 0",
+     "info": false
+    },
+    {
+     "id": "F1",
+     "name": "robot did not move (GT max displacement, rotation)",
+     "pass": true,
+     "value": [
+      0.0,
+      0.0
+     ],
+     "limit": [
+      0.005,
+      0.01
+     ],
+     "info": false
+    },
+    {
+     "id": "F2",
+     "name": "nothing published on the DiffDrive input",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    },
+    {
+     "id": "F4",
+     "name": "watchdog status topic silent",
+     "pass": true,
+     "value": 0,
+     "limit": 0,
+     "info": false
+    }
+   ]
+  }
+ ],
+ "ready_s": 4.494064802999674,
+ "ready_status": null,
+ "final_status": null,
+ "status_msgs_total": 0,
+ "clock_wall": [
+  [
+   4813.67741648,
+   0.006
+  ],
+  [
+   4814.461564899,
+   0.009000000000000001
+  ],
+  [
+   4814.96382531,
+   0.324
+  ],
+  [
+   4815.464842897,
+   0.8250000000000001
+  ],
+  [
+   4815.965742918,
+   1.326
+  ],
+  [
+   4816.46674717,
+   1.827
+  ],
+  [
+   4816.967736268,
+   2.328
+  ],
+  [
+   4817.46872735,
+   2.829
+  ],
+  [
+   4817.96981971,
+   3.33
+  ],
+  [
+   4818.470759647,
+   3.831
+  ],
+  [
+   4818.971808699,
+   4.332
+  ],
+  [
+   4819.47286024,
+   4.833
+  ],
+  [
+   4819.973802995,
+   5.334
+  ],
+  [
+   4820.47480713,
+   5.835
+  ],
+  [
+   4820.975778226,
+   6.336
+  ],
+  [
+   4821.568130122,
+   6.828
+  ]
+ ],
+ "manager_cleanup": null,
+ "stop_result": "sigint",
+ "stop_wall_s": 0.895339886000329,
+ "gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.47
+ },
+ "shutdown": {
+  "started": 4,
+  "finished_cleanly": 4,
+  "died": [],
+  "died_sigint": 0,
+  "unexpected_exits": [],
+  "hang_lines": [],
+  "ok": true,
+  "expected_kill": [],
+  "leftover_processes": [],
+  "group_alive": false,
+  "stray_world_files": []
+ },
+ "cleanup_ok": true,
+ "shutdown_ok": true,
+ "watchdog_log_lines": [
+  "[gz-1] [Err] [cmd_vel_watchdog.cpp:172] [CmdVelWatchdog] invalid configuration: <timeout> '0.25s' is not a number; not forwarding any command: the drive receives none from this plugin"
+ ],
+ "failclosed_log": [
+  "[gz-1] [Err] [cmd_vel_watchdog.cpp:172] [CmdVelWatchdog] invalid configuration: <timeout> '0.25s' is not a number; not forwarding any command: the drive receives none from this plugin"
+ ],
+ "run_checks": [
+  {
+   "id": "F3",
+   "name": "the defect is reported in the launch log",
+   "pass": true,
+   "value": [
+    "[gz-1] [Err] [cmd_vel_watchdog.cpp:172] [CmdVelWatchdog] invalid configuration: <timeout> '0.25s' is not a number; not forwarding any command: the drive receives none from this plugin"
+   ],
+   "limit": "invalid configuration",
+   "info": false
+  },
+  {
+   "id": "O3",
+   "name": "watchdog plugin loaded iff the model has it",
+   "pass": true,
+   "value": {
+    "status_topic": false,
+    "log_line": false
+   },
+   "limit": false,
+   "info": false
+  }
+ ],
+ "watchdog_loaded": {
+  "status_topic": false,
+  "log_line": false
+ }
+}

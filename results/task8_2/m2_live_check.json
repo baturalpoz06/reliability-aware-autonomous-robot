@@ -1,0 +1,118 @@
+[
+ {
+  "run": "final/t82_ctl_rotate.json",
+  "evaluable": true,
+  "m2_minus_held_m": 1.3473667630711037e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 10
+ },
+ {
+  "run": "final/t82_ts1_bt12s.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0004567663066937925,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 12
+ },
+ {
+  "run": "final/t82_ts2_cancel.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.00045620128145013576,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 11
+ },
+ {
+  "run": "t82_ctl_immobile",
+  "evaluable": false
+ },
+ {
+  "run": "final_cont/t82_fin_around.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 16
+ },
+ {
+  "run": "final_cont/t82_fin_heldout.json",
+  "evaluable": true,
+  "m2_minus_held_m": 1.8264454733383994e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 54
+ },
+ {
+  "run": "final_cont/t82_fin_heldout8.json",
+  "evaluable": true,
+  "m2_minus_held_m": 4.042100738988851e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 30
+ },
+ {
+  "run": "t82_fin_pillar_rot_42",
+  "evaluable": false
+ },
+ {
+  "run": "final_cont/t82_fin_start2.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0007976734462930595,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 17
+ },
+ {
+  "run": "final_cont/t82_fin_turn.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 10
+ },
+ {
+  "run": "final_cont/t82_fin_unmapped.json",
+  "evaluable": true,
+  "m2_minus_held_m": 6.762451099042742e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 14
+ },
+ {
+  "run": "stage3/t82_f4_around.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0017011443313480026,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 16
+ },
+ {
+  "run": "stage3/t82_f4_heldout.json",
+  "evaluable": true,
+  "m2_minus_held_m": 7.718868756377544e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 33
+ },
+ {
+  "run": "t82_f4_pillar_rot_42",
+  "evaluable": false
+ },
+ {
+  "run": "stage3/t82_f4_pillar_rot_45.json",
+  "evaluable": true,
+  "m2_minus_held_m": 9.084022804335496e-05,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 11
+ },
+ {
+  "run": "stage3/t82_f4_start2.json",
+  "evaluable": true,
+  "m2_minus_held_m": 0.0014207284895020706,
+  "limit": 0.003,
+  "pass": true,
+  "amcl_updates_during_goal": 12
+ }
+]

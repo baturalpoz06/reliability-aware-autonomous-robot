@@ -1,0 +1,13 @@
+build/rar_sim_bringup/pytest.xml: 158 tests, 0 errors, 2 failures, 0 skipped
+- rar_sim_bringup.test.test_watchdog_sim test_plant_stale_command_stops_and_bridge_crash
+  <<< failure message
+    AssertionError: ('sigint', {'died': [{'code': -9, 'exe': 'parameter_bridge', 'pid': 109476}, {'code': -9, 'exe': 'gz', 'pid': 109475}], 'died_sigint': 0, 'expected_kill': ['parameter_bridge'], 'finished_cleanly': 2, ...})
+    assert False
+  >>>
+- rar_sim_bringup.test.test_wheel_separation_regression test_default_model_rotation_matches_command_in_both_directions
+  <<< failure message
+    AssertionError: (True, 'sigint', 3, ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalati...", "[ERROR] [gz-1]: process has died [pid 113969, exit code -9, cmd 'gz sim -r -s -v3 /tmp/rar_world_9caf9rz9.sdf']."])
+    assert (True and 3 == 0)
+  >>>
+
+Summary: 191 tests, 0 errors, 2 failures, 0 skipped

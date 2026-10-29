@@ -1,0 +1,3 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+ 131495  131490 Ssl  do_epoll_wait                          02:01 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py params_file:=/home/user/projects/reliability-aware-autonomous-robot/results/task8_1/configs/R_immobile.yaml x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0
+ 131555  131495 Sl   futex_wait_queue                       02:00 /opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args --log-level info --ros-args -r __node:=bt_navigator -p use_sim_time:=True --params-file /tmp/launch_params_p22dp6dq -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static

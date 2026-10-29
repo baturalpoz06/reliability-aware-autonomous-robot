@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.16)
+project(rar_progress_checker_probe CXX)
+set(CMAKE_CXX_STANDARD 17)
+find_package(rclcpp REQUIRED)
+find_package(rclcpp_lifecycle REQUIRED)
+find_package(pluginlib REQUIRED)
+find_package(geometry_msgs REQUIRED)
+add_executable(probe probe.cpp)
+# nav2_core is header-only here and installs directly under <prefix>/include/nav2_core
+target_include_directories(probe PRIVATE $ENV{AMENT_PREFIX_PATH}/include)
+target_link_libraries(probe rclcpp::rclcpp rclcpp_lifecycle::rclcpp_lifecycle pluginlib::pluginlib ${geometry_msgs_TARGETS})

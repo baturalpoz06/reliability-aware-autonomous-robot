@@ -71,6 +71,16 @@ def capture_group_state(pgid, out_path, gdb=True, gdb_timeout=20.0):
     return alive
 
 
+def _running(pid):
+    """True if the process exists and is not a zombie. It may exit between the checks (Task 8 suite: ProcessLookupError
+    from /proc/<pid>/stat), which counts as not running."""
+    try:
+        with open('/proc/%s/stat' % pid) as f:
+            return f.read().rsplit(')', 1)[1].split()[0] != 'Z'
+    except OSError:
+        return False
+
+
 def stop_gz_server(pgid, env, timeout=GZ_STOP_TIMEOUT):
     """Stop the group's Gazebo server through its /server_control service ({stop: true}) instead of a signal.
 
@@ -93,12 +103,9 @@ def stop_gz_server(pgid, env, timeout=GZ_STOP_TIMEOUT):
         reply = cp.stdout.strip()
     except subprocess.TimeoutExpired:
         reply = 'timeout'
-    while time.monotonic() - t0 < timeout and any(os.path.exists('/proc/%s' % p) and
-                                                  open('/proc/%s/stat' % p).read().rsplit(')', 1)[1].split()[0] != 'Z'
-                                                  for p in pids if os.path.exists('/proc/%s' % p)):
+    while time.monotonic() - t0 < timeout and any(_running(p) for p in pids):
         time.sleep(0.1)
-    alive = [p for p in pids if os.path.exists('/proc/%s' % p)
-             and open('/proc/%s/stat' % p).read().rsplit(')', 1)[1].split()[0] != 'Z']
+    alive = [p for p in pids if _running(p)]
     return {'attempted': True, 'reply': reply[:80], 'exited': not alive, 'seconds': round(time.monotonic() - t0, 2)}
 
 

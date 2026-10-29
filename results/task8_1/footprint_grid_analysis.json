@@ -1,0 +1,62 @@
+[
+ {
+  "robot_radius": 0.22,
+  "nav2_inscribed": 0.22549849971227903,
+  "nav2_circumscribed": 0.23414213562373096,
+  "worst_clearance_m": -0.03695920825762605,
+  "worst_pose_xy_yaw_gridoffset": [
+   0.35,
+   -0.005,
+   5.672,
+   0.0,
+   0.02
+  ],
+  "admitted_poses_evaluated": 14845824,
+  "admitted_poses_in_contact": 68240
+ },
+ {
+  "robot_radius": 0.25,
+  "nav2_inscribed": 0.25492781419638766,
+  "nav2_circumscribed": 0.26414213562373096,
+  "worst_clearance_m": -0.016998492295303813,
+  "worst_pose_xy_yaw_gridoffset": [
+   0.35,
+   0.12,
+   6.021,
+   0.0,
+   0.02
+  ],
+  "admitted_poses_evaluated": 16990848,
+  "admitted_poses_in_contact": 1936
+ },
+ {
+  "robot_radius": 0.28,
+  "nav2_inscribed": 0.2843564880430284,
+  "nav2_circumscribed": 0.29414213562373104,
+  "worst_clearance_m": 0.01303985753739087,
+  "worst_pose_xy_yaw_gridoffset": [
+   0.4,
+   -0.005,
+   5.672,
+   0.0,
+   0.02
+  ],
+  "admitted_poses_evaluated": 17696448,
+  "admitted_poses_in_contact": 0
+ },
+ {
+  "robot_radius": 0.3,
+  "nav2_inscribed": 0.30397528080384373,
+  "nav2_circumscribed": 0.314142135623731,
+  "worst_clearance_m": 0.03065316724930478,
+  "worst_pose_xy_yaw_gridoffset": [
+   0.12,
+   0.4,
+   0.698,
+   0.02,
+   0.0
+  ],
+  "admitted_poses_evaluated": 18402048,
+  "admitted_poses_in_contact": 0
+ }
+]

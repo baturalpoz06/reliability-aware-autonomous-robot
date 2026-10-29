@@ -18,6 +18,13 @@ Status (2026-10-13), headless simulation only:
 > Crash results with the watchdog, the `rar_move --stop` re-verification and the remaining limits are in
 > `docs/CMD_WATCHDOG.md`.
 
+> **Task 7 update (2026-10-18).** The goal checker is now 0.10 m and 0.15 rad (was the upstream 0.25 m and 0.25 rad,
+> which let goal_01–03 "succeed" 0.22 m short). `FollowPath` is a `RotationShimController` around the same MPPI, and
+> MPPI's horizon is 5.6 s (112 steps). Velocity, acceleration, smoother, footprint, inflation and collision-monitor
+> values are unchanged. The results below were measured with the Task 6 configuration and stay valid as such. The
+> `test_nav2_bringup.py` regression now runs with the Task 7 configuration. Turning, avoidance and
+> different-start scenarios with ground-truth validation: `docs/NAV2_SCENARIOS.md`.
+
 Criteria were pre-registered in `results/task6/PREREGISTRATION.md` before the measured runs. **Two exploratory
 amendments** were made after seeing data (§6). The pre-registered versions of the amended checks are still evaluated in every
 run as informational checks, and they **fail**.
@@ -39,14 +46,14 @@ TF: map ─(amcl)─> odom ─(DiffDrive via bridge)─> base_footprint ─(robo
 ```
 
 Files:
-- `params/nav2_params.yaml`: nav2_bringup 1.3.13 parameters. 13 lines are marked `RAR:`, and a test enforces that nothing
-  else differs. The changes are the AMCL initial pose, the MPPI and smoother velocity/acceleration bounds, and the smoother
+- `params/nav2_params.yaml`: nav2_bringup 1.3.13 parameters. 13 lines were marked `RAR:` in Task 6 (27 since Task 7), and a
+  test enforces that nothing else differs. The changes are the AMCL initial pose, the MPPI and smoother velocity/acceleration bounds, and the smoother
   `velocity_timeout`.
 - `maps/tb3_sandbox.{yaml,pgm}`: a byte-identical copy of the nav2_bringup map, with its SHA-256 pinned.
 - `launch/nav2_headless.launch.py`.
 - `rar_sim_bringup/nav2_checks.py`: pure logic.
 - `rar_sim_bringup/nav2_experiment.py`: the `rar_nav2_experiment` CLI.
-- Tests: `test/test_nav2_config.py` (13 unit tests) and `test/test_nav2_bringup.py` (1 simulation scenario).
+- Tests: `test/test_nav2_config.py` (13 unit tests in Task 6; 14 since Task 7) and `test/test_nav2_bringup.py` (1 simulation scenario).
 
 **Upstream defect found:** nav2_bringup's `docking_server` publishes directly on `/cmd_vel`. That is a second, unbounded
 owner, which skips the smoother and the collision monitor. A node-targeted remap (`docking_server:cmd_vel:=cmd_vel_nav`)
@@ -64,7 +71,7 @@ routes it through the chain. After the remap, `/cmd_vel` has exactly one publish
 | Frames | AMCL publishes map→odom (5 Hz, stamped scan stamp + 1.0 s `transform_tolerance`; 49/49 matched). DiffDrive publishes odom→base_footprint via the bridge (27.4–27.6 Hz; every stamp equals an `/odom` stamp). The URDF publishes the rest. On `/tf` every child frame has exactly one parent, and the odom rate excludes a same-rate duplicate publisher (a low-rate duplicate would not be detected; the `/tf` publisher list was not recorded). AMCL uses `base_footprint`; the costmaps use `base_link` (a fixed URDF offset). |
 | Localization quality | After the goal, AMCL vs GT, time-matched, was 4–5 mm and ≤ 0.009 rad. The TF estimate that Nav2 uses was 4–5 mm. **This mostly reflects the exact prior and noise-free odometry over about 0.35 m with one AMCL update; AMCL's scan-matching correction was not tested.** The TF estimate is the same filter output, so it is not an independent second measure. `/amcl_pose` updated only once per goal (`update_min_d` 0.25 m): it is **not** a continuous pose stream, and comparing its last message with the final GT gave 0.10–0.12 m, which is staleness, not error. |
 | LiDAR and QoS | `base_scan`, 5 Hz. The publisher is RELIABLE. AMCL, both costmaps and collision_monitor subscribe BEST_EFFORT, which is compatible. There were 0 message-filter drop or TF extrapolation warnings after activation, in every run. |
-| Footprint, inflation | `robot_radius` 0.22 m (circular). Inflation radius 0.70 m with cost scaling 3.0, in both costmaps (upstream values). |
+| Footprint, inflation | `robot_radius` 0.22 m (circular) in Task 6; 0.25 m since Task 8, 0.27 m (provisional) since Task 8.2 (`docs/NAV2_TASK8.md`, `docs/NAV2_TASK8_2.md`) and 0.30 m in the working tree since Task 8.3 (user-selected; **not accepted** by its pre-registered rule, `docs/NAV2_TASK8_3.md`). Inflation radius 0.70 m with cost scaling 3.0, in both costmaps (upstream values). |
 | Speed limits | MPPI and smoother: forward 0–0.15 m/s (reversing was never demonstrated), \|ω\| ≤ 0.5 rad/s, 0.5 m/s², 1 rad/s². These match the motion demonstrated in Tasks 4–5 and lie well inside DiffDrive's 0.46 m/s / 1.9 rad/s. |
 
 ## 3. Stationary bring-up (Stage 2)

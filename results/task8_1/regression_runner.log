@@ -1,0 +1,17 @@
+=== 14:27:41 t81_reg_rotate
+t81_reg_rotate exit=0
+=== 14:28:17 t81_reg_turn
+t81_reg_turn exit=0
+=== 14:28:59 t81_reg_around
+t81_reg_around exit=0
+=== 14:29:49 t81_reg_start2
+t81_reg_start2 exit=1
+=== 14:30:41 t81_reg_heldout
+t81_reg_heldout exit=0
+=== 14:31:52 t81_reg_heldout8
+t81_reg_heldout8 exit=1
+=== 14:32:59 t81_reg_unmapped
+t81_reg_unmapped exit=0
+=== 14:33:57 t81_reg_cm
+t81_reg_cm exit=1
+=== 14:34:34 done

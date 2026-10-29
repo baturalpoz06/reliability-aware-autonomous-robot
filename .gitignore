@@ -38,3 +38,6 @@ results/task6_2/tools/*.so
 # Task 6.2 suite evidence: pytest's "<name>current" convenience symlinks (absolute /tmp targets, dangling in any other
 # checkout). Each target's real copy sits beside its link and stays tracked; the links stay on disk.
 results/task6_2/suite_pytest_dirs/run*_pytest-*/*current
+
+# Task 8.2 suite evidence: the same pytest "<name>current" links (absolute /tmp targets); real copies stay tracked.
+results/task8_2/suite/pytest_tmp_run*/*current

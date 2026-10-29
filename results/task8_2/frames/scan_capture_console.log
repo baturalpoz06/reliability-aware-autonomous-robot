@@ -1,0 +1,4 @@
+(-2.0, -0.5, 0.0) scans 10 err None stop sigint gt motion 0.00051
+(0.55, 0.55, -1.5707963267948966) scans 10 err None stop sigint gt motion 0.00051
+(0.2, -1.75, 0.26) scans 10 err None stop sigint gt motion 0.00051
+(-0.55, -0.55, 1.5707963267948966) scans 10 err None stop sigint gt motion 0.00051

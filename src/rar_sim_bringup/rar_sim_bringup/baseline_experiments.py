@@ -25,8 +25,8 @@ import time
 
 from rar_sim_bringup import criteria
 from rar_sim_bringup.motion_stats import (PILLARS, ROBOT_RADIUS, align_odom_to_world, angle_diff, max_path_error,
-                                          classify_imu_convention, hold, mean_std, min_clearance, settle_time, steady_rate,
-                                          unicycle_path, unwrap, window, yaw_from_quaternion)
+                                          classify_imu_convention, hold, mean_std, min_clearance, received_order_clock,
+                                          settle_time, steady_rate, unicycle_path, unwrap, window, yaw_from_quaternion)
 
 ANSI = re.compile(r'\x1b\[[0-9;]*m')
 ERROR_PATTERN = re.compile(r'\[Err\]|\[ERROR\]|\bERROR\b|Segmentation|process has died|fatal|Traceback', re.I)
@@ -42,13 +42,20 @@ def _tf_yaw(transform):
 # Probes (run against an already running simulation)
 # ---------------------------------------------------------------------------------------------------
 
-def _stream_stats(stamps, rx_clock, rx_wall):
+def _stream_stats(stamps, rx_clock, rx_wall, ref_clock=None):
+    """lag_*: clock value the probe had last processed minus the stamp (Week 1 metric; depends on the probe's executor
+    scheduling). rx_lag_*: Task 8.2, the /clock value current at the message's DDS reception (received order) minus
+    the stamp (results/task8_2/timing)."""
     n = len(stamps)
     gaps = [b - a for a, b in zip(stamps, stamps[1:])]
     lag = [c - s for s, c in zip(stamps, rx_clock)]
-    return {'n': n, 'sim_rate': (n - 1) / (stamps[-1] - stamps[0]), 'wall_rate': (n - 1) / (rx_wall[-1] - rx_wall[0]),
-            'max_gap': max(gaps), 'min_gap': min(gaps), 'non_increasing': sum(1 for g in gaps if g <= 0.0),
-            'lag_min': min(lag), 'lag_max': max(lag), 'lag_mean': sum(lag) / n}
+    out = {'n': n, 'sim_rate': (n - 1) / (stamps[-1] - stamps[0]), 'wall_rate': (n - 1) / (rx_wall[-1] - rx_wall[0]),
+           'max_gap': max(gaps), 'min_gap': min(gaps), 'non_increasing': sum(1 for g in gaps if g <= 0.0),
+           'lag_min': min(lag), 'lag_max': max(lag), 'lag_mean': sum(lag) / n}
+    if ref_clock is not None:
+        rl = [c - s for s, c in zip(stamps, ref_clock) if c is not None]
+        out.update({'rx_lag_n': len(rl), 'rx_lag_min': min(rl) if rl else None, 'rx_lag_max': max(rl) if rl else None})
+    return out
 
 
 def observe_startup(r, seconds=10.0):
@@ -59,11 +66,15 @@ def observe_startup(r, seconds=10.0):
     r.spin_sim(seconds)
     w1, s1 = time.monotonic(), r.clock
     cs, ss, os_, is_ = r.clock_series[n_clock:], r.scan_series[n_scan:], r.odom[n_odom:], r.imu[n_imu:]
+    crx = list(r.clock_rx)
     streams = {
         'clock': _stream_stats([c[1] for c in cs], [c[1] for c in cs], [c[0] for c in cs]),
-        'scan': _stream_stats([s[0] for s in ss], [s[1] for s in ss], [s[2] for s in ss]),
-        'odom': _stream_stats([o[0] for o in os_], [o[6] for o in os_], [o[7] for o in os_]),
-        'imu': _stream_stats([i[0] for i in is_], [i[8] for i in is_], [i[9] for i in is_]),
+        'scan': _stream_stats([s[0] for s in ss], [s[1] for s in ss], [s[2] for s in ss],
+                              received_order_clock([s[3] for s in ss], crx)),
+        'odom': _stream_stats([o[0] for o in os_], [o[6] for o in os_], [o[7] for o in os_],
+                              received_order_clock([o[8] for o in os_], crx)),
+        'imu': _stream_stats([i[0] for i in is_], [i[8] for i in is_], [i[9] for i in is_],
+                             received_order_clock([i[10] for i in is_], crx)),
     }
     acc = [mean_std([i[k] for i in is_])[0] for k in (4, 5, 6)]
     stationary = {'acc_mean': acc, 'acc_norm': math.sqrt(sum(a * a for a in acc)),

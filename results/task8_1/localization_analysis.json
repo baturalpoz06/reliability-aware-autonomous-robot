@@ -1,0 +1,1110 @@
+{
+ "map_to_world": {
+  "theta_rad": 0.020594544929009563,
+  "tx": -0.028820846996936957,
+  "ty": 0.00010605657432556485,
+  "rms_m": 0.014715311909450413,
+  "theta_leave_one_out_range": [
+   0.019103031893047236,
+   0.021724081090172553
+  ]
+ },
+ "runs": [
+  {
+   "run": "task8/comparison/t8c_B_around_01.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6409380719945389,
+    0.5548329779577234,
+    0.02671198912141868
+   ],
+   "amcl_stamp": 33.0,
+   "amcl_age_at_end_s": 5.607999999999997,
+   "amcl_stamp_minus_result_s": -1.607999999999997,
+   "amcl_yaw_err": -0.014819103911747138,
+   "amcl_pos_err": 0.042579335624232245,
+   "tf_yaw_err": -0.015031573459860094,
+   "tf_pos_err": 0.044371499506600805,
+   "final_amcl_vs_final_gt_yaw": -0.04959044287648741,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.06065531881628516,
+    0.022818376646817073
+   ],
+   "amcl_yaw_err_world_corrected": 0.005775441017262425
+  },
+  {
+   "run": "task8/comparison/t8c_B_around_02.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6384643934117433,
+    0.5594360692428708,
+    0.012258088192580872
+   ],
+   "amcl_stamp": 34.002,
+   "amcl_age_at_end_s": 5.302,
+   "amcl_stamp_minus_result_s": -1.3019999999999996,
+   "amcl_yaw_err": -0.002020863801785922,
+   "amcl_pos_err": 0.02635099704790098,
+   "tf_yaw_err": -0.0020723120205058208,
+   "tf_pos_err": 0.026235365828387265,
+   "final_amcl_vs_final_gt_yaw": -0.014475228623093759,
+   "amcl_updates_during_goal": 17,
+   "loc_series_max": [
+    0.0600027626651576,
+    0.03292098909731411
+   ],
+   "amcl_yaw_err_world_corrected": 0.01857368112722364
+  },
+  {
+   "run": "task8/comparison/t8c_B_heldout_01.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.4760992723652955,
+    0.5544293239434505,
+    -1.5911492112089396
+   ],
+   "amcl_stamp": 51.201,
+   "amcl_age_at_end_s": 4.104999999999997,
+   "amcl_stamp_minus_result_s": -0.10499999999999687,
+   "amcl_yaw_err": -0.023089065051892455,
+   "amcl_pos_err": 0.04380899078741363,
+   "tf_yaw_err": -0.015588481650961716,
+   "tf_pos_err": 0.04193529182095819,
+   "final_amcl_vs_final_gt_yaw": 0.16078151839162239,
+   "amcl_updates_during_goal": 32,
+   "loc_series_max": [
+    0.07402702682646091,
+    0.034708611883194185
+   ],
+   "amcl_yaw_err_world_corrected": -0.0024945201228828914
+  },
+  {
+   "run": "task8/comparison/t8c_B_heldout_02.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5498843863246198,
+    0.5113248561195789,
+    -1.4964626608457954
+   ],
+   "amcl_stamp": 72.201,
+   "amcl_age_at_end_s": 4.1440000000000055,
+   "amcl_stamp_minus_result_s": -0.14400000000000546,
+   "amcl_yaw_err": -0.06530326761492278,
+   "amcl_pos_err": 0.05898388522638793,
+   "tf_yaw_err": -0.06080268384929765,
+   "tf_pos_err": 0.056423628998223015,
+   "final_amcl_vs_final_gt_yaw": 0.1283173161933211,
+   "amcl_updates_during_goal": 62,
+   "loc_series_max": [
+    0.08819473646331595,
+    0.08099206958329752
+   ],
+   "amcl_yaw_err_world_corrected": -0.044708722685913214
+  },
+  {
+   "run": "task8/comparison/t8c_B_start2_01.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9592085320648982,
+    -0.5732848813920963,
+    3.1269289287937694
+   ],
+   "amcl_stamp": 28.602,
+   "amcl_age_at_end_s": 4.599999999999998,
+   "amcl_stamp_minus_result_s": -0.6000000000000014,
+   "amcl_yaw_err": -0.015985786643376354,
+   "amcl_pos_err": 0.05910683995098578,
+   "tf_yaw_err": -0.016031996588222963,
+   "tf_pos_err": 0.05985569343395974,
+   "final_amcl_vs_final_gt_yaw": -0.023375424744643603,
+   "amcl_updates_during_goal": 11,
+   "loc_series_max": [
+    0.048448121870680066,
+    0.06406786588915558
+   ],
+   "amcl_yaw_err_world_corrected": 0.00460875828563321
+  },
+  {
+   "run": "task8/comparison/t8c_B_start2_02.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9495498244734253,
+    -0.5700883598371242,
+    3.1209420703681103
+   ],
+   "amcl_stamp": 35.4,
+   "amcl_age_at_end_s": 4.045000000000002,
+   "amcl_stamp_minus_result_s": -0.045000000000001705,
+   "amcl_yaw_err": -0.024220588409509695,
+   "amcl_pos_err": 0.03495882435849037,
+   "tf_yaw_err": -0.024238503314687687,
+   "tf_pos_err": 0.03613233969628193,
+   "final_amcl_vs_final_gt_yaw": -0.0242743302696935,
+   "amcl_updates_during_goal": 19,
+   "loc_series_max": [
+    0.03849365423571371,
+    0.043328049505673594
+   ],
+   "amcl_yaw_err_world_corrected": -0.0036260434805001317
+  },
+  {
+   "run": "task8/comparison/t8c_B_turn_01.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.0271851389006383,
+    0.43401611092174386,
+    1.5082657594255953
+   ],
+   "amcl_stamp": 25.8,
+   "amcl_age_at_end_s": 4.564,
+   "amcl_stamp_minus_result_s": -0.5640000000000001,
+   "amcl_yaw_err": -0.029955940973328543,
+   "amcl_pos_err": 0.037262880838196746,
+   "tf_yaw_err": -0.030652790437970534,
+   "tf_pos_err": 0.03881675154355302,
+   "final_amcl_vs_final_gt_yaw": -0.06633016102019651,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.03449481605489198,
+    0.021945930365337762
+   ],
+   "amcl_yaw_err_world_corrected": -0.00936139604431898
+  },
+  {
+   "run": "task8/comparison/t8c_B_turn_02.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.9910958430093482,
+    0.402433424060825,
+    1.4926505317051353
+   ],
+   "amcl_stamp": 30.402,
+   "amcl_age_at_end_s": 4.939,
+   "amcl_stamp_minus_result_s": -0.9390000000000001,
+   "amcl_yaw_err": -0.02542050808416141,
+   "amcl_pos_err": 0.030347766107636794,
+   "tf_yaw_err": -0.02572304217173227,
+   "tf_pos_err": 0.031275480547238055,
+   "final_amcl_vs_final_gt_yaw": -0.1254583418577766,
+   "amcl_updates_during_goal": 11,
+   "loc_series_max": [
+    0.03882310474823521,
+    0.02873104519168157
+   ],
+   "amcl_yaw_err_world_corrected": -0.004825963155151845
+  },
+  {
+   "run": "task8/comparison/t8c_P_around_01.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6377347362347675,
+    0.5379562039983234,
+    0.025763081946297343
+   ],
+   "amcl_stamp": 34.401,
+   "amcl_age_at_end_s": 4.290999999999997,
+   "amcl_stamp_minus_result_s": -0.2909999999999968,
+   "amcl_yaw_err": 0.023757860784862878,
+   "amcl_pos_err": 0.03497872685038848,
+   "tf_yaw_err": 0.0235789247545873,
+   "tf_pos_err": 0.033717954471910526,
+   "final_amcl_vs_final_gt_yaw": 0.01927590720978511,
+   "amcl_updates_during_goal": 17,
+   "loc_series_max": [
+    0.057375492016498615,
+    0.02594122834541701
+   ],
+   "amcl_yaw_err_world_corrected": 0.04435240571387245
+  },
+  {
+   "run": "task8/comparison/t8c_P_around_02.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6826170242223643,
+    0.5777729298162539,
+    0.04174118717472417
+   ],
+   "amcl_stamp": 34.2,
+   "amcl_age_at_end_s": 5.172999999999995,
+   "amcl_stamp_minus_result_s": -1.1729999999999947,
+   "amcl_yaw_err": -0.0007790903448372798,
+   "amcl_pos_err": 0.04631340001832139,
+   "tf_yaw_err": -0.0008225866031900328,
+   "tf_pos_err": 0.04592345141291172,
+   "final_amcl_vs_final_gt_yaw": -0.0012293679460729304,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.07668785785476828,
+    0.06111028707283095
+   ],
+   "amcl_yaw_err_world_corrected": 0.019815454584172283
+  },
+  {
+   "run": "task8/comparison/t8c_P_heldout_01.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5050532763575735,
+    0.5417299650442889,
+    -1.5838018255210675
+   ],
+   "amcl_stamp": 53.202,
+   "amcl_age_at_end_s": 3.7180000000000035,
+   "amcl_stamp_minus_result_s": 0.2819999999999965,
+   "amcl_yaw_err": -0.01703756369329823,
+   "amcl_pos_err": 0.056856245635917985,
+   "tf_yaw_err": -0.013809279513856021,
+   "tf_pos_err": 0.05760870596047645,
+   "final_amcl_vs_final_gt_yaw": 0.006140720504123731,
+   "amcl_updates_during_goal": 35,
+   "loc_series_max": [
+    0.09024620070908786,
+    0.037673753885771544
+   ],
+   "amcl_yaw_err_world_corrected": 0.003556981235711333
+  },
+  {
+   "run": "task8/comparison/t8c_P_heldout_02.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5253573318874223,
+    0.5468221669443155,
+    -1.5882241839380817
+   ],
+   "amcl_stamp": 53.802,
+   "amcl_age_at_end_s": 3.738999999999997,
+   "amcl_stamp_minus_result_s": 0.2610000000000028,
+   "amcl_yaw_err": -0.03727638560625768,
+   "amcl_pos_err": 0.06230943090086064,
+   "tf_yaw_err": -0.037570122094881864,
+   "tf_pos_err": 0.0615637823563767,
+   "final_amcl_vs_final_gt_yaw": -0.014986122075627994,
+   "amcl_updates_during_goal": 35,
+   "loc_series_max": [
+    0.09794166018930703,
+    0.03817900317918859
+   ],
+   "amcl_yaw_err_world_corrected": -0.016681840677248115
+  },
+  {
+   "run": "task8/comparison/t8c_P_start2_01.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.929625254559525,
+    -0.5819760553148375,
+    -3.103103600925096
+   ],
+   "amcl_stamp": 29.202,
+   "amcl_age_at_end_s": 3.8709999999999987,
+   "amcl_stamp_minus_result_s": 0.12900000000000134,
+   "amcl_yaw_err": -0.052157660446916304,
+   "amcl_pos_err": 0.04656856347447682,
+   "tf_yaw_err": -0.052157660446916304,
+   "tf_pos_err": 0.04656856347447692,
+   "final_amcl_vs_final_gt_yaw": -0.052157660446916304,
+   "amcl_updates_during_goal": 11,
+   "loc_series_max": [
+    0.050590805464126594,
+    0.05709478095436473
+   ],
+   "amcl_yaw_err_world_corrected": -0.03156311551790674
+  },
+  {
+   "run": "task8/comparison/t8c_P_start2_02.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9720449327949643,
+    -0.5756391672754972,
+    3.1008390674832413
+   ],
+   "amcl_stamp": 35.802,
+   "amcl_age_at_end_s": 3.9639999999999986,
+   "amcl_stamp_minus_result_s": 0.036000000000001364,
+   "amcl_yaw_err": 0.007204030385054239,
+   "amcl_pos_err": 0.030059860582791177,
+   "tf_yaw_err": 0.007204031689208357,
+   "tf_pos_err": 0.03006440117462369,
+   "final_amcl_vs_final_gt_yaw": 0.007204031689325152,
+   "amcl_updates_during_goal": 19,
+   "loc_series_max": [
+    0.05766968654217258,
+    0.09148565494383876
+   ],
+   "amcl_yaw_err_world_corrected": 0.0277985753140638
+  },
+  {
+   "run": "task8/comparison/t8c_P_turn_01.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.0017287916049655,
+    0.4328456188639374,
+    1.4542760683782263
+   ],
+   "amcl_stamp": 27.402,
+   "amcl_age_at_end_s": 5.859999999999999,
+   "amcl_stamp_minus_result_s": -1.8599999999999994,
+   "amcl_yaw_err": -0.015052462018204427,
+   "amcl_pos_err": 0.01716201172746285,
+   "tf_yaw_err": -0.015383019894562366,
+   "tf_pos_err": 0.018264805642124113,
+   "final_amcl_vs_final_gt_yaw": -0.14998869299510578,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.0326944083981429,
+    0.027489603605737264
+   ],
+   "amcl_yaw_err_world_corrected": 0.005542082910805136
+  },
+  {
+   "run": "task8/comparison/t8c_P_turn_02.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.0302490223180842,
+    0.3973981705534975,
+    1.4725687602436843
+   ],
+   "amcl_stamp": 27.201,
+   "amcl_age_at_end_s": 5.32,
+   "amcl_stamp_minus_result_s": -1.3200000000000003,
+   "amcl_yaw_err": -0.04331737659195788,
+   "amcl_pos_err": 0.04919435613344413,
+   "tf_yaw_err": -0.04345733651028416,
+   "tf_pos_err": 0.05422718600070213,
+   "final_amcl_vs_final_gt_yaw": -0.13964151866013408,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.054606238111320655,
+    0.045284099953039725
+   ],
+   "amcl_yaw_err_world_corrected": -0.02272283166294832
+  },
+  {
+   "run": "task8/comparison/t8c_S_around_01.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6488829368728124,
+    0.5885493507299204,
+    0.049182371291982475
+   ],
+   "amcl_stamp": 33.6,
+   "amcl_age_at_end_s": 4.5489999999999995,
+   "amcl_stamp_minus_result_s": -0.5489999999999995,
+   "amcl_yaw_err": -0.006451700700550569,
+   "amcl_pos_err": 0.05000678626908145,
+   "tf_yaw_err": -0.006850066220327772,
+   "tf_pos_err": 0.04984536219777814,
+   "final_amcl_vs_final_gt_yaw": -0.018192749700177726,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.07462125455146465,
+    0.03401032275792849
+   ],
+   "amcl_yaw_err_world_corrected": 0.014142844228458991
+  },
+  {
+   "run": "task8/comparison/t8c_S_around_02.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6450655888760561,
+    0.5761238118576555,
+    0.0326218999549777
+   ],
+   "amcl_stamp": 34.002,
+   "amcl_age_at_end_s": 4.245999999999995,
+   "amcl_stamp_minus_result_s": -0.2459999999999951,
+   "amcl_yaw_err": -0.030546988917481283,
+   "amcl_pos_err": 0.020443073786186792,
+   "tf_yaw_err": -0.030606673195778505,
+   "tf_pos_err": 0.021208206054007177,
+   "final_amcl_vs_final_gt_yaw": -0.03208707123835538,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.050255768557127815,
+    0.03480400060383926
+   ],
+   "amcl_yaw_err_world_corrected": -0.00995244398847172
+  },
+  {
+   "run": "task8/comparison/t8c_S_heldout_01.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5076548485118638,
+    0.5224884710023635,
+    -1.5408102080707944
+   ],
+   "amcl_stamp": 52.602,
+   "amcl_age_at_end_s": 3.8530000000000015,
+   "amcl_stamp_minus_result_s": 0.14699999999999847,
+   "amcl_yaw_err": -0.017389234327818803,
+   "amcl_pos_err": 0.03347197689687357,
+   "tf_yaw_err": -0.015288824051046035,
+   "tf_pos_err": 0.031514691142636775,
+   "final_amcl_vs_final_gt_yaw": 0.05247517597886775,
+   "amcl_updates_during_goal": 35,
+   "loc_series_max": [
+    0.09647113066954158,
+    0.038448204503112704
+   ],
+   "amcl_yaw_err_world_corrected": 0.0032053106011907598
+  },
+  {
+   "run": "task8/comparison/t8c_S_heldout_02.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5108274149005358,
+    0.5113489637656339,
+    -1.6054802710746492
+   ],
+   "amcl_stamp": 54.201,
+   "amcl_age_at_end_s": 4.113999999999997,
+   "amcl_stamp_minus_result_s": -0.11399999999999721,
+   "amcl_yaw_err": 0.03274693333733558,
+   "amcl_pos_err": 0.038117117614008274,
+   "tf_yaw_err": 0.03274751518938257,
+   "tf_pos_err": 0.041039800870325195,
+   "final_amcl_vs_final_gt_yaw": 0.20581751523197833,
+   "amcl_updates_during_goal": 36,
+   "loc_series_max": [
+    0.06983938726104563,
+    0.03749011245377343
+   ],
+   "amcl_yaw_err_world_corrected": 0.053341478266345145
+  },
+  {
+   "run": "task8/comparison/t8c_S_start2_01.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9245355356394915,
+    -0.5671089086743549,
+    -3.110098946655871
+   ],
+   "amcl_stamp": 28.602,
+   "amcl_age_at_end_s": 4.185999999999996,
+   "amcl_stamp_minus_result_s": -0.18599999999999994,
+   "amcl_yaw_err": -0.050895237065949915,
+   "amcl_pos_err": 0.06977818339184326,
+   "tf_yaw_err": -0.05097155213187079,
+   "tf_pos_err": 0.07106583585678296,
+   "final_amcl_vs_final_gt_yaw": -0.055589287923633074,
+   "amcl_updates_during_goal": 11,
+   "loc_series_max": [
+    0.07437736920207694,
+    0.04779673525477702
+   ],
+   "amcl_yaw_err_world_corrected": -0.030300692136940352
+  },
+  {
+   "run": "task8/comparison/t8c_S_start2_02.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9672890986405451,
+    -0.523631893914975,
+    3.08999076122837
+   ],
+   "amcl_stamp": 29.4,
+   "amcl_age_at_end_s": 4.408000000000001,
+   "amcl_stamp_minus_result_s": -0.40800000000000125,
+   "amcl_yaw_err": -0.019341907225541192,
+   "amcl_pos_err": 0.06766785311452286,
+   "tf_yaw_err": -0.019665575263634327,
+   "tf_pos_err": 0.06859995685221552,
+   "final_amcl_vs_final_gt_yaw": -0.034759689240972946,
+   "amcl_updates_during_goal": 11,
+   "loc_series_max": [
+    0.05705382994867759,
+    0.03913760818002476
+   ],
+   "amcl_yaw_err_world_corrected": 0.0012526377034683712
+  },
+  {
+   "run": "task8/comparison/t8c_S_turn_01.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.9983069687975563,
+    0.40433395535676253,
+    1.4594168275315462
+   ],
+   "amcl_stamp": 40.002,
+   "amcl_age_at_end_s": 4.524999999999999,
+   "amcl_stamp_minus_result_s": -0.5249999999999986,
+   "amcl_yaw_err": -0.041967239904644016,
+   "amcl_pos_err": 0.045556698520224634,
+   "tf_yaw_err": -0.03852017606038394,
+   "tf_pos_err": 0.047012823014960646,
+   "final_amcl_vs_final_gt_yaw": 0.058771236240378284,
+   "amcl_updates_during_goal": 23,
+   "loc_series_max": [
+    0.0638504061407926,
+    0.07765852244568318
+   ],
+   "amcl_yaw_err_world_corrected": -0.021372694975634453
+  },
+  {
+   "run": "task8/comparison/t8c_S_turn_02.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.05872856208959,
+    0.40975345328775165,
+    1.6923292421293465
+   ],
+   "amcl_stamp": 33.801,
+   "amcl_age_at_end_s": 4.591000000000001,
+   "amcl_stamp_minus_result_s": -0.5910000000000011,
+   "amcl_yaw_err": -0.00932392956497563,
+   "amcl_pos_err": 0.03739527376949062,
+   "tf_yaw_err": -0.008923687596056995,
+   "tf_pos_err": 0.039721657443502326,
+   "final_amcl_vs_final_gt_yaw": 0.08819305282617096,
+   "amcl_updates_during_goal": 18,
+   "loc_series_max": [
+    0.03544162352888239,
+    0.0431527066090589
+   ],
+   "amcl_yaw_err_world_corrected": 0.011270615364033933
+  },
+  {
+   "run": "task8/dev/t8dev_P_start2_01.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.956808789028465,
+    -0.6098081177892268,
+    -3.1357960963407083
+   ],
+   "amcl_stamp": 35.202,
+   "amcl_age_at_end_s": 3.8019999999999996,
+   "amcl_stamp_minus_result_s": 0.1980000000000004,
+   "amcl_yaw_err": -0.05067742726017268,
+   "amcl_pos_err": 0.0667771810855661,
+   "tf_yaw_err": -0.050677427249008276,
+   "tf_pos_err": 0.06678217195548102,
+   "final_amcl_vs_final_gt_yaw": -0.050677427249008276,
+   "amcl_updates_during_goal": 17,
+   "loc_series_max": [
+    0.06381687385571147,
+    0.05829382376818293
+   ],
+   "amcl_yaw_err_world_corrected": -0.030082882331163113
+  },
+  {
+   "run": "task8/dev/t8dev_unmapped_01.json",
+   "scenario": "unmapped",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.9564101555643614,
+    0.8856559519195918,
+    1.618105140441404
+   ],
+   "amcl_stamp": 42.801,
+   "amcl_age_at_end_s": 3.732999999999997,
+   "amcl_stamp_minus_result_s": 0.267000000000003,
+   "amcl_yaw_err": 0.00248599554510176,
+   "amcl_pos_err": 0.03777639402099628,
+   "tf_yaw_err": 0.0009857039996994388,
+   "tf_pos_err": 0.03660228171350229,
+   "final_amcl_vs_final_gt_yaw": -0.026524296021686707,
+   "amcl_updates_during_goal": 15,
+   "loc_series_max": [
+    0.06779374785794265,
+    0.02244238147176225
+   ],
+   "amcl_yaw_err_world_corrected": 0.023080540474111323
+  },
+  {
+   "run": "task8/final/t8_around_01.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6656379789718816,
+    0.5752130219848623,
+    0.0507100716897815
+   ],
+   "amcl_stamp": 33.201,
+   "amcl_age_at_end_s": 5.466999999999999,
+   "amcl_stamp_minus_result_s": -1.4669999999999987,
+   "amcl_yaw_err": -0.032660241902809584,
+   "amcl_pos_err": 0.06341749860721195,
+   "tf_yaw_err": -0.032756386557157124,
+   "tf_pos_err": 0.06830352541802788,
+   "final_amcl_vs_final_gt_yaw": -0.060806245991069284,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.07155738931993219,
+    0.04742078085895629
+   ],
+   "amcl_yaw_err_world_corrected": -0.01206569697380002
+  },
+  {
+   "run": "task8/final/t8_around_02.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6478785978817198,
+    0.5671793497554369,
+    0.03823962297810245
+   ],
+   "amcl_stamp": 33.0,
+   "amcl_age_at_end_s": 5.640999999999998,
+   "amcl_stamp_minus_result_s": -1.6409999999999982,
+   "amcl_yaw_err": -0.00021591006286924422,
+   "amcl_pos_err": 0.03658926407914783,
+   "tf_yaw_err": -0.0002802182341115275,
+   "tf_pos_err": 0.036182019189197036,
+   "final_amcl_vs_final_gt_yaw": -0.011736540260150547,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.0598094676737941,
+    0.03484314375854236
+   ],
+   "amcl_yaw_err_world_corrected": 0.020378634866140322
+  },
+  {
+   "run": "task8/final/t8_around_03.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6362538437475355,
+    0.5564156603938869,
+    0.040109115322274395
+   ],
+   "amcl_stamp": 34.401,
+   "amcl_age_at_end_s": 5.4339999999999975,
+   "amcl_stamp_minus_result_s": -1.4339999999999975,
+   "amcl_yaw_err": -0.017609454698045646,
+   "amcl_pos_err": 0.037234448348387864,
+   "tf_yaw_err": -0.01794806482481963,
+   "tf_pos_err": 0.039254899466235754,
+   "final_amcl_vs_final_gt_yaw": -0.04770041394009723,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.048811207505733326,
+    0.039320927355176165
+   ],
+   "amcl_yaw_err_world_corrected": 0.0029850902309639174
+  },
+  {
+   "run": "task8/final/t8_heldout8_01.json",
+   "scenario": "heldout8",
+   "goal_yaw": -2.77,
+   "final_gt": [
+    1.8353005785795342,
+    0.5430243959400283,
+    -2.7032523642251265
+   ],
+   "amcl_stamp": 51.402,
+   "amcl_age_at_end_s": 3.6430000000000007,
+   "amcl_stamp_minus_result_s": 0.3569999999999993,
+   "amcl_yaw_err": -0.03441242703776348,
+   "amcl_pos_err": 0.08145164618874759,
+   "tf_yaw_err": -0.034250560176807276,
+   "tf_pos_err": 0.08243783071914554,
+   "final_amcl_vs_final_gt_yaw": -0.04019656018626794,
+   "amcl_updates_during_goal": 28,
+   "loc_series_max": [
+    0.15205260472404797,
+    0.08974511745204827
+   ],
+   "amcl_yaw_err_world_corrected": -0.01381788210875392
+  },
+  {
+   "run": "task8/final/t8_heldout8_02.json",
+   "scenario": "heldout8",
+   "goal_yaw": -2.77,
+   "final_gt": [
+    1.7984058614283527,
+    0.5214920740908175,
+    -2.765453778842216
+   ],
+   "amcl_stamp": 52.602,
+   "amcl_age_at_end_s": 3.9250000000000043,
+   "amcl_stamp_minus_result_s": 0.07499999999999574,
+   "amcl_yaw_err": -0.035733262583037106,
+   "amcl_pos_err": 0.069369354159555,
+   "tf_yaw_err": -0.032290794994310534,
+   "tf_pos_err": 0.06637740079594695,
+   "final_amcl_vs_final_gt_yaw": 0.03798320503912667,
+   "amcl_updates_during_goal": 33,
+   "loc_series_max": [
+    0.11586468189973305,
+    0.044627584538134896
+   ],
+   "amcl_yaw_err_world_corrected": -0.015138717654027543
+  },
+  {
+   "run": "task8/final/t8_heldout8_03.json",
+   "scenario": "heldout8",
+   "goal_yaw": -2.77,
+   "final_gt": [
+    1.8086159061485505,
+    0.5056665103667339,
+    -2.8576032724990763
+   ],
+   "amcl_stamp": 50.802,
+   "amcl_age_at_end_s": 5.578000000000003,
+   "amcl_stamp_minus_result_s": -1.578000000000003,
+   "amcl_yaw_err": -0.035570571644648386,
+   "amcl_pos_err": 0.09518702389840825,
+   "tf_yaw_err": -0.03696522025443949,
+   "tf_pos_err": 0.09720022066115314,
+   "final_amcl_vs_final_gt_yaw": -0.14430870706332888,
+   "amcl_updates_during_goal": 27,
+   "loc_series_max": [
+    0.1398133356774949,
+    0.08148135751292873
+   ],
+   "amcl_yaw_err_world_corrected": -0.01497602671563882
+  },
+  {
+   "run": "task8/final/t8_heldout_01.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5039652591636823,
+    0.48887070086306295,
+    -1.5498461150211076
+   ],
+   "amcl_stamp": 54.201,
+   "amcl_age_at_end_s": 4.021000000000001,
+   "amcl_stamp_minus_result_s": -0.021000000000000796,
+   "amcl_yaw_err": -0.03991346800111839,
+   "amcl_pos_err": 0.04647101388033525,
+   "tf_yaw_err": -0.03691288535137027,
+   "tf_pos_err": 0.044621813024846205,
+   "final_amcl_vs_final_gt_yaw": 0.08890711469123413,
+   "amcl_updates_during_goal": 37,
+   "loc_series_max": [
+    0.06665030050992192,
+    0.08374430732033154
+   ],
+   "amcl_yaw_err_world_corrected": -0.019318923072108828
+  },
+  {
+   "run": "task8/final/t8_heldout_02.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.5282714766510912,
+    0.5147470073215449,
+    -1.6077556206339394
+   ],
+   "amcl_stamp": 52.401,
+   "amcl_age_at_end_s": 4.152999999999999,
+   "amcl_stamp_minus_result_s": -0.1529999999999987,
+   "amcl_yaw_err": -0.026400559657121736,
+   "amcl_pos_err": 0.024484974990988388,
+   "tf_yaw_err": -0.021899977600982723,
+   "tf_pos_err": 0.024011016053845907,
+   "final_amcl_vs_final_gt_yaw": 0.16864296205174578,
+   "amcl_updates_during_goal": 33,
+   "loc_series_max": [
+    0.06781808013625841,
+    0.03564480407687265
+   ],
+   "amcl_yaw_err_world_corrected": -0.005806014728112173
+  },
+  {
+   "run": "task8/final/t8_heldout_03.json",
+   "scenario": "heldout",
+   "goal_yaw": -1.5707963267948966,
+   "final_gt": [
+    0.4952911658523743,
+    0.5341122809566363,
+    -1.5869477879236118
+   ],
+   "amcl_stamp": 54.402,
+   "amcl_age_at_end_s": 3.6310000000000002,
+   "amcl_stamp_minus_result_s": 0.3689999999999998,
+   "amcl_yaw_err": -0.022472278074852303,
+   "amcl_pos_err": 0.05241274691505577,
+   "tf_yaw_err": -0.021872160526102302,
+   "tf_pos_err": 0.0519644660256437,
+   "final_amcl_vs_final_gt_yaw": -0.014918160517479961,
+   "amcl_updates_during_goal": 35,
+   "loc_series_max": [
+    0.09317931255620975,
+    0.05561874090890956
+   ],
+   "amcl_yaw_err_world_corrected": -0.0018777331458427401
+  },
+  {
+   "run": "task8/final/t8_start2_01.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9774203890377953,
+    -0.5857883202310444,
+    3.111652361995111
+   ],
+   "amcl_stamp": 35.202,
+   "amcl_age_at_end_s": 4.0930000000000035,
+   "amcl_stamp_minus_result_s": -0.09300000000000352,
+   "amcl_yaw_err": -0.02521901506188451,
+   "amcl_pos_err": 0.05453837399415682,
+   "tf_yaw_err": -0.025222038959741955,
+   "tf_pos_err": 0.054923558430933266,
+   "final_amcl_vs_final_gt_yaw": -0.02431279557193644,
+   "amcl_updates_during_goal": 19,
+   "loc_series_max": [
+    0.05377423596000514,
+    0.05234332546103306
+   ],
+   "amcl_yaw_err_world_corrected": -0.004624470132874946
+  },
+  {
+   "run": "task8/final/t8_start2_02.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9814963121197278,
+    -0.5731736651693295,
+    3.095711706933349
+   ],
+   "amcl_stamp": 32.601,
+   "amcl_age_at_end_s": 6.136000000000003,
+   "amcl_stamp_minus_result_s": -2.136000000000003,
+   "amcl_yaw_err": -0.008295654386612838,
+   "amcl_pos_err": 0.04070993194671718,
+   "tf_yaw_err": -0.00791269544264539,
+   "tf_pos_err": 0.04264616944854504,
+   "final_amcl_vs_final_gt_yaw": 0.025876262146756538,
+   "amcl_updates_during_goal": 18,
+   "loc_series_max": [
+    0.0455504654301303,
+    0.05558579165380406
+   ],
+   "amcl_yaw_err_world_corrected": 0.012298890542396725
+  },
+  {
+   "run": "task8/final/t8_start2_03.json",
+   "scenario": "start2",
+   "goal_yaw": 3.141592653589793,
+   "final_gt": [
+    -1.9954296325188632,
+    -0.5926581288671273,
+    3.091193724958868
+   ],
+   "amcl_stamp": 36.6,
+   "amcl_age_at_end_s": 4.875999999999998,
+   "amcl_stamp_minus_result_s": -0.8759999999999977,
+   "amcl_yaw_err": -0.015483688368062243,
+   "amcl_pos_err": 0.03824824931895868,
+   "tf_yaw_err": -0.015322654833243021,
+   "tf_pos_err": 0.04022095970663168,
+   "final_amcl_vs_final_gt_yaw": -0.012278952326791437,
+   "amcl_updates_during_goal": 18,
+   "loc_series_max": [
+    0.044045795029002126,
+    0.06427967030899584
+   ],
+   "amcl_yaw_err_world_corrected": 0.00511085656094732
+  },
+  {
+   "run": "task8/final/t8_turn_01.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.0039404035964745,
+    0.4477879337901076,
+    1.468110374594336
+   ],
+   "amcl_stamp": 26.202,
+   "amcl_age_at_end_s": 5.076999999999998,
+   "amcl_stamp_minus_result_s": -1.0769999999999982,
+   "amcl_yaw_err": 0.0035956314128029465,
+   "amcl_pos_err": 0.03261544830216263,
+   "tf_yaw_err": 0.0030161554066294722,
+   "tf_pos_err": 0.032005939906429325,
+   "final_amcl_vs_final_gt_yaw": -0.07888642616942532,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.039817147195116,
+    0.015103393935335996
+   ],
+   "amcl_yaw_err_world_corrected": 0.02419017634181251
+  },
+  {
+   "run": "task8/final/t8_turn_02.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.0351653491006516,
+    0.4196418145090439,
+    1.4426093448751396
+   ],
+   "amcl_stamp": 26.001,
+   "amcl_age_at_end_s": 5.103999999999999,
+   "amcl_stamp_minus_result_s": -1.1039999999999992,
+   "amcl_yaw_err": -0.015711701853130977,
+   "amcl_pos_err": 0.019169304388732215,
+   "tf_yaw_err": -0.015889538061617303,
+   "tf_pos_err": 0.020807750079451952,
+   "final_amcl_vs_final_gt_yaw": -0.057763048114698234,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.033422125267657234,
+    0.01747933936940893
+   ],
+   "amcl_yaw_err_world_corrected": 0.004882843075878586
+  },
+  {
+   "run": "task8/final/t8_turn_03.json",
+   "scenario": "turn",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -2.037395135507657,
+    0.4305922885817089,
+    1.4771826977673213
+   ],
+   "amcl_stamp": 26.202,
+   "amcl_age_at_end_s": 4.9239999999999995,
+   "amcl_stamp_minus_result_s": -0.9239999999999995,
+   "amcl_yaw_err": -0.047569374329277325,
+   "amcl_pos_err": 0.037954409066661726,
+   "tf_yaw_err": -0.0475694205217494,
+   "tf_pos_err": 0.04249487986364595,
+   "final_amcl_vs_final_gt_yaw": -0.09641848420437427,
+   "amcl_updates_during_goal": 10,
+   "loc_series_max": [
+    0.036484667447145444,
+    0.02523994941366059
+   ],
+   "amcl_yaw_err_world_corrected": -0.026974829400267762
+  },
+  {
+   "run": "task8/final/t8_unmapped_01.json",
+   "scenario": "unmapped",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.970126252001152,
+    0.8072260430912264,
+    1.6088274963821176
+   ],
+   "amcl_stamp": 40.002,
+   "amcl_age_at_end_s": 4.170999999999999,
+   "amcl_stamp_minus_result_s": -0.17099999999999937,
+   "amcl_yaw_err": 0.002424041846597058,
+   "amcl_pos_err": 0.04511095561833717,
+   "tf_yaw_err": -0.0005765414510339184,
+   "tf_pos_err": 0.044094171934841275,
+   "final_amcl_vs_final_gt_yaw": -0.19659654149363703,
+   "amcl_updates_during_goal": 15,
+   "loc_series_max": [
+    0.08418218495346136,
+    0.1238421789255002
+   ],
+   "amcl_yaw_err_world_corrected": 0.02301858677560662
+  },
+  {
+   "run": "task8/final/t8_unmapped_02.json",
+   "scenario": "unmapped",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.961436623223426,
+    0.8297904682911759,
+    1.6239952154152584
+   ],
+   "amcl_stamp": 41.601,
+   "amcl_age_at_end_s": 3.7659999999999982,
+   "amcl_stamp_minus_result_s": 0.23400000000000176,
+   "amcl_yaw_err": -0.0171294934584838,
+   "amcl_pos_err": 0.02206705217787978,
+   "tf_yaw_err": -0.020129785867185834,
+   "tf_pos_err": 0.02036939406448584,
+   "final_amcl_vs_final_gt_yaw": -0.05243978588865961,
+   "amcl_updates_during_goal": 15,
+   "loc_series_max": [
+    0.033751786226858475,
+    0.045735779084297164
+   ],
+   "amcl_yaw_err_world_corrected": 0.0034650514705257644
+  },
+  {
+   "run": "task8/final/t8_unmapped_03.json",
+   "scenario": "unmapped",
+   "goal_yaw": 1.5707963267948966,
+   "final_gt": [
+    -1.9546149393046905,
+    0.8929493597329834,
+    1.5799136979498254
+   ],
+   "amcl_stamp": 41.202,
+   "amcl_age_at_end_s": 3.5889999999999986,
+   "amcl_stamp_minus_result_s": 0.41100000000000136,
+   "amcl_yaw_err": 0.008106825537658624,
+   "amcl_pos_err": 0.037010545526945854,
+   "tf_yaw_err": 0.007830708502437611,
+   "tf_pos_err": 0.0366685572164953,
+   "final_amcl_vs_final_gt_yaw": 0.003402708495841234,
+   "amcl_updates_during_goal": 15,
+   "loc_series_max": [
+    0.06780064372468195,
+    0.022329862868160525
+   ],
+   "amcl_yaw_err_world_corrected": 0.028701370466668187
+  },
+  {
+   "run": "task8/suite2_failures/test_nav2_scenario_around_reac0/pytest_around.json",
+   "scenario": "around",
+   "goal_yaw": 0.0,
+   "final_gt": [
+    -0.6604317486704506,
+    0.5602126516633913,
+    0.07727679380116576
+   ],
+   "amcl_stamp": 33.402,
+   "amcl_age_at_end_s": 5.335000000000001,
+   "amcl_stamp_minus_result_s": -1.3350000000000009,
+   "amcl_yaw_err": -0.06275853492291691,
+   "amcl_pos_err": 0.07662452049591417,
+   "tf_yaw_err": -0.06290066166392705,
+   "tf_pos_err": 0.08469261906228842,
+   "final_amcl_vs_final_gt_yaw": -0.11693958335169513,
+   "amcl_updates_during_goal": 16,
+   "loc_series_max": [
+    0.08348994856395815,
+    0.06369808954143673
+   ],
+   "amcl_yaw_err_world_corrected": -0.04216398999390735
+  }
+ ],
+ "summary": {
+  "n": 45,
+  "mean_yaw_err": -0.021108081007834477,
+  "min": -0.06530326761492278,
+  "max": 0.03274693333733558,
+  "frac_negative": 0.8444444444444444,
+  "n_abs_gt_0.05": 5,
+  "amcl_age_range_s": [
+   3.5889999999999986,
+   6.136000000000003
+  ],
+  "amcl_stamp_minus_result_range_s": [
+   -2.136000000000003,
+   0.41100000000000136
+  ]
+ }
+}

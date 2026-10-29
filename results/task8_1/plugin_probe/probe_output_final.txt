@@ -1,0 +1,20 @@
+1 stationary                             nav2_controller::SimpleProgressChecker fails at: 10.05 20.15
+1 stationary                             nav2_controller::PoseProgressChecker   fails at: 10.05 20.15
+2 rotate in place 0.5 rad/s              nav2_controller::SimpleProgressChecker fails at: 10.05 20.15
+2 rotate in place 0.5 rad/s              nav2_controller::PoseProgressChecker   fails at: none
+3 translate 0.15 m/s                     nav2_controller::SimpleProgressChecker fails at: none
+3 translate 0.15 m/s                     nav2_controller::PoseProgressChecker   fails at: none
+4 translate 0.04 m/s (slow)              nav2_controller::SimpleProgressChecker fails at: 10.05 20.15
+4 translate 0.04 m/s (slow)              nav2_controller::PoseProgressChecker   fails at: 10.05 20.15
+5 yaw oscillation p-p 0.6 rad            nav2_controller::SimpleProgressChecker fails at: 10.05 20.15 30.25 40.35 50.45
+5 yaw oscillation p-p 0.6 rad            nav2_controller::PoseProgressChecker   fails at: 10.05 20.15 30.25 40.35 50.45
+6 yaw oscillation p-p 0.4 rad            nav2_controller::SimpleProgressChecker fails at: 10.05 20.15 30.25 40.35 50.45
+6 yaw oscillation p-p 0.4 rad            nav2_controller::PoseProgressChecker   fails at: 10.05 20.15 30.25 40.35 50.45
+7 yaw oscillation p-p 2.4 rad (heldout-like) nav2_controller::SimpleProgressChecker fails at: 10.05 20.15 30.25 40.35 50.45 60.55 70.65 80.75 90.85 100.95 111.05
+7 yaw oscillation p-p 2.4 rad (heldout-like) nav2_controller::PoseProgressChecker   fails at: none
+8 back-and-forth translation p-p 0.6 m   nav2_controller::SimpleProgressChecker fails at: 10.05
+8 back-and-forth translation p-p 0.6 m   nav2_controller::PoseProgressChecker   fails at: 10.05
+9 yaw near +-pi, p-p 0.4 rad across the wrap nav2_controller::SimpleProgressChecker fails at: 10.05 20.15 30.25 40.35 50.45
+9 yaw near +-pi, p-p 0.4 rad across the wrap nav2_controller::PoseProgressChecker   fails at: 10.05 20.15 30.25 40.35 50.45
+10 stationary, reset() at 8 s            nav2_controller::SimpleProgressChecker fails at: 18.05 28.15
+10 stationary, reset() at 8 s            nav2_controller::PoseProgressChecker   fails at: 18.05 28.15

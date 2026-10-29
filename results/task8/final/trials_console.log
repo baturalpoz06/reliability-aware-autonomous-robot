@@ -1,0 +1,43 @@
+=== 10:54:06 t8_turn_01 domain 160
+t8_turn_01 exit=0
+=== 10:54:48 t8_around_01 domain 161
+t8_around_01 exit=0
+=== 10:55:37 t8_start2_01 domain 162
+t8_start2_01 exit=0
+=== 10:56:27 t8_heldout_01 domain 163
+t8_heldout_01 exit=0
+=== 10:57:37 t8_heldout8_01 domain 164
+t8_heldout8_01 exit=0
+=== 10:58:43 t8_turn_02 domain 165
+t8_turn_02 exit=0
+=== 10:59:25 t8_around_02 domain 166
+t8_around_02 exit=0
+=== 11:00:14 t8_start2_02 domain 167
+t8_start2_02 exit=0
+=== 11:01:04 t8_heldout_02 domain 168
+t8_heldout_02 exit=0
+=== 11:02:12 t8_heldout8_02 domain 169
+t8_heldout8_02 exit=0
+=== 11:03:19 t8_turn_03 domain 170
+t8_turn_03 exit=0
+=== 11:04:01 t8_around_03 domain 171
+t8_around_03 exit=0
+=== 11:04:51 t8_start2_03 domain 172
+t8_start2_03 exit=1
+=== 11:06:00 t8_heldout_03 domain 173
+t8_heldout_03 exit=0
+=== 11:07:09 t8_heldout8_03 domain 174
+t8_heldout8_03 exit=0
+=== 11:08:17 t8_unmapped_01 domain 175
+t8_unmapped_01 exit=0
+=== 11:09:14 t8_unmapped_02 domain 176
+t8_unmapped_02 exit=0
+=== 11:10:11 t8_unmapped_03 domain 177
+t8_unmapped_03 exit=0
+=== 11:11:07 t8_cm_01 domain 178
+t8_cm_01 exit=0
+=== 11:11:43 t8_cm_02 domain 179
+t8_cm_02 exit=0
+=== 11:12:19 t8_cm_03 domain 180
+t8_cm_03 exit=0
+=== 11:12:56 done

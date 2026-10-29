@@ -1,0 +1,8 @@
+build/rar_sim_bringup/pytest.xml: 156 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_wheel_separation_regression test_default_model_rotation_matches_command_in_both_directions
+  <<< failure message
+    AssertionError: (True, 'sigint', 3, ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalati...'", "[ERROR] [gz-1]: process has died [pid 57536, exit code -9, cmd 'gz sim -r -s -v3 /tmp/rar_world_4hg6t8qf.sdf']."])
+    assert (True and 3 == 0)
+  >>>
+
+Summary: 189 tests, 0 errors, 1 failure, 0 skipped

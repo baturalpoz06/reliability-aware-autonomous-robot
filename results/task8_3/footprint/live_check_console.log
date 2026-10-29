@@ -1,0 +1,61 @@
+pose (-0.55, -0.55, 0.35) err None stop sigint
+  readback {"/local_costmap/local_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/global_costmap/global_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/controller_server": {"FollowPath.CostCritic.consider_footprint": false, "FollowPath.CostCritic.near_collision_cost": 253, "FollowPath.primary_controller": "nav2_mppi_controller::MPPIController", "FollowPath.simulate_ahead_time": 1.0}, "/velocity_smoother": {"max_velocity": [0.15, 0.0, 0.5], "min_velocity": [0.0, 0.0, -0.5], "max_accel": [0.5, 0.0, 1.0], "max_decel": [-0.5, 0.0, -1.0], "velocity_timeout": 0.5}, "/collision_monitor": {"polygons": ["FootprintApproach"], "FootprintApproach.footprint_topic": "/local_costmap/published_footprint", "FootprintApproach.action_type": "approach", "FootprintApproach.time_before_collision": 1.2, "observation_sources": ["scan"]}}
+  fp local {'margin': 0.07110915180700354, 'inscribed': 0.30397527846144473, 'circumscribed': 0.3141421360817084, 'vertices': 16, 'frame': 'odom'} 
+  fp global {'margin': 0.07110914867607748, 'inscribed': 0.3039752785708985, 'circumscribed': 0.3141421626479975, 'vertices': 16, 'frame': 'map'}
+  subs {'/local_costmap/published_footprint': ['behavior_server', 'collision_monitor', 'docking_server', 'rar_scenario_probe'], '/scan': ['amcl', 'collision_monitor', 'global_costmap', 'local_costmap', 'rar_scenario_probe']} box None
+   pillar (-1.1, -1.1)    compl 1.00 observed True eval 616 worst 0.0014834886377620427
+   pillar (-1.1, 0.0)     compl 0.99 observed True eval 721 worst 0.0007900122832382728
+   pillar (-1.1, 1.1)     compl 0.00 observed False eval 328 worst -0.09843971905003901
+   pillar (0.0, -1.1)     compl 0.91 observed True eval 613 worst 0.001261972816836765
+   pillar (0.0, 0.0)      compl 1.00 observed True eval 658 worst 0.0005690675399479816
+   pillar (0.0, 1.1)      compl 0.93 observed True eval 329 worst 0.005364577543218257
+   pillar (1.1, -1.1)     compl 0.87 observed False eval 311 worst 0.023942265302573096
+   pillar (1.1, 0.0)      compl 0.00 observed False eval 320 worst -0.09792541362833185
+   pillar (1.1, 1.1)      compl 0.00 observed False eval 106 worst 0.17925573149566376
+   box                    compl 0.00 observed False eval 376 worst -0.23699894514533182
+pose (-0.53, 0.57, 1.2) err None stop sigint
+  readback {"/local_costmap/local_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/global_costmap/global_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/controller_server": {"FollowPath.CostCritic.consider_footprint": false, "FollowPath.CostCritic.near_collision_cost": 253, "FollowPath.primary_controller": "nav2_mppi_controller::MPPIController", "FollowPath.simulate_ahead_time": 1.0}, "/velocity_smoother": {"max_velocity": [0.15, 0.0, 0.5], "min_velocity": [0.0, 0.0, -0.5], "max_accel": [0.5, 0.0, 1.0], "max_decel": [-0.5, 0.0, -1.0], "velocity_timeout": 0.5}, "/collision_monitor": {"polygons": ["FootprintApproach"], "FootprintApproach.footprint_topic": "/local_costmap/published_footprint", "FootprintApproach.action_type": "approach", "FootprintApproach.time_before_collision": 1.2, "observation_sources": ["scan"]}}
+  fp local {'margin': 0.07110915180700354, 'inscribed': 0.30397527846144473, 'circumscribed': 0.3141421360817084, 'vertices': 16, 'frame': 'odom'} 
+  fp global {'margin': 0.07110913873687104, 'inscribed': 0.3039752694702272, 'circumscribed': 0.31414213851080475, 'vertices': 16, 'frame': 'map'}
+  subs {'/local_costmap/published_footprint': ['behavior_server', 'collision_monitor', 'docking_server', 'rar_scenario_probe'], '/scan': ['amcl', 'collision_monitor', 'global_costmap', 'local_costmap', 'rar_scenario_probe']} box None
+   pillar (-1.1, -1.1)    compl 0.00 observed False eval 272 worst -0.07446326966012395
+   pillar (-1.1, 0.0)     compl 0.91 observed True eval 657 worst 0.0011801957484456616
+   pillar (-1.1, 1.1)     compl 1.00 observed True eval 656 worst 0.0024777182924460295
+   pillar (0.0, -1.1)     compl 0.82 observed False eval 271 worst 0.013233737197582807
+   pillar (0.0, 0.0)      compl 0.98 observed True eval 606 worst 0.0040073574073546114
+   pillar (0.0, 1.1)      compl 1.00 observed True eval 661 worst 0.0010347548631579884
+   pillar (1.1, -1.1)     compl 0.00 observed False eval  56 worst 0.2873694838869916
+   pillar (1.1, 0.0)      compl 0.00 observed False eval 290 worst -0.11123043732010851
+   pillar (1.1, 1.1)      compl 0.85 observed False eval 302 worst 0.018595669806969306
+   box                    compl 0.00 observed False eval 405 worst -0.23699894514533182
+pose (0.57, -0.53, 0.0) err None stop sigint
+  readback {"/local_costmap/local_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/global_costmap/global_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/controller_server": {"FollowPath.CostCritic.consider_footprint": false, "FollowPath.CostCritic.near_collision_cost": 253, "FollowPath.primary_controller": "nav2_mppi_controller::MPPIController", "FollowPath.simulate_ahead_time": 1.0}, "/velocity_smoother": {"max_velocity": [0.15, 0.0, 0.5], "min_velocity": [0.0, 0.0, -0.5], "max_accel": [0.5, 0.0, 1.0], "max_decel": [-0.5, 0.0, -1.0], "velocity_timeout": 0.5}, "/collision_monitor": {"polygons": ["FootprintApproach"], "FootprintApproach.footprint_topic": "/local_costmap/published_footprint", "FootprintApproach.action_type": "approach", "FootprintApproach.time_before_collision": 1.2, "observation_sources": ["scan"]}}
+  fp local {'margin': 0.07110915180700354, 'inscribed': 0.30397527846144473, 'circumscribed': 0.3141421360817084, 'vertices': 16, 'frame': 'odom'} 
+  fp global {'margin': 0.07110914670375817, 'inscribed': 0.30397527760756926, 'circumscribed': 0.3141421524057959, 'vertices': 16, 'frame': 'map'}
+  subs {'/local_costmap/published_footprint': ['behavior_server', 'collision_monitor', 'docking_server', 'rar_scenario_probe'], '/scan': ['amcl', 'collision_monitor', 'global_costmap', 'local_costmap', 'rar_scenario_probe']} box None
+   pillar (-1.1, -1.1)    compl 0.00 observed False eval 350 worst -0.10857102542776986
+   pillar (-1.1, 0.0)     compl 0.00 observed False eval 341 worst -0.11584538280336194
+   pillar (-1.1, 1.1)     compl 0.00 observed False eval 152 worst -0.10314113770552527
+   pillar (0.0, -1.1)     compl 1.00 observed True eval 716 worst 0.0014345411648788997
+   pillar (0.0, 0.0)      compl 1.00 observed True eval 657 worst 0.0010444396182030524
+   pillar (0.0, 1.1)      compl 0.77 observed False eval 339 worst 0.015099490181939124
+   pillar (1.1, -1.1)     compl 1.00 observed True eval 640 worst 0.0009022678526869055
+   pillar (1.1, 0.0)      compl 1.00 observed True eval 673 worst 0.0009079228199519451
+   pillar (1.1, 1.1)      compl 0.72 observed False eval 332 worst 0.004700414164962252
+   box                    compl 0.00 observed False eval   0 worst None
+pose (-1.85, -0.45, 1.5707963267948966) err None stop sigint
+  readback {"/local_costmap/local_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/global_costmap/global_costmap": {"robot_radius": 0.3, "footprint_padding": 0.009999999776482582, "inflation_layer.inflation_radius": 0.7, "inflation_layer.cost_scaling_factor": 3.0, "resolution": 0.05}, "/controller_server": {"FollowPath.CostCritic.consider_footprint": false, "FollowPath.CostCritic.near_collision_cost": 253, "FollowPath.primary_controller": "nav2_mppi_controller::MPPIController", "FollowPath.simulate_ahead_time": 1.0}, "/velocity_smoother": {"max_velocity": [0.15, 0.0, 0.5], "min_velocity": [0.0, 0.0, -0.5], "max_accel": [0.5, 0.0, 1.0], "max_decel": [-0.5, 0.0, -1.0], "velocity_timeout": 0.5}, "/collision_monitor": {"polygons": ["FootprintApproach"], "FootprintApproach.footprint_topic": "/local_costmap/published_footprint", "FootprintApproach.action_type": "approach", "FootprintApproach.time_before_collision": 1.2, "observation_sources": ["scan"]}}
+  fp local {'margin': 0.07110915180700354, 'inscribed': 0.30397527846144473, 'circumscribed': 0.3141421360817084, 'vertices': 16, 'frame': 'odom'} 
+  fp global {'margin': 0.07110914375758098, 'inscribed': 0.3039752692704013, 'circumscribed': 0.31414219286669387, 'vertices': 16, 'frame': 'map'}
+  subs {'/local_costmap/published_footprint': ['behavior_server', 'collision_monitor', 'docking_server', 'rar_scenario_probe'], '/scan': ['amcl', 'collision_monitor', 'global_costmap', 'local_costmap', 'rar_scenario_probe']} box {'spawn_ok': True, 'in_scene': True}
+   pillar (-1.1, -1.1)    compl 0.97 observed True eval 610 worst 0.003180670166482713
+   pillar (-1.1, 0.0)     compl 1.00 observed True eval 531 worst 0.0031175700626734915
+   pillar (-1.1, 1.1)     compl 0.87 observed False eval 347 worst 0.01301138198296492
+   pillar (0.0, -1.1)     compl 0.00 observed False eval 241 worst 0.013004978658060384
+   pillar (0.0, 0.0)      compl 0.00 observed False eval 244 worst 0.01299812133780942
+   pillar (0.0, 1.1)      compl 0.00 observed False eval 109 worst 0.012991815260360307
+   pillar (1.1, -1.1)     compl 0.00 observed False eval   0 worst None
+   pillar (1.1, 0.0)      compl 0.00 observed False eval   0 worst None
+   pillar (1.1, 1.1)      compl 0.00 observed False eval   0 worst None
+   box                    compl 1.00 observed True eval 425 worst 0.012485734371640134
+exit=0

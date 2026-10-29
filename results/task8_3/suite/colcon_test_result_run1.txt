@@ -1,0 +1,9 @@
+build/rar_sim_bringup/pytest.xml: 158 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_baseline_regression test_startup_repeatability[0]
+  <<< failure message
+    assert [('shutdown_c...GKILL'"]}, 0)] == []
+      Left contains 2 more items, first extra item: ('shutdown_clean', {'group_alive': False, 'leftover_processes': 0, 'stop_result': 'sigterm', 'stray_world_files': []}, 'sigint, no leftovers')
+      Use -v to get more diff
+  >>>
+
+Summary: 191 tests, 0 errors, 1 failure, 0 skipped

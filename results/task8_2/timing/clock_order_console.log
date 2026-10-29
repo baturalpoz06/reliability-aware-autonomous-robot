@@ -1,0 +1,7 @@
+normal err None stop sigint stalls 0 n_clock 4000 clock inversions 0
+   odom {'n': 333, 'legacy_lag_min': 0.0, 'legacy_lag_max': 0.0, 'legacy_n_ahead_gt_step': 0, 'rx_order_lag_min': 0.0, 'rx_order_lag_max': 0.0, 'rx_order_n_ahead_gt_step': 0, 'n_rx_matched': 333}
+   imu {'n': 2400, 'legacy_lag_min': 0.0, 'legacy_lag_max': 0.0030000000000001137, 'legacy_n_ahead_gt_step': 0, 'rx_order_lag_min': 0.0, 'rx_order_lag_max': 0.0, 'rx_order_n_ahead_gt_step': 0, 'n_rx_matched': 2400}
+stall err None stop sigint stalls 32 n_clock 4000 clock inversions 0
+   odom {'n': 333, 'legacy_lag_min': -0.05699999999999994, 'legacy_lag_max': 0.0, 'legacy_n_ahead_gt_step': 41, 'rx_order_lag_min': 0.0, 'rx_order_lag_max': 0.0, 'rx_order_n_ahead_gt_step': 0, 'n_rx_matched': 333}
+   imu {'n': 2400, 'legacy_lag_min': -0.027000000000001023, 'legacy_lag_max': 0.0030000000000001137, 'legacy_n_ahead_gt_step': 269, 'rx_order_lag_min': 0.0, 'rx_order_lag_max': 0.0, 'rx_order_n_ahead_gt_step': 0, 'n_rx_matched': 2400}
+exit=0

@@ -1,0 +1,4 @@
+[Mon Oct 19 10:44:21 2026] opennav_docking[28957]: segfault at 74414b4da170 ip 000074414d2a06f8 sp 00007ffe19a38300 error 6 in libc.so.6[74414d228000+189000] likely on CPU 10 (core 5, socket 0)
+[Mon Oct 19 10:44:21 2026] opennav_docking: opennav_docking: potentially unexpected fatal signal 11.
+[Mon Oct 19 10:44:21 2026] CPU: 10 PID: 28957 Comm: opennav_docking Not tainted 6.6.87.2-microsoft-standard-WSL2 #1
+[Mon Oct 19 10:44:21 2026] WSL (29561 - CaptureCrash): Capturing crash for pid: 28536, executable: !opt!ros!jazzy!lib!opennav_docking!opennav_docking, signal: 11, port: 50005

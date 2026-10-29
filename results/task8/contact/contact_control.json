@@ -1,0 +1,153 @@
+{
+  "cases": [
+    {
+      "case": "head_on",
+      "start": [
+        -1.6,
+        0.0,
+        0.0
+      ],
+      "launch": [
+        "ros2",
+        "launch",
+        "rar_sim_bringup",
+        "sim_headless.launch.py",
+        "x_pose:=-1.6",
+        "y_pose:=0.0",
+        "yaw:=0.0"
+      ],
+      "error": null,
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "29247613f1ea419c3c6435e57aac2ce5c7c4fb0ca45955a5788e5c3f76cc3eaf",
+        "src_files": 53,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      },
+      "t_drive": [
+        1.059,
+        7.074
+      ],
+      "pillar_clearance": -0.0005344749253081427,
+      "max_tilt": 0.005692727559879379,
+      "rest_tilt": 0.005692009217439702,
+      "odom_drift": [
+        0.3233859168943431,
+        0.021395528656522785
+      ],
+      "gt_disp": 0.2779791012556393,
+      "gt_yaw_change": 0.0017669711201209943,
+      "odom_disp": 0.6015000000631298,
+      "gt_final": [
+        -1.3224811057144097,
+        3.610872075657145e-06,
+        0.0017607403963750315
+      ],
+      "stop_result": "sigint",
+      "leftover_processes": [],
+      "t6_exceeded": true
+    },
+    {
+      "case": "glancing",
+      "start": [
+        -1.6,
+        0.2,
+        0.0
+      ],
+      "launch": [
+        "ros2",
+        "launch",
+        "rar_sim_bringup",
+        "sim_headless.launch.py",
+        "x_pose:=-1.6",
+        "y_pose:=0.2",
+        "yaw:=0.0"
+      ],
+      "error": null,
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "29247613f1ea419c3c6435e57aac2ce5c7c4fb0ca45955a5788e5c3f76cc3eaf",
+        "src_files": 53,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      },
+      "t_drive": [
+        1.137,
+        7.152
+      ],
+      "pillar_clearance": -9.349954539428218e-05,
+      "max_tilt": 0.005695214024016955,
+      "rest_tilt": 0.00569210878864812,
+      "odom_drift": [
+        0.10363555331957691,
+        0.011011336506445606
+      ],
+      "gt_disp": 0.6067618533360748,
+      "gt_yaw_change": -0.011106160391072761,
+      "odom_disp": 0.6016863310634768,
+      "gt_final": [
+        -1.0024221460874811,
+        0.3023625641507048,
+        -0.01111239119588204
+      ],
+      "stop_result": "sigint",
+      "leftover_processes": [],
+      "t6_exceeded": true
+    },
+    {
+      "case": "no_contact",
+      "start": [
+        -1.6,
+        -0.55,
+        0.0
+      ],
+      "launch": [
+        "ros2",
+        "launch",
+        "rar_sim_bringup",
+        "sim_headless.launch.py",
+        "x_pose:=-1.6",
+        "y_pose:=-0.55",
+        "yaw:=0.0"
+      ],
+      "error": null,
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "29247613f1ea419c3c6435e57aac2ce5c7c4fb0ca45955a5788e5c3f76cc3eaf",
+        "src_files": 53,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      },
+      "t_drive": [
+        1.218,
+        7.236
+      ],
+      "pillar_clearance": 0.24699888377220905,
+      "max_tilt": 0.005692474140088261,
+      "rest_tilt": 0.005692183860586076,
+      "odom_drift": [
+        0.0005910110276542577,
+        2.7072090190262554e-09
+      ],
+      "gt_disp": 0.6020999969338617,
+      "gt_yaw_change": 1.1743528087108614e-10,
+      "odom_disp": 0.6021000001779334,
+      "gt_final": [
+        -0.9984142111015114,
+        -0.5500011422564669,
+        -6.230849561996128e-06
+      ],
+      "stop_result": "sigint",
+      "leftover_processes": [],
+      "t6_exceeded": false
+    }
+  ],
+  "verdict": {
+    "sensitive": true,
+    "per_case_t6_exceeded": {
+      "head_on": true,
+      "glancing": true,
+      "no_contact": false
+    }
+  }
+}

@@ -164,9 +164,12 @@ def _c(name, ok, value, limit):
     return _check(name, ok, value, limit)
 
 
-def stamp_lag_ok(stream, lag_max_limit):
-    """Max lag within the limit and no stamp more than one physics step ahead of /clock (exploratory, see TOL4)."""
-    return stream['lag_max'] <= lag_max_limit and stream['lag_min'] >= -TOL4['lag_min_step_s']
+def stamp_lag_ok(stream, lag_max_limit, received_order=False):
+    """Max lag within the limit and no stamp more than one physics step ahead of /clock (exploratory, see TOL4).
+    received_order: use the Task 8.2 reference (the /clock value current at the message's DDS reception) instead of the
+    clock value the probe had last processed."""
+    lo, hi = (stream['rx_lag_min'], stream['rx_lag_max']) if received_order else (stream['lag_min'], stream['lag_max'])
+    return lo is not None and hi <= lag_max_limit and lo >= -TOL4['lag_min_step_s']
 
 
 def evaluate_startup(m):
@@ -180,8 +183,16 @@ def evaluate_startup(m):
         c.append(_c('%s_rate' % k, abs(s['sim_rate'] - nominal) <= t['rate_rel'] * nominal, s['sim_rate'], nominal))
         c.append(_c('%s_stamps_increasing' % k, s['non_increasing'] == 0, s['non_increasing'], 0))
         c.append(_c('%s_max_gap' % k, s['max_gap'] <= t['max_gap_s'][k], s['max_gap'], t['max_gap_s'][k]))
-        c.append(_c('%s_stamp_lag' % k, stamp_lag_ok(s, t['lag_s_max'][k]), [s['lag_min'], s['lag_max']],
-                    t['lag_s_max'][k]))
+        if 'rx_lag_min' in s:
+            # Task 8.2 (results/task8_2/PREREGISTRATION.md §4, H1 supported): the gate uses the received-order clock;
+            # the processed-clock metric is kept as an informational probe-scheduling diagnostic.
+            c.append(_c('%s_stamp_lag' % k, stamp_lag_ok(s, t['lag_s_max'][k], received_order=True),
+                        [s['rx_lag_min'], s['rx_lag_max']], t['lag_s_max'][k]))
+            c.append(_check('%s_stamp_lag_processed_clock' % k, stamp_lag_ok(s, t['lag_s_max'][k]),
+                            [s['lag_min'], s['lag_max']], t['lag_s_max'][k], info=True))
+        else:
+            c.append(_c('%s_stamp_lag' % k, stamp_lag_ok(s, t['lag_s_max'][k]), [s['lag_min'], s['lag_max']],
+                        t['lag_s_max'][k]))
         c.append(_check('%s_stamp_not_ahead_of_clock_strict' % k, s['lag_min'] >= -1e-6, s['lag_min'], -1e-6,
                         info=True))
         if k == 'scan':

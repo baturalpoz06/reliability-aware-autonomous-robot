@@ -1,0 +1,15 @@
+=== 14:08:26 t81_pc_rotate_P
+t81_pc_rotate_P exit=0
+=== 14:09:05 t81_nc_immobile_P
+t81_nc_immobile_P exit=1
+=== 14:12:51 t81_nc_transblock_P
+t81_nc_transblock_P exit=1
+=== 14:16:33 t81_nc_transblock_R
+t81_nc_transblock_R exit=1
+=== 14:18:36 t81_nc_immobile_R
+t81_nc_immobile_R exit=1
+=== 14:20:40 t81_pc_rotate_R
+t81_pc_rotate_R exit=0
+=== 14:21:16 t81_pc_unmapped_R
+t81_pc_unmapped_R exit=0
+=== 14:22:16 done

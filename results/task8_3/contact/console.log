@@ -1,0 +1,5 @@
+front err None start clr 0.0800 min clr -0.0007326284004990635 onset s 0.9240000000000002 clr at onset -0.0006973191914269317 yaw at onset 9.667727928366412e-05 predicted None stop sigint G4 True
+rear err None start clr 0.0800 min clr -0.00011256722071736891 onset s 0.9059999999999999 clr at onset 0.0002553347432714126 yaw at onset -8.030828473377245e-05 predicted None stop sigint G4 True
+rotate_corner err None start clr 0.0470 min clr -6.283490511821421e-05 onset s 2.367 clr at onset 3.4942489295225476e-05 yaw at onset -0.6857550648484242 predicted 0.634 stop sigint G4 True
+box_face_rotate err None start clr 0.1420 min clr 0.00017600502631122394 onset s 4.293 clr at onset 0.05898999398541013 yaw at onset -1.029149790323636 predicted 2.115 stop sigint G4 False
+box_corner_rotate err None start clr 0.1420 min clr 0.0 onset s 4.383 clr at onset 0.059034648558224836 yaw at onset -1.0309497905972638 predicted 2.46 stop sigint G4 False

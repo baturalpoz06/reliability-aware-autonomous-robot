@@ -1,0 +1,35 @@
+PASS S1        lifecycle_all_active                     {'map_server': 'active', 'amcl': 'active', 'controller_server': 'active', 'smoother_server': 'active', 'planner_server': 'active', 'route_server': 'active', 'behavior_server': 'active', 'bt_navigator': 'active', 'waypoint_follower': 'active', 'velocity_smoother': 'active', 'collision_monitor': 'active', 'docking_server': 'active'}
+PASS S2        navigate_to_pose_available               True
+PASS S3        map_matches_file                         {'width': 384, 'height': 384, 'resolution': 0.05000000074505806, 'origin': [-10.0, -10.0], 'data_matches_file': True}
+PASS* S4_prereg scan_matches_map_at_gt_pose              {'n': 360, 'median': 0.0371820092201236, 'p90': 1.1134619712829628, 'frac_within': 0.8611111111111112}
+PASS S4        scan_matches_map_amendment1              {'median_abs': 0.0371820092201236, 'frac_within': 0.8611111111111112, 'median_signed': 0.03569149971008767}
+PASS S5        initial_amcl_vs_gt                       [0.0005142096039926033, 6.2309666948312525e-06]
+PASS S6        tf_lookups_unique_parents_odom_rate      {'lookups': {'map->base_footprint': 1, 'odom->base_footprint': 1, 'base_link->base_scan': 1}, 'multi_parent': [], 'odom_rate': 27.49450109978005}
+FAIL* S7_prereg tf_stamps_vs_probe_clock                 {'odom_lag': 0.0030000000000001137, 'map_odom_minus_clock': 1.4110000000000005}
+PASS S7        tf_stamps_vs_source_amendment1           {'map_odom=scan+1s': [49, 49], 'odom_tf_in_odom': [275, 275], 'map_base_scan_at_scan_stamp': 1, 'odom_lag': 0.0030000000000001137}
+PASS S8        single_cmd_vel_owner                     {'publishers': ['collision_monitor'], 'types': ['geometry_msgs/msg/Twist'], 'subscribers': ['ros_gz_bridge']}
+PASS S9        scan_qos_compatible                      {'publisher': ['RELIABLE'], 'subscribers': ['BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT'], 'subscriber_nodes': ['collision_monitor', 'amcl', 'local_costmap', 'global_costmap']}
+PASS S10       no_message_filter_drops                  {'active_marker_found': True, 'count': 0, 'first': []}
+PASS S11       rtf                                      1.0488321225216668
+PASS S12       at_rest                                  [0.0, 0]
+PASS T1        nav2_result_succeeded                    SUCCEEDED
+PASS T2        gt_final_position_error                  0.039520041069007264
+PASS T3        gt_final_heading_error                   -0.11068743597056496
+PASS* T2i       gt_final_within_checker_tolerance        [0.039520041069007264, -0.11068743597056496]
+PASS T4        footprint_pillar_clearance               0.14631477644545102
+PASS T5        footprint_map_clearance                  0.13023323443044038
+PASS T6        no_contact_indicators                    {'max_tilt': 0.005692476585409166, 'odom_drift': (0.029606620447184623, 0.0030006399354902905)}
+PASS T7        time_to_goal                             38.256
+PASS T8        motion_ceases_after_result               [0.31800000000000495, True, 0]
+PASS T9        localization_error                       {'amcl_time_matched': (0.057518060539220046, -0.004135171864895425), 'tf_estimate_vs_gt': (0.05811656713494823, -0.0055855361630920974)}
+FAIL T10       no_recoveries                            3
+PASS T11       cmd_within_bounds                        [0.14241895079612732, 0.5]
+PASS T12       plan_and_feedback                        [38, 3824]
+PASS T13       rtf_during_goal                          0.999819965160953
+PASS N1        Nav2 commands reached the DiffDrive input through the watchdog 750
+FAIL N2        no watchdog timeout while the goal is active 1
+PASS N3        drive input zero after the result, no later non-zero [[57.381, 0.0, 0.0, 'repeat'], 0]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=goal stop=sigint shutdown_ok=True error=None
+-> results/task7/dev/t7dev_start2_02.json
+[ros2run]: Process exited with failure 1

@@ -1,0 +1,7 @@
+usage: rar_nav2_experiment [-h] [--mode {goal,crash,scenario,cm}]
+                           [--scenario {around,heldout,heldout8,pillar_rot_40,pillar_rot_42,pillar_rot_45,rotate,start2,turn,unmapped}]
+                           --run-id RUN_ID [--domain-id DOMAIN_ID] [--out OUT]
+                           [--prereg PREREG] [--params-file PARAMS_FILE]
+                           [--cm-speed CM_SPEED] [--goal-timeout GOAL_TIMEOUT]
+rar_nav2_experiment: error: ROS domain ID must be within 0-232
+[ros2run]: Process exited with failure 2

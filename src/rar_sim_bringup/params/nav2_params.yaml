@@ -53,6 +53,7 @@ bt_navigator:
     default_server_timeout: 20
     wait_for_service_timeout: 1000
     action_server_result_timeout: 900.0
+    default_nav_to_pose_bt_xml: "$(find-pkg-share rar_sim_bringup)/behavior_trees/navigate_to_pose_w_replanning_and_recovery_timeout.xml"  # RAR: upstream default tree inside a 90 s Timeout (Task 8.1)
     navigators: ["navigate_to_pose", "navigate_through_poses"]
     navigate_to_pose:
       plugin: "nav2_bt_navigator::NavigateToPoseNavigator"
@@ -86,8 +87,9 @@ controller_server:
 
     # Progress checker parameters
     progress_checker:
-      plugin: "nav2_controller::SimpleProgressChecker"
+      plugin: "nav2_controller::PoseProgressChecker"  # RAR: upstream Simple (translation only); Task 8 comparison
       required_movement_radius: 0.5
+      required_movement_angle: 0.5  # RAR: upstream default; rotation in place counts as progress (Task 8)
       movement_time_allowance: 10.0
     # Goal checker parameters
     #precise_goal_checker:
@@ -98,11 +100,21 @@ controller_server:
     general_goal_checker:
       stateful: True
       plugin: "nav2_controller::SimpleGoalChecker"
-      xy_goal_tolerance: 0.25
-      yaw_goal_tolerance: 0.25
+      xy_goal_tolerance: 0.10  # RAR: upstream 0.25; Task 6 SUCCEEDED 0.22 m short (results/task7/PREREGISTRATION.md)
+      yaw_goal_tolerance: 0.15  # RAR: upstream 0.25 rad
     FollowPath:
-      plugin: "nav2_mppi_controller::MPPIController"
-      time_steps: 56
+      plugin: "nav2_rotation_shim_controller::RotationShimController"  # RAR: upstream MPPI directly (Task 7 Amendment 1)
+      primary_controller: "nav2_mppi_controller::MPPIController"  # RAR: MPPI parameters below are unchanged
+      angular_dist_threshold: 0.785  # RAR: rotate in place first if the path heading differs by > 45 deg
+      angular_disengage_threshold: 0.3925  # RAR: hand over to MPPI within 22.5 deg
+      forward_sampling_distance: 0.5  # RAR: path heading sampled 0.5 m ahead
+      rotate_to_heading_angular_vel: 0.5  # RAR: = wz_max and the smoother bound
+      max_angular_accel: 1.0  # RAR: = az_max and the smoother bound
+      simulate_ahead_time: 1.0  # RAR: collision check of the in-place rotation
+      rotate_to_goal_heading: true  # RAR: final heading by in-place rotation once xy is within tolerance
+      rotate_to_heading_once: false  # RAR: re-check the heading on every new plan
+      closed_loop: true  # RAR: acceleration limit from the measured odometry velocity
+      time_steps: 112  # RAR: upstream 56; 5.6 s horizon contains a 90 deg turn at wz_max 0.5 (Task 7 Amendment 2)
       model_dt: 0.05
       batch_size: 2000
       ax_max: 0.5  # RAR: upstream 3.0
@@ -202,7 +214,7 @@ local_costmap:
       width: 3
       height: 3
       resolution: 0.05
-      robot_radius: 0.22
+      robot_radius: 0.30  # RAR: upstream 0.22; collision geometry reaches 0.237 m; user-selected 0.30 (Task 8.3; 0.25 Task 8, 0.27 Task 8.2)
       plugins: ["voxel_layer", "inflation_layer"]
       inflation_layer:
         plugin: "nav2_costmap_2d::InflationLayer"
@@ -240,7 +252,7 @@ global_costmap:
       publish_frequency: 1.0
       global_frame: map
       robot_base_frame: base_link
-      robot_radius: 0.22
+      robot_radius: 0.30  # RAR: upstream 0.22; collision geometry reaches 0.237 m; user-selected 0.30 (Task 8.3; 0.25 Task 8, 0.27 Task 8.2)
       resolution: 0.05
       track_unknown_space: true
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]

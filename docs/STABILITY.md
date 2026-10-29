@@ -255,6 +255,13 @@ is wrong, in both directions.
 
 ## 6. Remaining limitations and risks
 
+- (Added in Task 8 review.) `repro/s62_start_06` also contains an unlisted `waypoint_follower` exit with SIGSEGV (−11)
+  at shutdown (`launch_s62_start_06.log:537`, `unexpected_exits` in its JSON), although §5.1 counts that series as
+  clean. Task 8 saw the same kind of exit in `opennav_docking` (`results/task8/comparison/t8c_S_start2_02`; the kernel
+  log shows a write fault in libc, `results/task8/dmesg_segfault_t8c_S_start2_02.txt`). There is no backtrace. One
+  hypothesis is a bond teardown race made likelier by the double SIGINT (process-group SIGINT plus launch's
+  forwarded SIGINT).
+
 - **Rare shutdown failures that the suite does not cover.** In the 20-run focused series, 2 launches did not shut down
   cleanly: the second gz hang mode, and the lingering `ros2 launch` process. At about 5 % each per launch, and with
   about 15 launches per suite, a future suite can still fail. Three green suites do not show these are gone.

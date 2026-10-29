@@ -1,0 +1,10 @@
+build/rar_sim_bringup/pytest.xml: 144 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_baseline_regression test_startup_repeatability[2]
+  <<< failure message
+    AssertionError: assert [('odom_stamp..., 0.0], 0.01)] == []
+      Left contains 2 more items, first extra item: ('odom_stamp_lag', [-0.02400000000000002, 0.0], 0.01)
+      Use -v to get more diff
+  >>>
+
+Summary: 177 tests, 0 errors, 1 failure, 0 skipped
+test-result exit=1

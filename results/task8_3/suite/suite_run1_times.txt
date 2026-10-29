@@ -1,0 +1,4 @@
+start 2026-10-20T15:23:32+03:00 load 2.52 3.67 3.53 2/726 94297
+colcon test exit=0
+colcon test-result exit=1
+end 2026-10-20T15:35:04+03:00 load 1.19 2.02 2.66 3/734 104397

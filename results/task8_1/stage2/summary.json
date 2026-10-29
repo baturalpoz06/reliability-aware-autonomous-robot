@@ -1,0 +1,800 @@
+[
+ {
+  "run_id": "t81_nc_immobile_P",
+  "scenario": "turn",
+  "mode": "scenario",
+  "config": "P_immobile",
+  "status": "ABORTED",
+  "time_to_result": 188.823,
+  "wall_to_result": 188.82902008899873,
+  "harness_timeout": 240.0,
+  "timed_out_by_harness": false,
+  "recoveries": 21,
+  "progress_failures_sim": [
+   10.104,
+   20.187,
+   31.173,
+   41.385,
+   66.564,
+   76.776,
+   87.174,
+   97.365,
+   122.454,
+   132.576,
+   143.175,
+   153.381,
+   178.719,
+   188.793
+  ],
+  "behaviors_run": [
+   "spin",
+   "wait",
+   "backup",
+   "spin",
+   "wait",
+   "backup",
+   "spin",
+   "wait",
+   "Nav2"
+  ],
+  "bt_failure_lines": [
+   "[bt_navigator-13] [ERROR] [1792408354.788715019] [bt_navigator]: Goal failed"
+  ],
+  "motion": {
+   "path_length": 0.0,
+   "net_displacement": 0.0,
+   "yaw_travel": 0.0,
+   "rotating_in_place_s": 0.0,
+   "translating_s": 0.0,
+   "still_s": 188.81099999999998
+  },
+  "final_gt_vs_goal": [
+   1.0000002568441062,
+   -1.5708025577616143
+  ],
+  "gt_path_length": 0.0,
+  "post_settle": 0.0,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 1,
+  "wd_max_gap": 0.0810000000000013,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T3",
+   "T7",
+   "T10",
+   "N1",
+   "N2"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.0,
+   7.849454322205601e-18
+  ],
+  "loc": [
+   0.0005142096012295789,
+   6.230966718608644e-06
+  ],
+  "amcl": [
+   0.00017911041580594245,
+   2.58824437463342e-06
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.009000000000000008,
+   "amcl_age_at_eval_s": 207.859,
+   "amcl_receipt_lag_s": [
+    0.03900000000000001,
+    0.03900000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.20700000000000074,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 231
+  },
+  "replay": {
+   "simple": [
+    10.046999999999999,
+    20.076,
+    30.104999999999997,
+    40.131,
+    50.157000000000004,
+    60.186,
+    70.212,
+    80.241,
+    90.26700000000001,
+    100.293,
+    110.319,
+    120.345,
+    130.371,
+    140.397,
+    150.42000000000002,
+    160.446,
+    170.472,
+    180.49800000000002
+   ],
+   "pose_0.5rad": [
+    10.046999999999999,
+    20.076,
+    30.104999999999997,
+    40.131,
+    50.157000000000004,
+    60.186,
+    70.212,
+    80.241,
+    90.26700000000001,
+    100.293,
+    110.319,
+    120.345,
+    130.371,
+    140.397,
+    150.42000000000002,
+    160.446,
+    170.472,
+    180.49800000000002
+   ]
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "ed84ee2d9990",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_nc_immobile_R",
+  "scenario": "turn",
+  "mode": "scenario",
+  "config": "R_immobile",
+  "status": "ABORTED",
+  "time_to_result": 90.051,
+  "wall_to_result": 90.05321479100166,
+  "harness_timeout": 240.0,
+  "timed_out_by_harness": false,
+  "recoveries": 11,
+  "progress_failures_sim": [
+   10.074,
+   20.154,
+   31.095,
+   41.166,
+   66.396,
+   76.548,
+   87.144
+  ],
+  "behaviors_run": [
+   "spin",
+   "wait",
+   "backup",
+   "Nav2"
+  ],
+  "bt_failure_lines": [
+   "[bt_navigator-13] [ERROR] [1792408827.167947694] [bt_navigator]: Goal failed"
+  ],
+  "motion": {
+   "path_length": 0.0,
+   "net_displacement": 0.0,
+   "yaw_travel": 0.0,
+   "rotating_in_place_s": 0.0,
+   "translating_s": 0.0,
+   "still_s": 90.039
+  },
+  "final_gt_vs_goal": [
+   1.0000002568441062,
+   -1.5708025577616143
+  ],
+  "gt_path_length": 0.0,
+  "post_settle": 0.0,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 1,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T3",
+   "T7",
+   "T10",
+   "N1",
+   "N2"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.0,
+   3.782849142437705e-18
+  ],
+  "loc": [
+   0.0005142096012295789,
+   6.2309667186127105e-06
+  ],
+  "amcl": [
+   0.00017911041580594245,
+   2.58824437463342e-06
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.009000000000000008,
+   "amcl_age_at_eval_s": 109.105,
+   "amcl_receipt_lag_s": [
+    0.048000000000000015,
+    0.048000000000000015
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.18900000000000006,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 121
+  },
+  "replay": {
+   "simple": [
+    10.046999999999999,
+    20.076,
+    30.101999999999997,
+    40.128,
+    50.154,
+    60.18,
+    70.206,
+    80.232
+   ],
+   "pose_0.5rad": [
+    10.046999999999999,
+    20.076,
+    30.101999999999997,
+    40.128,
+    50.154,
+    60.18,
+    70.206,
+    80.232
+   ]
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.59
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "f8c1be49e59d",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_nc_transblock_P",
+  "scenario": "turn",
+  "mode": "scenario",
+  "config": "P_transblock",
+  "status": "ABORTED",
+  "time_to_result": 184.875,
+  "wall_to_result": 184.93455149599868,
+  "harness_timeout": 240.0,
+  "timed_out_by_harness": false,
+  "recoveries": 16,
+  "progress_failures_sim": [
+   13.935,
+   24.102,
+   35.091,
+   45.306,
+   64.512,
+   74.718,
+   89.772,
+   99.888,
+   120.129,
+   130.305,
+   149.619,
+   159.702,
+   174.786,
+   184.83
+  ],
+  "behaviors_run": [
+   "spin",
+   "wait",
+   "backup",
+   "spin",
+   "wait",
+   "Nav2"
+  ],
+  "bt_failure_lines": [
+   "[bt_navigator-13] [ERROR] [1792408576.807715793] [bt_navigator]: Goal failed"
+  ],
+  "motion": {
+   "path_length": 0.12478061169551251,
+   "net_displacement": 0.025471307461433352,
+   "yaw_travel": 11.058266082764037,
+   "rotating_in_place_s": 24.82199999999999,
+   "translating_s": 0.0,
+   "still_s": 160.04399999999998
+  },
+  "final_gt_vs_goal": [
+   0.9914861118291488,
+   -0.06869588838628982
+  ],
+  "gt_path_length": 0.12479887806355261,
+  "post_settle": 0.0,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 4,
+  "wd_max_gap": 8.210999999999999,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T7",
+   "T10",
+   "N2"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.02609419890241422,
+   0.003000565246313417
+  ],
+  "loc": [
+   0.08264550195168377,
+   0.023379872292763837
+  ],
+  "amcl": [
+   0.08191349085141712,
+   0.022304092763160366
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.006000000000000227,
+   "amcl_age_at_eval_s": 48.697,
+   "amcl_receipt_lag_s": [
+    0.021000000000000796,
+    0.03900000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.2400000000000002,
+    0.0,
+    0.0030000000000143245
+   ],
+   "n_gt_timing_samples": 226
+  },
+  "replay": {
+   "simple": [
+    10.041000000000002,
+    20.07,
+    30.095999999999997,
+    40.128,
+    50.154,
+    60.18,
+    70.206,
+    80.232,
+    90.25800000000001,
+    100.284,
+    110.31,
+    120.336,
+    130.362,
+    140.388,
+    150.414,
+    160.43699999999998,
+    170.46599999999998,
+    180.492
+   ],
+   "pose_0.5rad": [
+    13.785000000000002,
+    23.814,
+    33.842999999999996,
+    43.872,
+    64.842,
+    74.86800000000001,
+    84.894,
+    94.92,
+    104.94600000000001,
+    114.972,
+    124.998,
+    149.892,
+    159.915,
+    169.944,
+    179.97
+   ]
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "80390bbc92d9",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_nc_transblock_R",
+  "scenario": "turn",
+  "mode": "scenario",
+  "config": "R_transblock",
+  "status": "ABORTED",
+  "time_to_result": 90.03899999999999,
+  "wall_to_result": 90.04079318100048,
+  "harness_timeout": 240.0,
+  "timed_out_by_harness": false,
+  "recoveries": 8,
+  "progress_failures_sim": [
+   13.914,
+   24.183,
+   35.109,
+   45.18,
+   64.284,
+   74.382,
+   89.457
+  ],
+  "behaviors_run": [
+   "spin",
+   "wait",
+   "Nav2"
+  ],
+  "bt_failure_lines": [
+   "[bt_navigator-13] [ERROR] [1792408704.123147394] [bt_navigator]: Goal failed"
+  ],
+  "motion": {
+   "path_length": 0.07390224421422084,
+   "net_displacement": 0.015273724889019862,
+   "yaw_travel": 6.599544794262217,
+   "rotating_in_place_s": 15.83999999999999,
+   "translating_s": 0.0,
+   "still_s": 74.18100000000001
+  },
+  "final_gt_vs_goal": [
+   0.9978745752272647,
+   -0.029301662189047173
+  ],
+  "gt_path_length": 0.07399059983229674,
+  "post_settle": 0.0,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 2,
+  "wd_max_gap": 4.709999999999994,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T7",
+   "T10",
+   "N2"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.015662264169110738,
+   0.003000567005874747
+  ],
+  "loc": [
+   0.04045417933010075,
+   -0.0006455347676248557
+  ],
+  "amcl": [
+   0.04013129249610668,
+   -0.0010527884501014828
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.0030000000000001137,
+   "amcl_age_at_eval_s": 39.03999999999999,
+   "amcl_receipt_lag_s": [
+    0.021000000000000796,
+    0.048000000000000015
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.24300000000000033,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 121
+  },
+  "replay": {
+   "simple": [
+    10.047,
+    20.073,
+    30.101999999999997,
+    40.128,
+    50.154,
+    60.18,
+    70.20599999999999,
+    80.232
+   ],
+   "pose_0.5rad": [
+    13.809000000000001,
+    23.838,
+    33.864,
+    43.89,
+    64.536,
+    74.56200000000001,
+    84.588
+   ]
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "770ae44746a8",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_pc_rotate_P",
+  "scenario": "rotate",
+  "mode": "scenario",
+  "config": "P",
+  "status": "SUCCEEDED",
+  "time_to_result": 6.4890000000000025,
+  "wall_to_result": 6.491158181999708,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 0.028017274671071707,
+   "net_displacement": 0.014493076813604507,
+   "yaw_travel": 2.915875863278462,
+   "rotating_in_place_s": 6.138000000000002,
+   "translating_s": 0.0,
+   "still_s": 0.32399999999999984
+  },
+  "final_gt_vs_goal": [
+   0.011117826961791647,
+   0.025448193815322373
+  ],
+  "gt_path_length": 0.031748882202122956,
+  "post_settle": 0.4889999999999972,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.014495992379769906,
+   0.0015005679260917592
+  ],
+  "loc": [
+   0.016881632827985108,
+   -0.0066231932251428205
+  ],
+  "amcl": [
+   0.015061862987878379,
+   -0.004525283419189119
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.005999999999996675,
+   "amcl_age_at_eval_s": 3.9010000000000034,
+   "amcl_receipt_lag_s": [
+    0.02400000000000091,
+    0.03900000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.23399999999999999,
+    0.0,
+    0.023999999999999133
+   ],
+   "n_gt_timing_samples": 28
+  },
+  "replay": {
+   "simple": [],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.74
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "bc84633bc001",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_pc_rotate_R",
+  "scenario": "rotate",
+  "mode": "scenario",
+  "config": "R",
+  "status": "SUCCEEDED",
+  "time_to_result": 6.411,
+  "wall_to_result": 6.413222516999667,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 0.028083429308760576,
+   "net_displacement": 0.014387479931703284,
+   "yaw_travel": 2.9202181733638075,
+   "rotating_in_place_s": 6.156000000000001,
+   "translating_s": 0.0,
+   "still_s": 0.25200000000000067
+  },
+  "final_gt_vs_goal": [
+   0.011122958790390342,
+   0.01833046656875048
+  ],
+  "gt_path_length": 0.031671625992610475,
+  "post_settle": 0.48600000000000065,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08099999999999952,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.014485510892841185,
+   0.0030005659143348884
+  ],
+  "loc": [
+   0.02437194939825942,
+   -0.005129160386875497
+  ],
+  "amcl": [
+   0.023713833527840563,
+   -0.0023567515337403755
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.008999999999996788,
+   "amcl_age_at_eval_s": 3.865000000000002,
+   "amcl_receipt_lag_s": [
+    0.023999999999997357,
+    0.03900000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.18900000000000006,
+    0.0,
+    0.0
+   ],
+   "n_gt_timing_samples": 28
+  },
+  "replay": {
+   "simple": [],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "e895661c59b6",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_pc_unmapped_R",
+  "scenario": "unmapped",
+  "mode": "scenario",
+  "config": "R",
+  "status": "SUCCEEDED",
+  "time_to_result": 23.660999999999998,
+  "wall_to_result": 23.664407219002896,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 1.8906663622706479,
+   "net_displacement": 1.5527028863854357,
+   "yaw_travel": 3.368735226435735,
+   "rotating_in_place_s": 4.428000000000001,
+   "translating_s": 16.386,
+   "still_s": 2.825999999999997
+  },
+  "final_gt_vs_goal": [
+   0.07921928018501616,
+   0.022083639429175905
+  ],
+  "gt_path_length": 1.8910044796046321,
+  "post_settle": 0.006000000000000227,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": 0.533423139180699,
+  "obstacle_clearance": 0.2021446757059237,
+  "odom_drift": [
+   0.021078104442889826,
+   0.0017780036042545078
+  ],
+  "loc": [
+   0.028046592877296803,
+   0.004465257584356008
+  ],
+  "amcl": [
+   0.028568152436158147,
+   0.0044653012250484014
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.0,
+   "amcl_age_at_eval_s": 4.065999999999995,
+   "amcl_receipt_lag_s": [
+    0.023999999999993804,
+    0.048000000000000015
+   ],
+   "gt_stamp_vs_clock_s": [
+    -1.4819999999999975,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 52
+  },
+  "replay": {
+   "simple": [
+    10.035
+   ],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "dd581b9014a7",
+  "params_sha256": "e895661c59b6",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ }
+]

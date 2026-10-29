@@ -1,0 +1,596 @@
+{
+ "runs": [
+  {
+   "config": "C25",
+   "pose": [
+    -0.55,
+    -0.55,
+    0.35
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.325,
+     "worst_admitted_clearance_to_marked_surface": -0.03627646491970846,
+     "at_centre_dist": 0.2893,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3680555555555556,
+     "worst_admitted_clearance_to_marked_surface": -0.03447075108412048,
+     "at_centre_dist": 0.2425,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3763888888888889,
+     "worst_admitted_clearance_to_marked_surface": -0.0355520671208151,
+     "at_centre_dist": 0.289,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4486111111111111,
+     "worst_admitted_clearance_to_marked_surface": -0.03602647491435518,
+     "at_centre_dist": 0.2883,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4083333333333333,
+     "worst_admitted_clearance_to_marked_surface": -0.036210534276828354,
+     "at_centre_dist": 0.1819,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.39305555555555555,
+     "worst_admitted_clearance_to_marked_surface": -0.03596350240148835,
+     "at_centre_dist": 0.3689,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": false
+    }
+   ]
+  },
+  {
+   "config": "C25",
+   "pose": [
+    -0.53,
+    0.57,
+    1.2
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3472222222222222,
+     "worst_admitted_clearance_to_marked_surface": -0.034534054545502985,
+     "at_centre_dist": 0.2578,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4125,
+     "worst_admitted_clearance_to_marked_surface": -0.03612199626510676,
+     "at_centre_dist": 0.2759,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3680555555555556,
+     "worst_admitted_clearance_to_marked_surface": -0.034327370317995265,
+     "at_centre_dist": 0.2899,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.375,
+     "worst_admitted_clearance_to_marked_surface": -0.03252104631349878,
+     "at_centre_dist": 0.3099,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4361111111111111,
+     "worst_admitted_clearance_to_marked_surface": -0.03660334903692866,
+     "at_centre_dist": 0.2969,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4041666666666667,
+     "worst_admitted_clearance_to_marked_surface": -0.03518783421513888,
+     "at_centre_dist": 0.3438,
+     "cell_value": 97
+    }
+   ]
+  },
+  {
+   "config": "C25",
+   "pose": [
+    0.57,
+    -0.53,
+    0.0
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.42916666666666664,
+     "worst_admitted_clearance_to_marked_surface": -0.036341506251499095,
+     "at_centre_dist": 0.3193,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4166666666666667,
+     "worst_admitted_clearance_to_marked_surface": -0.035800128281861354,
+     "at_centre_dist": 0.3098,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.25,
+     "worst_admitted_clearance_to_marked_surface": -0.02916657390686786,
+     "at_centre_dist": 0.3679,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.36666666666666664,
+     "worst_admitted_clearance_to_marked_surface": -0.03645608124690944,
+     "at_centre_dist": 0.3424,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.46805555555555556,
+     "worst_admitted_clearance_to_marked_surface": -0.0361942341195908,
+     "at_centre_dist": 0.3489,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3013888888888889,
+     "worst_admitted_clearance_to_marked_surface": -0.03280737002689557,
+     "at_centre_dist": 0.3778,
+     "cell_value": 97
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    -0.55,
+    -0.55,
+    0.35
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4263888888888889,
+     "worst_admitted_clearance_to_marked_surface": -0.013904905799127204,
+     "at_centre_dist": 0.2252,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4222222222222222,
+     "worst_admitted_clearance_to_marked_surface": -0.012742338765894395,
+     "at_centre_dist": 0.2248,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3763888888888889,
+     "worst_admitted_clearance_to_marked_surface": -0.013502198522829828,
+     "at_centre_dist": 0.2246,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4486111111111111,
+     "worst_admitted_clearance_to_marked_surface": -0.013469017910874348,
+     "at_centre_dist": 0.2242,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4083333333333333,
+     "worst_admitted_clearance_to_marked_surface": -0.012693230237008718,
+     "at_centre_dist": 0.2989,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.36527777777777776,
+     "worst_admitted_clearance_to_marked_surface": -0.008095126048839801,
+     "at_centre_dist": 0.2506,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": false
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    -0.53,
+    0.57,
+    1.2
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.41388888888888886,
+     "worst_admitted_clearance_to_marked_surface": -0.021456578870175463,
+     "at_centre_dist": 0.3128,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4125,
+     "worst_admitted_clearance_to_marked_surface": -0.004569222790844069,
+     "at_centre_dist": 0.3045,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3680555555555556,
+     "worst_admitted_clearance_to_marked_surface": -0.004116833521216473,
+     "at_centre_dist": 0.234,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.375,
+     "worst_admitted_clearance_to_marked_surface": 0.00454371471129747,
+     "at_centre_dist": 0.4034,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.475,
+     "worst_admitted_clearance_to_marked_surface": -0.022826942299530417,
+     "at_centre_dist": 0.3774,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4041666666666667,
+     "worst_admitted_clearance_to_marked_surface": -0.009571012309346066,
+     "at_centre_dist": 0.3059,
+     "cell_value": 95
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    0.57,
+    -0.53,
+    0.0
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.42916666666666664,
+     "worst_admitted_clearance_to_marked_surface": -0.019000975494766176,
+     "at_centre_dist": 0.2614,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4166666666666667,
+     "worst_admitted_clearance_to_marked_surface": -0.014567675606968505,
+     "at_centre_dist": 0.2512,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.25,
+     "worst_admitted_clearance_to_marked_surface": 0.014017429368586964,
+     "at_centre_dist": 0.3707,
+     "cell_value": 90
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.4097222222222222,
+     "worst_admitted_clearance_to_marked_surface": -0.020457297407342034,
+     "at_centre_dist": 0.2589,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.5333333333333333,
+     "worst_admitted_clearance_to_marked_surface": -0.01771819038290154,
+     "at_centre_dist": 0.3098,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_surface_fraction": 0.3013888888888889,
+     "worst_admitted_clearance_to_marked_surface": 0.0016270031021105857,
+     "at_centre_dist": 0.424,
+     "cell_value": 95
+    }
+   ]
+  }
+ ],
+ "C25": {
+  "n_observed_views": 18,
+  "min": -0.03660334903692866,
+  "n_negative": 18
+ },
+ "C27": {
+  "n_observed_views": 18,
+  "min": -0.022826942299530417,
+  "n_negative": 15
+ }
+}

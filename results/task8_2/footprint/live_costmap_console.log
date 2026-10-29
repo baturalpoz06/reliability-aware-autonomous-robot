@@ -1,0 +1,75 @@
+C25 (-0.55, -0.55, 0.35) err None stop sigint fp {'margin': 0.022069883769469653, 'inscribed': 0.25492780856867836, 'circumscribed': 0.2641421390447642, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 246 adm 154 worst -0.010015231907097438 at centre dist 0.4119 (value 89) offset [0.0453, 0.0219]
+   pillar (-1.1, 0.0)  eval 253 adm 159 worst -0.009447762002643162 at centre dist 0.403 (value 97) offset [0.0224, 0.0052]
+   pillar (-1.1, 1.1)  eval 202 adm 202 worst -0.19843978511721247 at centre dist 0.215 (value 0) offset [0.0496, 0.0386]
+   pillar (0.0, -1.1)  eval 253 adm 157 worst -0.009901714497102726 at centre dist 0.4121 (value 89) offset [0.0286, 0.0448]
+   pillar (0.0, 0.0)   eval 256 adm 159 worst 0.005581103346336019 at centre dist 0.4237 (value 97) offset [0.0058, 0.0281]
+   pillar (0.0, 1.1)   eval 260 adm 162 worst -0.007135043344959152 at centre dist 0.4117 (value 97) offset [0.0329, 0.0114]
+   pillar (1.1, -1.1)  eval 258 adm 163 worst -0.0188521490785932 at centre dist 0.3978 (value 97) offset [0.0119, 0.0176]
+   pillar (1.1, 0.0)   eval 200 adm 200 worst -0.19792547969550553 at centre dist 0.2154 (value 0) offset [0.0391, 0.0009]
+   pillar (1.1, 1.1)   eval  31 adm  31 worst 0.1792556669186062 at centre dist 0.5913 (value 57) offset [0.0163, 0.0342]
+C25 (-0.53, 0.57, 1.2) err None stop sigint fp {'margin': 0.022069883769469657, 'inscribed': 0.25492780856867836, 'circumscribed': 0.2641421390447642, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 138 adm 138 worst -0.0744646457331258 at centre dist 0.3375 (value 0) offset [0.0375, 0.0261]
+   pillar (-1.1, 0.0)  eval 249 adm 154 worst -0.01206971243745883 at centre dist 0.4015 (value 97) offset [0.0127, 0.0247]
+   pillar (-1.1, 1.1)  eval 254 adm 158 worst 0.001864522600784263 at centre dist 0.4162 (value 97) offset [0.0379, 0.0233]
+   pillar (0.0, -1.1)  eval 241 adm 144 worst 0.0063036923168705294 at centre dist 0.4261 (value 97) offset [0.0361, 0.0009]
+   pillar (0.0, 0.0)   eval 250 adm 155 worst 0.0016949456706581156 at centre dist 0.4144 (value 97) offset [0.0113, 0.0495]
+   pillar (0.0, 1.1)   eval 255 adm 161 worst -0.03481516897969281 at centre dist 0.3789 (value 97) offset [0.0365, 0.0481]
+   pillar (1.1, -1.1)  eval   1 adm   1 worst 0.2873681078139897 at centre dist 0.6994 (value 71) offset [0.0347, 0.0256]
+   pillar (1.1, 0.0)   eval 155 adm 155 worst -0.11123181339311036 at centre dist 0.3011 (value 0) offset [0.0099, 0.0242]
+   pillar (1.1, 1.1)   eval 246 adm 150 worst -0.004296601654291493 at centre dist 0.4121 (value 97) offset [0.0351, 0.0228]
+C25 (0.57, -0.53, 0.0) err None stop sigint fp {'margin': 0.022069883769469653, 'inscribed': 0.25492780856867836, 'circumscribed': 0.2641421390447642, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 180 adm 180 worst -0.1675169321517956 at centre dist 0.2445 (value 0) offset [0.0305, 0.03]
+   pillar (-1.1, 0.0)  eval 182 adm 182 worst -0.16751007483151978 at centre dist 0.2445 (value 0) offset [0.0305, 0.03]
+   pillar (-1.1, 1.1)  eval  78 adm  78 worst -0.15338233142138843 at centre dist 0.2661 (value 0) offset [0.0305, 0.03]
+   pillar (0.0, -1.1)  eval 253 adm 158 worst -0.008956061608942717 at centre dist 0.4082 (value 97) offset [0.0305, 0.03]
+   pillar (0.0, 0.0)   eval 251 adm 156 worst -0.010937084711128225 at centre dist 0.4058 (value 97) offset [0.0305, 0.03]
+   pillar (0.0, 1.1)   eval 232 adm 155 worst -0.05371019167839644 at centre dist 0.3679 (value 97) offset [0.0305, 0.03]
+   pillar (1.1, -1.1)  eval 252 adm 158 worst -0.01064358739735069 at centre dist 0.4104 (value 89) offset [0.0305, 0.03]
+   pillar (1.1, 0.0)   eval 252 adm 156 worst -0.000694275611905798 at centre dist 0.4159 (value 97) offset [0.0305, 0.03]
+   pillar (1.1, 1.1)   eval 229 adm 150 worst -0.020285484882059807 at centre dist 0.4009 (value 93) offset [0.0305, 0.03]
+C27 (-0.55, -0.55, 0.35) err None stop sigint fp {'margin': 0.041685588028123166, 'inscribed': 0.2745469889430971, 'circumscribed': 0.28414213575219954, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 246 adm 139 worst 0.021425065522174686 at centre dist 0.4437 (value 95) offset [0.0453, 0.0219]
+   pillar (-1.1, 0.0)  eval 253 adm 145 worst 0.02122461744492196 at centre dist 0.4411 (value 92) offset [0.0224, 0.0052]
+   pillar (-1.1, 1.1)  eval 202 adm 200 worst -0.19843978511721247 at centre dist 0.215 (value 0) offset [0.0496, 0.0386]
+   pillar (0.0, -1.1)  eval 253 adm 145 worst -0.009901714497102726 at centre dist 0.4121 (value 95) offset [0.0286, 0.0448]
+   pillar (0.0, 0.0)   eval 256 adm 147 worst 0.022193120880683453 at centre dist 0.4445 (value 95) offset [0.0058, 0.0281]
+   pillar (0.0, 1.1)   eval 260 adm 149 worst 0.02026123196567206 at centre dist 0.4395 (value 92) offset [0.0329, 0.0114]
+   pillar (1.1, -1.1)  eval 258 adm 150 worst -0.006716810295994219 at centre dist 0.4151 (value 95) offset [0.0119, 0.0176]
+   pillar (1.1, 0.0)   eval 200 adm 199 worst -0.19792547969550553 at centre dist 0.2154 (value 0) offset [0.0391, 0.0009]
+   pillar (1.1, 1.1)   eval  31 adm  31 worst 0.1792556669186062 at centre dist 0.5913 (value 61) offset [0.0163, 0.0342]
+C27 (-0.53, 0.57, 1.2) err None stop sigint fp {'margin': 0.041685588028123166, 'inscribed': 0.2745469889430971, 'circumscribed': 0.28414213575219954, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 138 adm 138 worst -0.0744646457331258 at centre dist 0.3375 (value 0) offset [0.0375, 0.0261]
+   pillar (-1.1, 0.0)  eval 249 adm 141 worst 0.010895752699835476 at centre dist 0.4332 (value 95) offset [0.0127, 0.0247]
+   pillar (-1.1, 1.1)  eval 254 adm 146 worst 0.02917858712344809 at centre dist 0.4514 (value 95) offset [0.0379, 0.0233]
+   pillar (0.0, -1.1)  eval 241 adm 139 worst 0.01212760924900294 at centre dist 0.4243 (value 90) offset [0.0361, 0.0009]
+   pillar (0.0, 0.0)   eval 250 adm 142 worst 0.01124362879742466 at centre dist 0.4335 (value 95) offset [0.0113, 0.0495]
+   pillar (0.0, 1.1)   eval 255 adm 148 worst 0.014927778755731841 at centre dist 0.4271 (value 90) offset [0.0365, 0.0481]
+   pillar (1.1, -1.1)  eval   1 adm   1 worst 0.2873681078139897 at centre dist 0.6994 (value 75) offset [0.0347, 0.0256]
+   pillar (1.1, 0.0)   eval 155 adm 154 worst -0.11123181339311036 at centre dist 0.3011 (value 0) offset [0.0099, 0.0242]
+   pillar (1.1, 1.1)   eval 246 adm 140 worst 0.004409288371427039 at centre dist 0.4261 (value 95) offset [0.0351, 0.0228]
+C27 (0.57, -0.53, 0.0) err None stop sigint fp {'margin': 0.041685588028123166, 'inscribed': 0.2745469889430971, 'circumscribed': 0.28414213575219954, 'vertices': 16}
+   pillar (-1.1, -1.1) eval 180 adm 180 worst -0.1675169321517956 at centre dist 0.2445 (value 0) offset [0.0305, 0.03]
+   pillar (-1.1, 0.0)  eval 182 adm 182 worst -0.16751007483151978 at centre dist 0.2445 (value 0) offset [0.0305, 0.03]
+   pillar (-1.1, 1.1)  eval  78 adm  78 worst -0.15338233142138843 at centre dist 0.2661 (value 0) offset [0.0305, 0.03]
+   pillar (0.0, -1.1)  eval 253 adm 149 worst 0.02469182258809602 at centre dist 0.4453 (value 92) offset [0.0305, 0.03]
+   pillar (0.0, 0.0)   eval 251 adm 148 worst 0.019723582526625677 at centre dist 0.4401 (value 92) offset [0.0305, 0.03]
+   pillar (0.0, 1.1)   eval 232 adm 147 worst -0.010658912700711981 at centre dist 0.4104 (value 89) offset [0.0305, 0.03]
+   pillar (1.1, -1.1)  eval 252 adm 148 worst 0.019967438678773347 at centre dist 0.4403 (value 92) offset [0.0305, 0.03]
+   pillar (1.1, 0.0)   eval 252 adm 148 worst 0.029088880186332794 at centre dist 0.4493 (value 92) offset [0.0305, 0.03]
+   pillar (1.1, 1.1)   eval 229 adm 143 worst 0.0016266638497623165 at centre dist 0.424 (value 95) offset [0.0305, 0.03]
+{
+ "C25": {
+  "n_pillar_views": 27,
+  "min_worst_clearance": -0.19843978511721247,
+  "n_negative": 21
+ },
+ "C27": {
+  "n_pillar_views": 27,
+  "min_worst_clearance": -0.19843978511721247,
+  "n_negative": 10
+ },
+ "F2x_C27_pass": false,
+ "F2x_discriminating": true
+}
+exit=0

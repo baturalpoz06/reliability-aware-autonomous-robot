@@ -1,0 +1,740 @@
+{
+ "runs": [
+  {
+   "config": "C25",
+   "pose": [
+    -0.55,
+    -0.55,
+    0.35
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -55.5,
+      40.99999999999999
+     ],
+     "cells_evaluated": 371,
+     "worst_admitted_clearance": 0.00720468318243353,
+     "at_centre_dist": 0.4278,
+     "cell_value": 89
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -75.0,
+      37.5
+     ],
+     "cells_evaluated": 373,
+     "worst_admitted_clearance": 0.007892073141834127,
+     "at_centre_dist": 0.4285,
+     "cell_value": 93
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -57.5,
+      78.0
+     ],
+     "cells_evaluated": 375,
+     "worst_admitted_clearance": 0.005938294160496377,
+     "at_centre_dist": 0.4241,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -77.0,
+      84.0
+     ],
+     "cells_evaluated": 377,
+     "worst_admitted_clearance": 0.005581103346336019,
+     "at_centre_dist": 0.4237,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -64.5,
+      81.99999999999999
+     ],
+     "cells_evaluated": 181,
+     "worst_admitted_clearance": -0.007135043344959152,
+     "at_centre_dist": 0.4117,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -67.5,
+      63.50000000000001
+     ],
+     "cells_evaluated": 158,
+     "worst_admitted_clearance": -0.001637854986989512,
+     "at_centre_dist": 0.4177,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": false
+    }
+   ]
+  },
+  {
+   "config": "C25",
+   "pose": [
+    -0.53,
+    0.57,
+    1.2
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -69.0,
+      55.5
+     ],
+     "cells_evaluated": 365,
+     "worst_admitted_clearance": -0.0022513787859039514,
+     "at_centre_dist": 0.4152,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -74.0,
+      74.0
+     ],
+     "cells_evaluated": 370,
+     "worst_admitted_clearance": 0.002769093100232406,
+     "at_centre_dist": 0.4212,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -59.99999999999999,
+      43.5
+     ],
+     "cells_evaluated": 142,
+     "worst_admitted_clearance": 0.0063036923168705294,
+     "at_centre_dist": 0.4261,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -68.0,
+      69.0
+     ],
+     "cells_evaluated": 374,
+     "worst_admitted_clearance": 0.004965187772720564,
+     "at_centre_dist": 0.4205,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -73.0,
+      62.49999999999999
+     ],
+     "cells_evaluated": 376,
+     "worst_admitted_clearance": -0.009510673040841494,
+     "at_centre_dist": 0.4101,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -66.5,
+      57.5
+     ],
+     "cells_evaluated": 167,
+     "worst_admitted_clearance": 0.005802058873271926,
+     "at_centre_dist": 0.4227,
+     "cell_value": 97
+    }
+   ]
+  },
+  {
+   "config": "C25",
+   "pose": [
+    0.57,
+    -0.53,
+    0.0
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -80.49999999999999,
+      74.0
+     ],
+     "cells_evaluated": 370,
+     "worst_admitted_clearance": 0.0014824537924011116,
+     "at_centre_dist": 0.4203,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -75.99999999999999,
+      74.0
+     ],
+     "cells_evaluated": 369,
+     "worst_admitted_clearance": 0.001433055173553549,
+     "at_centre_dist": 0.4185,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -49.50000000000001,
+      40.5
+     ],
+     "cells_evaluated": 168,
+     "worst_admitted_clearance": 0.001431617844002947,
+     "at_centre_dist": 0.4185,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -73.50000000000001,
+      55.0
+     ],
+     "cells_evaluated": 370,
+     "worst_admitted_clearance": 0.0018113336249813983,
+     "at_centre_dist": 0.4206,
+     "cell_value": 93
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -69.5,
+      101.0
+     ],
+     "cells_evaluated": 374,
+     "worst_admitted_clearance": -0.000694275611905798,
+     "at_centre_dist": 0.4159,
+     "cell_value": 97
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -37.5,
+      72.5
+     ],
+     "cells_evaluated": 170,
+     "worst_admitted_clearance": -0.0006930581957230453,
+     "at_centre_dist": 0.4159,
+     "cell_value": 97
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    -0.55,
+    -0.55,
+    0.35
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -72.5,
+      80.0
+     ],
+     "cells_evaluated": 359,
+     "worst_admitted_clearance": 0.021425065522174686,
+     "at_centre_dist": 0.4437,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -75.0,
+      37.5
+     ],
+     "cells_evaluated": 363,
+     "worst_admitted_clearance": 0.02189454906004676,
+     "at_centre_dist": 0.4439,
+     "cell_value": 85
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -57.5,
+      78.0
+     ],
+     "cells_evaluated": 359,
+     "worst_admitted_clearance": 0.007443679719501856,
+     "at_centre_dist": 0.428,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -77.0,
+      84.0
+     ],
+     "cells_evaluated": 360,
+     "worst_admitted_clearance": 0.021999496734878415,
+     "at_centre_dist": 0.444,
+     "cell_value": 85
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -64.5,
+      81.99999999999999
+     ],
+     "cells_evaluated": 170,
+     "worst_admitted_clearance": 0.0232157521995163,
+     "at_centre_dist": 0.4455,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -67.5,
+      63.50000000000001
+     ],
+     "cells_evaluated": 149,
+     "worst_admitted_clearance": 0.023941106829014375,
+     "at_centre_dist": 0.4462,
+     "cell_value": 85
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": false
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    -0.53,
+    0.57,
+    1.2
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -69.0,
+      80.0
+     ],
+     "cells_evaluated": 356,
+     "worst_admitted_clearance": 0.010895752699835476,
+     "at_centre_dist": 0.4332,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -74.0,
+      74.0
+     ],
+     "cells_evaluated": 359,
+     "worst_admitted_clearance": 0.02306664701874525,
+     "at_centre_dist": 0.4431,
+     "cell_value": 50
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -59.99999999999999,
+      43.5
+     ],
+     "cells_evaluated": 137,
+     "worst_admitted_clearance": 0.017215863372337797,
+     "at_centre_dist": 0.4334,
+     "cell_value": 90
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -68.0,
+      69.0
+     ],
+     "cells_evaluated": 358,
+     "worst_admitted_clearance": 0.01124362879742466,
+     "at_centre_dist": 0.4335,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -73.0,
+      97.49999999999999
+     ],
+     "cells_evaluated": 364,
+     "worst_admitted_clearance": 0.014927778755731841,
+     "at_centre_dist": 0.4271,
+     "cell_value": 90
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -66.5,
+      57.5
+     ],
+     "cells_evaluated": 160,
+     "worst_admitted_clearance": 0.024621972030530098,
+     "at_centre_dist": 0.4447,
+     "cell_value": 92
+    }
+   ]
+  },
+  {
+   "config": "C27",
+   "pose": [
+    0.57,
+    -0.53,
+    0.0
+   ],
+   "pillars": [
+    {
+     "pillar": [
+      -1.1,
+      -1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      0.0
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      -1.1,
+      1.1
+     ],
+     "observed": false
+    },
+    {
+     "pillar": [
+      0.0,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -80.49999999999999,
+      74.0
+     ],
+     "cells_evaluated": 363,
+     "worst_admitted_clearance": 0.02399464960101269,
+     "at_centre_dist": 0.4446,
+     "cell_value": 92
+    },
+    {
+     "pillar": [
+      0.0,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -75.99999999999999,
+      74.0
+     ],
+     "cells_evaluated": 362,
+     "worst_admitted_clearance": 0.019723582526625677,
+     "at_centre_dist": 0.4401,
+     "cell_value": 92
+    },
+    {
+     "pillar": [
+      0.0,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -49.50000000000001,
+      40.5
+     ],
+     "cells_evaluated": 163,
+     "worst_admitted_clearance": 0.03368995996969262,
+     "at_centre_dist": 0.4542,
+     "cell_value": 92
+    },
+    {
+     "pillar": [
+      1.1,
+      -1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -73.50000000000001,
+      73.0
+     ],
+     "cells_evaluated": 364,
+     "worst_admitted_clearance": 0.019967438678773347,
+     "at_centre_dist": 0.4403,
+     "cell_value": 92
+    },
+    {
+     "pillar": [
+      1.1,
+      0.0
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -94.5,
+      101.0
+     ],
+     "cells_evaluated": 368,
+     "worst_admitted_clearance": 0.0016219204390212905,
+     "at_centre_dist": 0.424,
+     "cell_value": 95
+    },
+    {
+     "pillar": [
+      1.1,
+      1.1
+     ],
+     "observed": true,
+     "marked_arc_deg": [
+      -37.5,
+      72.5
+     ],
+     "cells_evaluated": 165,
+     "worst_admitted_clearance": 0.0016266638497623165,
+     "at_centre_dist": 0.424,
+     "cell_value": 95
+    }
+   ]
+  }
+ ],
+ "C25": {
+  "n_observed_views": 18,
+  "min": -0.009510673040841494,
+  "n_negative": 6
+ },
+ "C27": {
+  "n_observed_views": 18,
+  "min": 0.0016219204390212905,
+  "n_negative": 0
+ }
+}

@@ -1,0 +1,9 @@
+217c217
+<       robot_radius: 0.27  # RAR-T82-C27: candidate (Task 8.2 footprint closure)
+---
+>       robot_radius: 0.27  # RAR: upstream 0.22; collision geometry reaches 0.237 m; 0.27 closes the modeled centre-cell graze (Task 8.2, provisional)
+255c255
+<       robot_radius: 0.27  # RAR-T82-C27: candidate (Task 8.2 footprint closure)
+---
+>       robot_radius: 0.27  # RAR: upstream 0.22; collision geometry reaches 0.237 m; 0.27 closes the modeled centre-cell graze (Task 8.2, provisional)
+diff exit=1 (expected: only the robot_radius comments differ)

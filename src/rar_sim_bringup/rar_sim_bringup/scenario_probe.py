@@ -61,7 +61,11 @@ class Recorder:
         self.clock = None
         self.scan = None
         self.clock_series = []   # (wall, sim)
-        self.scan_series = []    # (header_stamp, clock_at_rx, wall)
+        # Task 8.2: (DDS received_timestamp ns, sim) per /clock message. The clock value the probe last *processed*
+        # can be stale after an executor stall (queued /clock handled after a later sensor message); the received
+        # order is independent of the probe's scheduling (results/task8_2/timing).
+        self.clock_rx = []
+        self.scan_series = []    # (header_stamp, clock_at_rx, wall, received_ns)
         self.odom, self.imu, self.gz_imu, self.gt = [], [], [], []
         self.frames = {}
         n = self.node
@@ -80,31 +84,34 @@ class Recorder:
         self.gz.subscribe(Pose_V, GT_TOPIC, self._on_gt)
 
     # --- callbacks -------------------------------------------------------------------------------
-    def _on_clock(self, m):
+    # Two-argument callbacks receive rclpy's message info (DDS source/received timestamps).
+    def _on_clock(self, m, info):
         self.clock = _t(m.clock)
         self.clock_series.append((time.monotonic(), self.clock))
+        self.clock_rx.append((info['received_timestamp'], self.clock))
 
-    def _on_scan(self, m):
+    def _on_scan(self, m, info):
         self.frames['scan'] = m.header.frame_id
         self.scan = m
-        self.scan_series.append((_t(m.header.stamp), self.clock or 0.0, time.monotonic()))
+        self.scan_series.append((_t(m.header.stamp), self.clock or 0.0, time.monotonic(), info['received_timestamp']))
 
-    def _on_odom(self, m):
+    def _on_odom(self, m, info):
         self.last['odom'] = m
         self.first.setdefault('odom', m)
         self.frames['odom'] = m.header.frame_id
         self.frames['odom_child'] = m.child_frame_id
         p, o, tw = m.pose.pose.position, m.pose.pose.orientation, m.twist.twist
         self.odom.append((_t(m.header.stamp), p.x, p.y, yaw_from_quaternion(o.x, o.y, o.z, o.w),
-                          tw.linear.x, tw.angular.z, self.clock or 0.0, time.monotonic()))
+                          tw.linear.x, tw.angular.z, self.clock or 0.0, time.monotonic(), info['received_timestamp']))
 
-    def _on_imu(self, m):
+    def _on_imu(self, m, info):
         self.last['imu'] = m
         self.first.setdefault('imu', m)
         self.frames['imu'] = m.header.frame_id
         o, g, a = m.orientation, m.angular_velocity, m.linear_acceleration
         self.imu.append((_t(m.header.stamp), g.x, g.y, g.z, a.x, a.y, a.z,
-                         yaw_from_quaternion(o.x, o.y, o.z, o.w), self.clock or 0.0, time.monotonic()))
+                         yaw_from_quaternion(o.x, o.y, o.z, o.w), self.clock or 0.0, time.monotonic(),
+                         info['received_timestamp']))
 
     def _on_gz_imu(self, m):
         with self.lock:

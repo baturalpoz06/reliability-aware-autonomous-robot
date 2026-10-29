@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="5" failures="0" disabled="0" errors="0" time="0." timestamp="2026-10-20T15:35:06.161" name="AllTests">
+  <testsuite name="CanonicalGzTopic" tests="2" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-10-20T15:35:06.161">
+    <testcase name="EquivalentSpellingsMapToOneName" file="/home/user/projects/reliability-aware-autonomous-robot/src/rar_gz_watchdog/test/test_gz_topic.cpp" line="13" status="run" result="completed" time="0." timestamp="2026-10-20T15:35:06.161" classname="rar_gz_watchdog.CanonicalGzTopic" />
+    <testcase name="InvalidNamesAreRejectedNotRepaired" file="/home/user/projects/reliability-aware-autonomous-robot/src/rar_gz_watchdog/test/test_gz_topic.cpp" line="21" status="run" result="completed" time="0." timestamp="2026-10-20T15:35:06.161" classname="rar_gz_watchdog.CanonicalGzTopic" />
+  </testsuite>
+  <testsuite name="ValidateConfigWithGzTopics" tests="3" failures="0" disabled="0" skipped="0" errors="0" time="0." timestamp="2026-10-20T15:35:06.161">
+    <testcase name="ModelConfigurationIsAccepted" file="/home/user/projects/reliability-aware-autonomous-robot/src/rar_gz_watchdog/test/test_gz_topic.cpp" line="40" status="run" result="completed" time="0." timestamp="2026-10-20T15:35:06.161" classname="rar_gz_watchdog.ValidateConfigWithGzTopics" />
+    <testcase name="SpellingsOfTheSameTopicAreNotDistinct" file="/home/user/projects/reliability-aware-autonomous-robot/src/rar_gz_watchdog/test/test_gz_topic.cpp" line="45" status="run" result="completed" time="0." timestamp="2026-10-20T15:35:06.161" classname="rar_gz_watchdog.ValidateConfigWithGzTopics" />
+    <testcase name="RepairableButInvalidTopicsAreRejected" file="/home/user/projects/reliability-aware-autonomous-robot/src/rar_gz_watchdog/test/test_gz_topic.cpp" line="58" status="run" result="completed" time="0." timestamp="2026-10-20T15:35:06.161" classname="rar_gz_watchdog.ValidateConfigWithGzTopics" />
+  </testsuite>
+</testsuites>

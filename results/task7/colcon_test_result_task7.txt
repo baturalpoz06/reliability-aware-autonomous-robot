@@ -1,0 +1,2 @@
+Summary: 157 tests, 0 errors, 0 failures, 0 skipped
+test-result exit 0

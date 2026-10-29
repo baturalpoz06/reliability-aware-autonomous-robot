@@ -1,0 +1,27 @@
+# Unit-only rerun at checkpoint preparation (NOT the original Task 8.3 record, which was not stored)
+# date 2026-10-21T09:00:11Z; source fingerprint a5d965e09e76; RAR_SKIP_SIM=1; python3 -m pytest test -p no:cacheprovider -q -rs (cwd src/rar_sim_bringup)
+ssss.......................................ss.................s......... [ 45%]
+.............................ssssssss...........................ssssssss [ 91%]
+sss..........s                                                           [100%]
+=========================== short test summary info ============================
+SKIPPED [3] test/test_baseline_regression.py:40: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_baseline_regression.py:49: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_nav2_bringup.py:25: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_nav2_cm_sim.py:25: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_nav2_scenario_sim.py:25: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:62: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:67: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:71: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:75: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:80: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:88: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:92: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_sim_smoke.py:97: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_watchdog_sim.py:51: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_watchdog_sim.py:59: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_watchdog_sim.py:88: RAR_SKIP_SIM=1
+SKIPPED [6] test/test_watchdog_sim.py:97: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_watchdog_sim.py:108: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_watchdog_sim.py:116: RAR_SKIP_SIM=1
+SKIPPED [1] test/test_wheel_separation_regression.py:27: RAR_SKIP_SIM=1
+131 passed, 27 skipped in 75.38s (0:01:15)

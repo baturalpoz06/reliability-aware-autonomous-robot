@@ -1,0 +1,43 @@
+=== 15:00:07 G4 contact
+G4 exit=0
+=== 15:01:33 t83_rotate (domain 165)
+t83_rotate exit=0
+=== 15:02:12 t83_turn (domain 166)
+t83_turn exit=0
+=== 15:02:58 t83_around_1 (domain 167)
+t83_around_1 exit=0
+=== 15:03:55 t83_start2_1 (domain 168)
+t83_start2_1 exit=1
+=== 15:05:01 t83_heldout_1 (domain 169)
+t83_heldout_1 exit=0
+=== 15:06:13 t83_around_2 (domain 170)
+t83_around_2 exit=0
+=== 15:07:03 t83_start2_2 (domain 171)
+t83_start2_2 exit=0
+=== 15:08:02 t83_heldout_2 (domain 172)
+t83_heldout_2 exit=0
+=== 15:09:13 t83_around_3 (domain 173)
+t83_around_3 exit=0
+=== 15:10:05 t83_start2_3 (domain 174)
+t83_start2_3 exit=0
+=== 15:10:57 t83_heldout_3 (domain 175)
+t83_heldout_3 exit=1
+=== 15:12:18 t83_heldout8 (domain 176)
+t83_heldout8 exit=0
+=== 15:13:28 t83_heldout83 (domain 177)
+t83_heldout83 exit=0
+=== 15:14:39 t83_unmapped (domain 178)
+t83_unmapped exit=1
+=== 15:16:14 t83_pillar_rot_50 (domain 179)
+t83_pillar_rot_50 exit=0
+=== 15:16:52 t83_pillar_rot_45 (domain 180)
+t83_pillar_rot_45 exit=1
+=== 15:18:59 t83_immobile (domain 181)
+t83_immobile exit=1
+=== 15:21:06 t83_ts1_bt12s (domain 182)
+t83_ts1_bt12s exit=1
+=== 15:21:50 t83_ts2_cancel (domain 183)
+t83_ts2_cancel exit=1
+=== 15:22:35 t83_cm (domain 184)
+t83_cm exit=0
+=== 15:23:13 done

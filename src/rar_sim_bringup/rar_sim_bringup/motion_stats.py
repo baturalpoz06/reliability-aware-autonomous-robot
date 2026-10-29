@@ -212,3 +212,41 @@ def classify_imu_convention(imu_yaw, gt_yaw, odom_yaw, tol=0.03):
     if abs(angle_diff(imu_yaw, odom_yaw)) <= tol:
         return 'odom'
     return 'other'
+
+
+def received_order_clock(rx_ns, clock_rx):
+    """Task 8.2: for each DDS received timestamp in rx_ns, the latest /clock value among the /clock messages received at
+    or before it (running maximum in received order); None before the first /clock. clock_rx: [(received_ns, sim)].
+    Unlike the clock value a single-threaded probe last *processed*, this does not depend on executor scheduling."""
+    import bisect
+    rows = sorted(clock_rx)
+    ts, best, m = [], [], None
+    for r, c in rows:
+        m = c if m is None else max(m, c)
+        ts.append(r)
+        best.append(m)
+    out = []
+    for r in rx_ns:
+        i = bisect.bisect_right(ts, r) - 1
+        out.append(best[i] if i >= 0 else None)
+    return out
+
+
+def interpolate_pose(samples, t, max_gap):
+    """Task 8.2 M2: pose (x, y, yaw) linearly interpolated at time t between the bracketing samples [(t, x, y, yaw, ...)]
+    (time-ordered); yaw along the shorter arc. Returns (pose, bracket_gap) or None if t is outside the samples or the
+    bracket is wider than max_gap. An exact sample time returns that sample (gap 0)."""
+    import bisect
+    ts = [s[0] for s in samples]
+    i = bisect.bisect_left(ts, t)
+    if i < len(ts) and ts[i] == t:
+        s = samples[i]
+        return (s[1], s[2], wrap_angle(s[3])), 0.0
+    if i == 0 or i == len(ts):
+        return None
+    a, b = samples[i - 1], samples[i]
+    gap = b[0] - a[0]
+    if gap > max_gap:
+        return None
+    f = (t - a[0]) / gap
+    return (a[1] + f * (b[1] - a[1]), a[2] + f * (b[2] - a[2]), wrap_angle(a[3] + f * angle_diff(b[3], a[3]))), gap

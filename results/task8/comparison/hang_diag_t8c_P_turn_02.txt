@@ -1,0 +1,205 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+  33230   33219 Ssl  do_epoll_wait                          00:41 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py params_file:=/home/user/projects/reliability-aware-autonomous-robot/results/task8/configs/P.yaml x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0
+  33260   33230 Sl   futex_wait_queue                       00:40 gz sim -r -s -v3 /tmp/rar_world_4t5euc8d.sdf
+  33261   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/ros_gz_bridge/parameter_bridge --ros-args -r __ns:=/ --params-file /tmp/launch_params_r97454_d
+  33263   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/robot_state_publisher/robot_state_publisher --ros-args --params-file /tmp/launch_params_laaclt4a
+  33264   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_map_server/map_server --ros-args --log-level info --ros-args -r __node:=map_server -p use_sim_time:=True --params-file /tmp/launch_params_y6ep921c --params-file /tmp/launch_params_d52zene_ -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33265   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_amcl/amcl --ros-args --log-level info --ros-args -r __node:=amcl -p use_sim_time:=True --params-file /tmp/launch_params_y6ep921c -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33266   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_localization -p use_sim_time:=True --params-file /tmp/launch_params_y40kvc33 --params-file /tmp/launch_params_t07kzvj4 -r docking_server:cmd_vel:=cmd_vel_nav
+  33267   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_controller/controller_server --ros-args --log-level info --ros-args -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav
+  33298   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_smoother/smoother_server --ros-args --log-level info --ros-args -r __node:=smoother_server -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33302   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_planner/planner_server --ros-args --log-level info --ros-args -r __node:=planner_server -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33305   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_route/route_server --ros-args --log-level info --ros-args -r __node:=route_server -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33307   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_behaviors/behavior_server --ros-args --log-level info --ros-args -r __node:=behavior_server -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav
+  33310   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_bt_navigator/bt_navigator --ros-args --log-level info --ros-args -r __node:=bt_navigator -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33312   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_waypoint_follower/waypoint_follower --ros-args --log-level info --ros-args -r __node:=waypoint_follower -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33314   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_velocity_smoother/velocity_smoother --ros-args --log-level info --ros-args -r __node:=velocity_smoother -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static -r cmd_vel:=cmd_vel_nav
+  33317   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_collision_monitor/collision_monitor --ros-args --log-level info --ros-args -r __node:=collision_monitor -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33321   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/opennav_docking/opennav_docking --ros-args --log-level info --ros-args -r __node:=docking_server -p use_sim_time:=True --params-file /tmp/launch_params_zdqkbiog -r docking_server:cmd_vel:=cmd_vel_nav -r /tf:=tf -r /tf_static:=tf_static
+  33328   33230 Sl   futex_wait_queue                       00:40 /opt/ros/jazzy/lib/nav2_lifecycle_manager/lifecycle_manager --ros-args --log-level info --ros-args -r __node:=lifecycle_manager_navigation -p use_sim_time:=True --params-file /tmp/launch_params_jsih08xi --params-file /tmp/launch_params_vogu8qkp -r docking_server:cmd_vel:=cmd_vel_nav
+
+== /proc/33260/status
+Name:	ruby
+Umask:	0022
+State:	S (sleeping)
+Tgid:	33260
+Ngid:	0
+Pid:	33260
+PPid:	33230
+TracerPid:	0
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+FDSize:	64
+Groups:	4 20 24 25 27 29 30 44 46 100 107 1000 
+NStgid:	33260
+NSpid:	33260
+NSpgid:	33230
+NSsid:	33230
+Kthread:	0
+VmPeak:	 6664848 kB
+VmSize:	 5886512 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  702152 kB
+VmRSS:	  321628 kB
+RssAnon:	  177004 kB
+RssFile:	  144624 kB
+RssShmem:	       0 kB
+VmData:	  427196 kB
+VmStk:	    8188 kB
+VmExe:	       4 kB
+VmLib:	  292560 kB
+VmPTE:	    1612 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	0
+untag_mask:	0xffffffffffffffff
+Threads:	12
+SigQ:	3/30193
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000001001000
+SigCgt:	0000000142816eff
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	conditional enabled
+Cpus_allowed:	ffff
+Cpus_allowed_list:	0-15
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	28887
+nonvoluntary_ctxt_switches:	234
+thread states: {'S futex_wait_queue': 7, 'S do_epoll_wait': 2, 'S do_sys_poll': 3}
+
+== /proc/33266/status
+Name:	lifecycle_manag
+Umask:	0022
+State:	S (sleeping)
+Tgid:	33266
+Ngid:	0
+Pid:	33266
+PPid:	33230
+TracerPid:	0
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+FDSize:	64
+Groups:	4 20 24 25 27 29 30 44 46 100 107 1000 
+NStgid:	33266
+NSpid:	33266
+NSpgid:	33230
+NSsid:	33230
+Kthread:	0
+VmPeak:	  975072 kB
+VmSize:	  909640 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	   41856 kB
+VmRSS:	   41856 kB
+RssAnon:	   13184 kB
+RssFile:	   25728 kB
+RssShmem:	    2944 kB
+VmData:	  145564 kB
+VmStk:	     140 kB
+VmExe:	       4 kB
+VmLib:	   21672 kB
+VmPTE:	     280 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffffff
+Threads:	17
+SigQ:	3/30193
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000000000
+SigCgt:	0000000100004002
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	conditional enabled
+Cpus_allowed:	ffff
+Cpus_allowed_list:	0-15
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	9138
+nonvoluntary_ctxt_switches:	231
+thread states: {'S futex_wait_queue': 13, 'S unix_stream_read_generic': 1, 'S __skb_wait_for_more_packets': 3}
+
+== /proc/33328/status
+Name:	lifecycle_manag
+Umask:	0022
+State:	S (sleeping)
+Tgid:	33328
+Ngid:	0
+Pid:	33328
+PPid:	33230
+TracerPid:	0
+Uid:	1000	1000	1000	1000
+Gid:	1000	1000	1000	1000
+FDSize:	128
+Groups:	4 20 24 25 27 29 30 44 46 100 107 1000 
+NStgid:	33328
+NSpid:	33328
+NSpgid:	33230
+NSsid:	33230
+Kthread:	0
+VmPeak:	  977400 kB
+VmSize:	  911512 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	   45568 kB
+VmRSS:	   45568 kB
+RssAnon:	   17408 kB
+RssFile:	   25216 kB
+RssShmem:	    2944 kB
+VmData:	  149776 kB
+VmStk:	     140 kB
+VmExe:	       4 kB
+VmLib:	   21672 kB
+VmPTE:	     276 kB
+VmSwap:	       0 kB
+HugetlbPages:	       0 kB
+CoreDumping:	0
+THP_enabled:	1
+untag_mask:	0xffffffffffffffff
+Threads:	17
+SigQ:	3/30193
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000000000000
+SigIgn:	0000000000000000
+SigCgt:	0000000100004002
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	000001ffffffffff
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	0
+Seccomp_filters:	0
+Speculation_Store_Bypass:	thread vulnerable
+SpeculationIndirectBranch:	conditional enabled
+Cpus_allowed:	ffff
+Cpus_allowed_list:	0-15
+Mems_allowed:	00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000000,00000001
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	11982
+nonvoluntary_ctxt_switches:	260
+thread states: {'S futex_wait_queue': 13, 'S unix_stream_read_generic': 1, 'S __skb_wait_for_more_packets': 3}

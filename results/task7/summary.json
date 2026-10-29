@@ -1,0 +1,845 @@
+{
+  "n_runs": 12,
+  "source_identity": {
+    "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+    "dirty": true,
+    "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+    "src_files": 51,
+    "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+  },
+  "post_identity_equal": true,
+  "provenance_mismatches": [],
+  "params_sha256": [
+    "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c"
+  ],
+  "rows": [
+    {
+      "run_id": "t7_turn_01",
+      "scenario": "turn",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.07257282595243521,
+        -0.08368405152972458
+      ],
+      "gt_at_result_vs_goal": [
+        0.08179388013529297,
+        -0.08636701897860166
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.6820087024088525,
+      "map_clearance": 0.2352542725572168,
+      "centre_pillar_clearance": 0.8351189415702014,
+      "max_tilt": 0.005692476326689617,
+      "odom_drift": [
+        0.011066971083411923,
+        0.003000566474192604
+      ],
+      "time_to_goal": 12.981,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 0.970433891999951,
+      "tf_estimate_vs_gt": [
+        0.036708096233718686,
+        -0.020001989458921173
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.034491726392730356,
+        -0.019895706904024868
+      ],
+      "post_settle": 0.2309999999999981,
+      "max_cmd": [
+        0.14119133353233337,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 3,
+      "rtf": 0.999405070737332,
+      "streams_ready_s": 5.00700074300039,
+      "nav2_active_s": 9.012325676000728,
+      "stop_wall_s": 4.257703473999754,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_turn_02",
+      "scenario": "turn",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.09952735232568631,
+        -0.054482015873964056
+      ],
+      "gt_at_result_vs_goal": [
+        0.10534923521664971,
+        -0.05469810685335563
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.67943469347068,
+      "map_clearance": 0.23526571492462658,
+      "centre_pillar_clearance": 0.8325659427059711,
+      "max_tilt": 0.005692476463286109,
+      "odom_drift": [
+        0.011006183008887794,
+        0.0030005668852376354
+      ],
+      "time_to_goal": 11.721000000000002,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 0.9379736383426497,
+      "tf_estimate_vs_gt": [
+        0.04612432598609281,
+        -0.026993504690480563
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.04270560226098839,
+        -0.026772322214372313
+      ],
+      "post_settle": 0.19499999999999673,
+      "max_cmd": [
+        0.1416630893945694,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.0810000000000013,
+      "controller_rate_warnings": 2,
+      "rtf": 0.999834257148498,
+      "streams_ready_s": 4.679271401999358,
+      "nav2_active_s": 8.687457580999762,
+      "stop_wall_s": 1.676521906999369,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_turn_03",
+      "scenario": "turn",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.08959661009058328,
+        -0.0803421730571443
+      ],
+      "gt_at_result_vs_goal": [
+        0.0962386123518665,
+        -0.08089922047747433
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.6754337618398346,
+      "map_clearance": 0.23528509335650286,
+      "centre_pillar_clearance": 0.8286103369982698,
+      "max_tilt": 0.005692476620086691,
+      "odom_drift": [
+        0.011991446172096772,
+        0.006000567008248407
+      ],
+      "time_to_goal": 11.445,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 0.9454272855200846,
+      "tf_estimate_vs_gt": [
+        0.02600225996569879,
+        -0.01607197235140534
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.024784992362138807,
+        -0.015670090420972116
+      ],
+      "post_settle": 0.1769999999999996,
+      "max_cmd": [
+        0.14357700943946838,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08399999999999963,
+      "controller_rate_warnings": 1,
+      "rtf": 0.9994874627417925,
+      "streams_ready_s": 4.851528615999996,
+      "nav2_active_s": 8.85779386500053,
+      "stop_wall_s": 3.2634117750003497,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_around_01",
+      "scenario": "around",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.11154867194674968,
+        0.03716754838917458
+      ],
+      "gt_at_result_vs_goal": [
+        0.11948288529448375,
+        0.037164824564537714
+      ],
+      "within_checker_tolerance": false,
+      "pillar_clearance": 0.2360561860218399,
+      "map_clearance": 0.2062069262191612,
+      "centre_pillar_clearance": 0.38908179573935375,
+      "max_tilt": 0.005692476167661124,
+      "odom_drift": [
+        0.026338832303129896,
+        0.003000562642594177
+      ],
+      "time_to_goal": 20.217,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 2.17267117832029,
+      "tf_estimate_vs_gt": [
+        0.036258549639567504,
+        -0.028131598434037938
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.03277083476014399,
+        -0.027883941195792083
+      ],
+      "post_settle": 0.21000000000000085,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 5,
+      "rtf": 0.9995460339474679,
+      "streams_ready_s": 4.861529683000299,
+      "nav2_active_s": 8.867490724999698,
+      "stop_wall_s": 1.6590196440001819,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_around_02",
+      "scenario": "around",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.0897270554078273,
+        0.041174805266863165
+      ],
+      "gt_at_result_vs_goal": [
+        0.09775411147985201,
+        0.041041152110815056
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.24532770996427775,
+      "map_clearance": 0.19622454978085774,
+      "centre_pillar_clearance": 0.3984115867589375,
+      "max_tilt": 0.005692476442109496,
+      "odom_drift": [
+        0.025632416757038413,
+        0.003000566844244204
+      ],
+      "time_to_goal": 19.383000000000003,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 1,
+      "gt_path_length": 2.1840051528267415,
+      "tf_estimate_vs_gt": [
+        0.03323494533000476,
+        -0.004193904982780106
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.03362411908481663,
+        -0.0038144411900630885
+      ],
+      "post_settle": 0.20400000000000063,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 1,
+      "rtf": 0.9999803165923692,
+      "streams_ready_s": 4.656760486000167,
+      "nav2_active_s": 8.66509976999987,
+      "stop_wall_s": 1.6430268969997996,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_around_03",
+      "scenario": "around",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.06897094569259754,
+        0.039382404071670124
+      ],
+      "gt_at_result_vs_goal": [
+        0.07496038747114538,
+        0.03938240589761987
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.2406377803201479,
+      "map_clearance": 0.20295687063823864,
+      "centre_pillar_clearance": 0.3937575372901362,
+      "max_tilt": 0.005692476402515817,
+      "odom_drift": [
+        0.02589999880171393,
+        0.0015005664438105168
+      ],
+      "time_to_goal": 19.389000000000003,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 2.203446158742786,
+      "tf_estimate_vs_gt": [
+        0.05117149524322658,
+        -0.0005598546245610056
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.05118296826513324,
+        -0.00020921992853131094
+      ],
+      "post_settle": 0.1980000000000004,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08399999999999963,
+      "controller_rate_warnings": 3,
+      "rtf": 0.9985789627023446,
+      "streams_ready_s": 4.6374723549997725,
+      "nav2_active_s": 8.643942279999465,
+      "stop_wall_s": 2.038933306999752,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_start2_01",
+      "scenario": "start2",
+      "nav_ok": false,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [
+        "T10"
+      ],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.12076144064145898,
+        0.021960013951968695
+      ],
+      "gt_at_result_vs_goal": [
+        0.12661423812602504,
+        0.02227935362043734
+      ],
+      "within_checker_tolerance": false,
+      "pillar_clearance": 0.2436392104121439,
+      "map_clearance": 0.19287904696401975,
+      "centre_pillar_clearance": 0.39673421312789914,
+      "max_tilt": 0.005692477075048681,
+      "odom_drift": [
+        0.012117277098284368,
+        0.0011982128228849032
+      ],
+      "time_to_goal": 19.284,
+      "recoveries": 1,
+      "progress_failures": 1,
+      "behaviors_run": [],
+      "first_plan_reversals": 15,
+      "plans_with_reversals": 8,
+      "gt_path_length": 1.4107217369828884,
+      "tf_estimate_vs_gt": [
+        0.06042117872075513,
+        -0.02827359326909498
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.05458559838333038,
+        -0.028412026934053536
+      ],
+      "post_settle": 0.22800000000000153,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 3,
+      "rtf": 0.9996974511361945,
+      "streams_ready_s": 4.633265350999864,
+      "nav2_active_s": 8.641496764999829,
+      "stop_wall_s": 2.0420960060000652,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "5598c0def6951915b1ce4aa926ca44b143064d37259b74b1a8996baa3f94a1f3",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_start2_02",
+      "scenario": "start2",
+      "nav_ok": false,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [
+        "T10"
+      ],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.08338251724436284,
+        -0.021445246635229953
+      ],
+      "gt_at_result_vs_goal": [
+        0.0861058915643001,
+        -0.021433736265199954
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.2349603938560547,
+      "map_clearance": 0.20636031286841855,
+      "centre_pillar_clearance": 0.38866471865169605,
+      "max_tilt": 0.005692476211641331,
+      "odom_drift": [
+        0.011907372475550642,
+        0.003000566655023018
+      ],
+      "time_to_goal": 21.069000000000003,
+      "recoveries": 1,
+      "progress_failures": 1,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 6,
+      "gt_path_length": 1.4747309860618938,
+      "tf_estimate_vs_gt": [
+        0.060375319166456484,
+        -0.025977773715052166
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.06022713231437605,
+        -0.025977774213863377
+      ],
+      "post_settle": 0.23699999999999477,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 3,
+      "rtf": 0.9998407960082576,
+      "streams_ready_s": 4.640476201999263,
+      "nav2_active_s": 8.648424949999935,
+      "stop_wall_s": 1.8982370570001876,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "5598c0def6951915b1ce4aa926ca44b143064d37259b74b1a8996baa3f94a1f3",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_start2_03",
+      "scenario": "start2",
+      "nav_ok": false,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [
+        "T10"
+      ],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.08719034581284262,
+        -0.030511631597267105
+      ],
+      "gt_at_result_vs_goal": [
+        0.09163047648955133,
+        -0.030250802207041794
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.23002700136093343,
+      "map_clearance": 0.2124430554300898,
+      "centre_pillar_clearance": 0.38350895336626234,
+      "max_tilt": 0.005692476491622324,
+      "odom_drift": [
+        0.012755846422722254,
+        0.0075005634242177885
+      ],
+      "time_to_goal": 20.642999999999997,
+      "recoveries": 1,
+      "progress_failures": 1,
+      "behaviors_run": [],
+      "first_plan_reversals": 15,
+      "plans_with_reversals": 4,
+      "gt_path_length": 1.4485126295600683,
+      "tf_estimate_vs_gt": [
+        0.051830476307973834,
+        -0.02470740773455482
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.051098051333062264,
+        -0.024708389654701346
+      ],
+      "post_settle": 0.23100000000000165,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 2,
+      "rtf": 0.999618953128865,
+      "streams_ready_s": 4.8531747159995575,
+      "nav2_active_s": 8.859169921999637,
+      "stop_wall_s": 1.4678191879993392,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "5598c0def6951915b1ce4aa926ca44b143064d37259b74b1a8996baa3f94a1f3",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_heldout_01",
+      "scenario": "heldout",
+      "nav_ok": true,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.06275859397300776,
+        -0.030621666157152342
+      ],
+      "gt_at_result_vs_goal": [
+        0.0660695326551922,
+        0.10119891660202218
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.24450229860962433,
+      "map_clearance": 0.19434711315046466,
+      "centre_pillar_clearance": 0.39759944271351555,
+      "max_tilt": 0.005692476166408834,
+      "odom_drift": [
+        0.03159611007166241,
+        0.004500731867693931
+      ],
+      "time_to_goal": 35.628,
+      "recoveries": 0,
+      "progress_failures": 0,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 3.3436091001155024,
+      "tf_estimate_vs_gt": [
+        0.027532560507696358,
+        0.007463904819347444
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.02645417704835541,
+        0.007605842999571788
+      ],
+      "post_settle": 0.5309999999999988,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08399999999999963,
+      "controller_rate_warnings": 8,
+      "rtf": 0.9953653007880245,
+      "streams_ready_s": 4.650902965000569,
+      "nav2_active_s": 8.655837428000268,
+      "stop_wall_s": 1.645262862999516,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_heldout_02",
+      "scenario": "heldout",
+      "nav_ok": false,
+      "shutdown": "ok",
+      "error": null,
+      "failed_gated": [
+        "T10"
+      ],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.041131099937938,
+        0.0037692287948500876
+      ],
+      "gt_at_result_vs_goal": [
+        0.041994625026887,
+        0.11674379752192475
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.2319302273359181,
+      "map_clearance": 0.18959288528517415,
+      "centre_pillar_clearance": 0.3850788196103331,
+      "max_tilt": 0.005692476138917087,
+      "odom_drift": [
+        0.02695099617907808,
+        0.008224528658762323
+      ],
+      "time_to_goal": 39.096,
+      "recoveries": 1,
+      "progress_failures": 1,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 3.4169290556427074,
+      "tf_estimate_vs_gt": [
+        0.008338646303686605,
+        0.014282329649209169
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.005435464604527999,
+        0.008281747255809657
+      ],
+      "post_settle": 0.5040000000000049,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 6,
+      "rtf": 0.9998383654741184,
+      "streams_ready_s": 4.891620143000182,
+      "nav2_active_s": 8.899533291000807,
+      "stop_wall_s": 1.5489092979996713,
+      "hang_diag_captured": false,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    },
+    {
+      "run_id": "t7_heldout_03",
+      "scenario": "heldout",
+      "nav_ok": false,
+      "shutdown": "nav2_escalation(amcl-6,behavior_server-12,collision_monitor-16,lifecycle_manager-18,opennav_docking-17,route_server-11)",
+      "error": null,
+      "failed_gated": [
+        "T10"
+      ],
+      "status": "SUCCEEDED",
+      "final_gt_vs_goal": [
+        0.0518681097059275,
+        0.003266252389170665
+      ],
+      "gt_at_result_vs_goal": [
+        0.054846359196585995,
+        0.1364368347165099
+      ],
+      "within_checker_tolerance": true,
+      "pillar_clearance": 0.24142731857476976,
+      "map_clearance": 0.18948120483293962,
+      "centre_pillar_clearance": 0.3944792216915376,
+      "max_tilt": 0.005692476214652922,
+      "odom_drift": [
+        0.03298052124130318,
+        0.009000752021045683
+      ],
+      "time_to_goal": 37.035,
+      "recoveries": 1,
+      "progress_failures": 1,
+      "behaviors_run": [],
+      "first_plan_reversals": 0,
+      "plans_with_reversals": 0,
+      "gt_path_length": 3.374088559947769,
+      "tf_estimate_vs_gt": [
+        0.06455821237515474,
+        -0.04720927068048364
+      ],
+      "amcl_vs_gt_time_matched": [
+        0.06520685823072073,
+        -0.04825173841379771
+      ],
+      "post_settle": 0.5399999999999991,
+      "max_cmd": [
+        0.15,
+        0.5
+      ],
+      "watchdog_timeouts_during_goal": 0,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "controller_rate_warnings": 2,
+      "rtf": 0.9980378369430765,
+      "streams_ready_s": 4.9574661560000095,
+      "nav2_active_s": 8.962831214000289,
+      "stop_wall_s": 11.223377724000784,
+      "hang_diag_captured": true,
+      "leftover_processes": [],
+      "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "effective_params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+      "source": {
+        "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+        "dirty": true,
+        "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+        "src_files": 51,
+        "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+      }
+    }
+  ],
+  "per_scenario": {
+    "turn": {
+      "n": 3,
+      "nav_ok": 3,
+      "shutdown_ok": 3,
+      "pos_err_range": [
+        0.07257282595243521,
+        0.09952735232568631
+      ],
+      "yaw_err_abs_max": 0.08368405152972458,
+      "pillar_clearance_min": 0.6754337618398346,
+      "map_clearance_min": 0.2352542725572168
+    },
+    "around": {
+      "n": 3,
+      "nav_ok": 3,
+      "shutdown_ok": 3,
+      "pos_err_range": [
+        0.06897094569259754,
+        0.11154867194674968
+      ],
+      "yaw_err_abs_max": 0.041174805266863165,
+      "pillar_clearance_min": 0.2360561860218399,
+      "map_clearance_min": 0.19622454978085774
+    },
+    "start2": {
+      "n": 3,
+      "nav_ok": 0,
+      "shutdown_ok": 3,
+      "pos_err_range": [
+        0.08338251724436284,
+        0.12076144064145898
+      ],
+      "yaw_err_abs_max": 0.030511631597267105,
+      "pillar_clearance_min": 0.23002700136093343,
+      "map_clearance_min": 0.19287904696401975
+    },
+    "heldout": {
+      "n": 3,
+      "nav_ok": 1,
+      "shutdown_ok": 2,
+      "pos_err_range": [
+        0.041131099937938,
+        0.06275859397300776
+      ],
+      "yaw_err_abs_max": 0.030621666157152342,
+      "pillar_clearance_min": 0.2319302273359181,
+      "map_clearance_min": 0.18948120483293962
+    }
+  }
+}

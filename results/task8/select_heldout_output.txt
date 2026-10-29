@@ -1,0 +1,1 @@
+draw 277: start (0.2, -1.75, 0.26) goal (1.85, 0.5, -2.77) distance 2.790 heading change -3.030 blocked_by_pillar False

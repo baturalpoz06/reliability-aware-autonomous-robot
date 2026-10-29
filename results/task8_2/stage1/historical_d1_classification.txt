@@ -1,0 +1,18 @@
+Task 8.1 D1 = AMCL stamp - last GT sample at or before it; pre-registered threshold 0.010 s (classification unchanged)
+results/task8_1/regression/t81_reg_around.json          D1=0.0150 FAIL(>0.010)  T9pass=True lag=[0.023999999999997357, 0.036000000000000004] gtclk=[-0.16500000000000004, -0.0030000000000001137, 0.0]
+results/task8_1/regression/t81_reg_heldout.json         D1=0.0150 FAIL(>0.010)  T9pass=True lag=[0.02400000000000091, 0.03900000000000001] gtclk=[-0.1949999999999994, 0.0, 0.0]
+results/task8_1/regression/t81_reg_heldout8.json        D1=0.0120 FAIL(>0.010)  T9pass=False lag=[0.023999999999997357, 0.036000000000000004] gtclk=[-0.22199999999999953, 0.0, 0.0]
+results/task8_1/regression/t81_reg_rotate.json          D1=0.0060 pass          T9pass=True lag=[0.023999999999997357, 0.04500000000000001] gtclk=[-0.1739999999999995, 0.0, 0.0]
+results/task8_1/regression/t81_reg_start2.json          D1=0.0000 pass          T9pass=False lag=[0.021000000000000796, 0.056999999999999995] gtclk=[-0.24899999999999967, 0.0, 0.0]
+results/task8_1/regression/t81_reg_turn.json            D1=0.0060 pass          T9pass=True lag=[0.02400000000000091, 0.036000000000000004] gtclk=[-0.26400000000000023, 0.0, 0.0030000000000001137]
+results/task8_1/regression/t81_reg_unmapped.json        D1=0.0150 FAIL(>0.010)  T9pass=True lag=[0.021000000000000796, 0.036000000000000004] gtclk=[-1.3949999999999996, 0.0, 0.0030000000000001137]
+results/task8_1/stage2/t81_nc_immobile_P.json           D1=0.0090 pass          T9pass=True lag=[0.03900000000000001, 0.03900000000000001] gtclk=[-0.20700000000000074, 0.0, 0.0030000000000001137]
+results/task8_1/stage2/t81_nc_immobile_R.json           D1=0.0090 pass          T9pass=True lag=[0.048000000000000015, 0.048000000000000015] gtclk=[-0.18900000000000006, 0.0, 0.0030000000000001137]
+results/task8_1/stage2/t81_nc_transblock_P.json         D1=0.0060 pass          T9pass=True lag=[0.021000000000000796, 0.03900000000000001] gtclk=[-0.2400000000000002, 0.0, 0.0030000000000143245]
+results/task8_1/stage2/t81_nc_transblock_R.json         D1=0.0030 pass          T9pass=True lag=[0.021000000000000796, 0.048000000000000015] gtclk=[-0.24300000000000033, 0.0, 0.0030000000000001137]
+results/task8_1/stage2/t81_pc_rotate_P.json             D1=0.0060 pass          T9pass=True lag=[0.02400000000000091, 0.03900000000000001] gtclk=[-0.23399999999999999, 0.0, 0.023999999999999133]
+results/task8_1/stage2/t81_pc_rotate_R.json             D1=0.0090 pass          T9pass=True lag=[0.023999999999997357, 0.03900000000000001] gtclk=[-0.18900000000000006, 0.0, 0.0]
+results/task8_1/stage2/t81_pc_unmapped_R.json           D1=0.0000 pass          T9pass=True lag=[0.023999999999993804, 0.048000000000000015] gtclk=[-1.4819999999999975, 0.0, 0.0030000000000001137]
+results/task8_1/stage4/t81_f3_pillar_rot_40.json        D1=0.0090 pass          T9pass=True lag=[0.04200000000000001, 0.04200000000000001] gtclk=[-0.22799999999999976, 0.0, 0.0030000000000001137]
+results/task8_1/stage4/t81_f3_pillar_rot_42.json        D1=0.0150 FAIL(>0.010)  T9pass=True lag=[0.023999999999997357, 0.04200000000000001] gtclk=[-0.21300000000000008, 0.0, 0.0]
+n=16, D1>0.010: 5

@@ -1,0 +1,2 @@
+# Task 8.3: experiment evidence under results/ (e.g. results/task8_1/plugin_probe, a CMake probe) is not a
+# workspace package; this file stops colcon from discovering it during an ordinary colcon build.

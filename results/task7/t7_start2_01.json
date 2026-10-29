@@ -1,0 +1,1796 @@
+{
+  "run_id": "t7_start2_01",
+  "mode": "scenario",
+  "scenario": "start2",
+  "scenario_def": {
+    "start": [
+      -0.55,
+      -0.55,
+      1.5707963267948966
+    ],
+    "goal": [
+      -2.0,
+      -0.5,
+      3.141592653589793
+    ],
+    "purpose": "different start pose and orientation (between four pillars, facing +y): +90 deg turn, then west through the gap between pillars (-1.1, -1.1) and (-1.1, 0)"
+  },
+  "launch_cmd": [
+    "ros2",
+    "launch",
+    "rar_sim_bringup",
+    "nav2_headless.launch.py",
+    "x_pose:=-0.55",
+    "y_pose:=-0.55",
+    "yaw:=1.5707963267948966"
+  ],
+  "effective_params_sha256": "5598c0def6951915b1ce4aa926ca44b143064d37259b74b1a8996baa3f94a1f3",
+  "started": "2026-10-18T11:39:24.394045",
+  "domain_id": 173,
+  "prereg_sha256": "133872177817d73ee2ad889045e2003eb17fd90e8985912a193adee9108b661d",
+  "params_sha256": "8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c",
+  "map_pgm_sha256": "0103b9dfaa3b79592af71cc35d64f69cfbd3565d173160820ad8ef56cd27b3fc",
+  "loadavg_at_start": "2.74 2.12 1.82 1/641 42211",
+  "package_versions": [
+    "ros-jazzy-gz-sim-vendor 0.0.13-1noble.20260905.073557",
+    "ros-jazzy-nav2-minimal-tb3-sim 1.0.1-1noble.20261006.041307",
+    "ros-jazzy-ros-gz-bridge 1.0.24-1noble.20260920.234644",
+    "ros-jazzy-ros-gz-sim 1.0.24-1noble.20261006.035056"
+  ],
+  "tolerances": {
+    "scan_median_err": 0.05,
+    "scan_within": 0.1,
+    "scan_within_frac": 0.8,
+    "init_pos": 0.1,
+    "init_yaw": 0.05,
+    "odom_tf_rate_hz": 27.77777777777778,
+    "odom_tf_rate_rel": 0.1,
+    "odom_tf_lag": 0.1,
+    "map_odom_stamp": [
+      -0.5,
+      1.1
+    ],
+    "rtf_min": 0.8,
+    "rest_disp": 0.005,
+    "wd_zero_after": 0.75,
+    "wd_settle": 1.5,
+    "wd_hold": 1.0,
+    "wd_min_disp": 0.05,
+    "goal_pos": 0.3,
+    "goal_yaw": 0.3,
+    "loc_pos": 0.1,
+    "loc_yaw": 0.05,
+    "goal_time": 30.0,
+    "clearance": 0.22,
+    "post_settle": 2.0,
+    "post_quiet": 1.0,
+    "settle_v": 0.01,
+    "cmd_eps": 1e-06,
+    "a1_scan_median_err": 0.075,
+    "a1_scan_min_signed": -0.025
+  },
+  "error": null,
+  "stage_reached": "goal",
+  "source": {
+    "git_head": "a87e54032081d349580dfe0b8a1dfee3951905d5",
+    "dirty": true,
+    "src_fingerprint": "852c3c42d8d40833e78e6f452a84b939c6ffd9cb881fe60beeeab4616a614e0b",
+    "src_files": 51,
+    "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+  },
+  "streams_ready_s": 4.633265350999864,
+  "nav2_active_s": 8.641496764999829,
+  "stationary": {
+    "lifecycle": {
+      "map_server": "active",
+      "amcl": "active",
+      "controller_server": "active",
+      "smoother_server": "active",
+      "planner_server": "active",
+      "route_server": "active",
+      "behavior_server": "active",
+      "bt_navigator": "active",
+      "waypoint_follower": "active",
+      "velocity_smoother": "active",
+      "collision_monitor": "active",
+      "docking_server": "active"
+    },
+    "action_available": true,
+    "map": {
+      "width": 384,
+      "height": 384,
+      "resolution": 0.05000000074505806,
+      "origin": [
+        -10.0,
+        -10.0
+      ],
+      "data_matches_file": true
+    },
+    "scan_vs_map": {
+      "n": 360,
+      "median": 0.036779499053944065,
+      "p90": 1.1373059749603274,
+      "frac_within": 0.8611111111111112
+    },
+    "gt_pose": [
+      -0.549999875361622,
+      -0.5505142095889427,
+      1.5707900958282015
+    ],
+    "amcl_pose": [
+      0.201,
+      -0.5500000000000556,
+      -0.5500000000000556,
+      1.5707963267948963
+    ],
+    "diagnostics": {
+      "map_odom_stamp_eq_scan_stamp_plus_1s": [
+        49,
+        49
+      ],
+      "odom_tf_stamp_in_odom_msgs": [
+        275,
+        275
+      ],
+      "clock_at_rx_minus_odom_tf_stamp": [
+        -0.3929999999999998,
+        0.0,
+        0.0030000000000001137
+      ],
+      "map_base_scan_at_scan_stamp": 1,
+      "scan_signed": {
+        "boundary": {
+          "median_signed": 0.03588914871214666,
+          "mean_signed": 0.22830323573615824,
+          "median_abs": 0.036779499053944065,
+          "frac_abs_within_0p10": 0.8611111111111112
+        },
+        "cell_centre": {
+          "median_signed": 0.01862796865323113,
+          "mean_signed": 0.2121159945140726,
+          "median_abs": 0.025113045271303314,
+          "frac_abs_within_0p10": 0.8722222222222222
+        },
+        "sectors": {
+          "front": {
+            "n": 90,
+            "median_signed": 0.03588914871214666
+          },
+          "left": {
+            "n": 90,
+            "median_signed": 0.05047287940979417
+          },
+          "back": {
+            "n": 90,
+            "median_signed": 0.0351756095886282
+          },
+          "right": {
+            "n": 90,
+            "median_signed": 0.0170478820800819
+          }
+        }
+      }
+    },
+    "amcl_vs_gt_init": [
+      0.0005142096039926033,
+      6.2309666948312525e-06
+    ],
+    "tf": {
+      "lookups": {
+        "map->base_footprint": 1,
+        "odom->base_footprint": 1,
+        "base_link->base_scan": 1
+      },
+      "parents": {
+        "wheel_left_link": [
+          "base_link"
+        ],
+        "wheel_right_link": [
+          "base_link"
+        ],
+        "base_footprint": [
+          "odom"
+        ],
+        "odom": [
+          "map"
+        ]
+      },
+      "multi_parent": [],
+      "child_rates": {
+        "wheel_left_link": 13.79724055188962,
+        "wheel_right_link": 13.79724055188962,
+        "base_footprint": 27.49450109978004,
+        "odom": 4.899020195960808
+      },
+      "odom_lag": 0.0030000000000001137,
+      "map_odom_minus_clock": 1.375,
+      "map_odom_minus_clock_min": 0.9699999999999989
+    },
+    "cmd_vel_graph": {
+      "publishers": [
+        "collision_monitor"
+      ],
+      "types": [
+        "geometry_msgs/msg/Twist"
+      ],
+      "subscribers": [
+        "ros_gz_bridge"
+      ]
+    },
+    "scan_qos": {
+      "publisher": [
+        "RELIABLE"
+      ],
+      "subscribers": [
+        "BEST_EFFORT",
+        "BEST_EFFORT",
+        "BEST_EFFORT",
+        "BEST_EFFORT"
+      ],
+      "subscriber_nodes": [
+        "amcl",
+        "local_costmap",
+        "global_costmap",
+        "collision_monitor"
+      ]
+    },
+    "message_filter": {
+      "active_marker_found": true,
+      "count": 0,
+      "first": []
+    },
+    "rtf": 1.0455026307929003,
+    "window_sim_s": 10.002,
+    "rest_disp": 0.0,
+    "nonzero_cmd_vel": 0
+  },
+  "stationary_checks": [
+    {
+      "id": "S1",
+      "name": "lifecycle_all_active",
+      "pass": true,
+      "value": {
+        "map_server": "active",
+        "amcl": "active",
+        "controller_server": "active",
+        "smoother_server": "active",
+        "planner_server": "active",
+        "route_server": "active",
+        "behavior_server": "active",
+        "bt_navigator": "active",
+        "waypoint_follower": "active",
+        "velocity_smoother": "active",
+        "collision_monitor": "active",
+        "docking_server": "active"
+      },
+      "limit": "active",
+      "info": false
+    },
+    {
+      "id": "S2",
+      "name": "navigate_to_pose_available",
+      "pass": true,
+      "value": true,
+      "limit": true,
+      "info": false
+    },
+    {
+      "id": "S3",
+      "name": "map_matches_file",
+      "pass": true,
+      "value": {
+        "width": 384,
+        "height": 384,
+        "resolution": 0.05000000074505806,
+        "origin": [
+          -10.0,
+          -10.0
+        ],
+        "data_matches_file": true
+      },
+      "limit": "384x384, 0.05, -10,-10",
+      "info": false
+    },
+    {
+      "id": "S4_prereg",
+      "name": "scan_matches_map_at_gt_pose",
+      "pass": true,
+      "value": {
+        "n": 360,
+        "median": 0.036779499053944065,
+        "p90": 1.1373059749603274,
+        "frac_within": 0.8611111111111112
+      },
+      "limit": [
+        0.05,
+        0.1,
+        0.8
+      ],
+      "info": true
+    },
+    {
+      "id": "S4",
+      "name": "scan_matches_map_amendment1",
+      "pass": true,
+      "value": {
+        "median_abs": 0.036779499053944065,
+        "frac_within": 0.8611111111111112,
+        "median_signed": 0.03588914871214666
+      },
+      "limit": [
+        0.075,
+        0.8,
+        -0.025
+      ],
+      "info": false
+    },
+    {
+      "id": "S5",
+      "name": "initial_amcl_vs_gt",
+      "pass": true,
+      "value": [
+        0.0005142096039926033,
+        6.2309666948312525e-06
+      ],
+      "limit": [
+        0.1,
+        0.05
+      ],
+      "info": false
+    },
+    {
+      "id": "S6",
+      "name": "tf_lookups_unique_parents_odom_rate",
+      "pass": true,
+      "value": {
+        "lookups": {
+          "map->base_footprint": 1,
+          "odom->base_footprint": 1,
+          "base_link->base_scan": 1
+        },
+        "multi_parent": [],
+        "odom_rate": 27.49450109978004
+      },
+      "limit": "unique, ~27.8 Hz",
+      "info": false
+    },
+    {
+      "id": "S7_prereg",
+      "name": "tf_stamps_vs_probe_clock",
+      "pass": false,
+      "value": {
+        "odom_lag": 0.0030000000000001137,
+        "map_odom_minus_clock": 1.375
+      },
+      "limit": [
+        0.1,
+        [
+          -0.5,
+          1.1
+        ]
+      ],
+      "info": true
+    },
+    {
+      "id": "S7",
+      "name": "tf_stamps_vs_source_amendment1",
+      "pass": true,
+      "value": {
+        "map_odom=scan+1s": [
+          49,
+          49
+        ],
+        "odom_tf_in_odom": [
+          275,
+          275
+        ],
+        "map_base_scan_at_scan_stamp": 1,
+        "odom_lag": 0.0030000000000001137
+      },
+      "limit": "all matched, lag <= 0.1 s",
+      "info": false
+    },
+    {
+      "id": "S8",
+      "name": "single_cmd_vel_owner",
+      "pass": true,
+      "value": {
+        "publishers": [
+          "collision_monitor"
+        ],
+        "types": [
+          "geometry_msgs/msg/Twist"
+        ],
+        "subscribers": [
+          "ros_gz_bridge"
+        ]
+      },
+      "limit": "collision_monitor -> ros_gz_bridge, Twist",
+      "info": false
+    },
+    {
+      "id": "S9",
+      "name": "scan_qos_compatible",
+      "pass": true,
+      "value": {
+        "publisher": [
+          "RELIABLE"
+        ],
+        "subscribers": [
+          "BEST_EFFORT",
+          "BEST_EFFORT",
+          "BEST_EFFORT",
+          "BEST_EFFORT"
+        ],
+        "subscriber_nodes": [
+          "amcl",
+          "local_costmap",
+          "global_costmap",
+          "collision_monitor"
+        ]
+      },
+      "limit": "compatible",
+      "info": false
+    },
+    {
+      "id": "S10",
+      "name": "no_message_filter_drops",
+      "pass": true,
+      "value": {
+        "active_marker_found": true,
+        "count": 0,
+        "first": []
+      },
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "S11",
+      "name": "rtf",
+      "pass": true,
+      "value": 1.0455026307929003,
+      "limit": 0.8,
+      "info": false
+    },
+    {
+      "id": "S12",
+      "name": "at_rest",
+      "pass": true,
+      "value": [
+        0.0,
+        0
+      ],
+      "limit": [
+        0.005,
+        0
+      ],
+      "info": false
+    }
+  ],
+  "goal": {
+    "accepted": true,
+    "goal": [
+      -2.0,
+      -0.5,
+      3.141592653589793
+    ],
+    "status": "SUCCEEDED",
+    "timed_out": false,
+    "start_gt": [
+      -0.549999875361622,
+      -0.5505142095889427,
+      1.5707900958282015
+    ],
+    "start_amcl": [
+      -0.5500000000000556,
+      -0.5500000000000556,
+      1.5707963267948963
+    ],
+    "time_to_goal": 19.284,
+    "wall_to_goal": 19.289836118000494,
+    "rtf": 0.9996974511361945,
+    "final_gt": [
+      -1.9295472460426428,
+      -0.5980802477852942,
+      -3.119632639637825
+    ],
+    "final_gt_vs_goal": [
+      0.12076144064145898,
+      0.021960013951968695
+    ],
+    "gt_at_result_vs_goal": [
+      0.12661423812602504,
+      0.02227935362043734
+    ],
+    "final_amcl": [
+      -1.7264178586072,
+      -0.5394660111689509,
+      -3.1207175573987556
+    ],
+    "amcl_stamp": 33.0,
+    "final_amcl_vs_gt": [
+      0.21141706831288454,
+      -0.0010849177609304483
+    ],
+    "amcl_vs_gt_time_matched": [
+      0.05458559838333038,
+      -0.028412026934053536
+    ],
+    "tf_estimate": [
+      -1.9104464140447046,
+      -0.5407576775795544,
+      3.1352790742726664
+    ],
+    "tf_estimate_vs_gt": [
+      0.06042117872075513,
+      -0.02827359326909498
+    ],
+    "amcl_updates_during_goal": 17,
+    "gt_path_length": 1.4107217369828884,
+    "clearance": 0.39673421312789914,
+    "post_settle": 0.22800000000000153,
+    "last_cmd_zero": true,
+    "nonzero_after_quiet": 0,
+    "max_cmd": [
+      0.15,
+      0.5
+    ],
+    "n_cmd_vel_msgs": 393,
+    "plans": 20,
+    "plan_poses": 6,
+    "feedback": 1927,
+    "feedback_first_last": [
+      0.0,
+      0.120710588991642
+    ],
+    "recoveries": 1,
+    "t_send": 15.171,
+    "t_result": 34.455,
+    "actuator": {
+      "msgs_during_goal": 385,
+      "nonzero_during_goal": 383,
+      "max_input_gap_during_goal": 0.08100000000000307,
+      "timeouts_during_goal": 0,
+      "reasons_during_goal": [
+        "input",
+        "repeat"
+      ],
+      "last_cmd_after_result": [
+        38.412,
+        0.0,
+        0.0,
+        "repeat"
+      ],
+      "nonzero_after_quiet": 0
+    },
+    "scenario_start": [
+      -0.55,
+      -0.55,
+      1.5707963267948966
+    ],
+    "pillar_clearance": 0.2436392104121439,
+    "pillar_clearance_at": [
+      [
+        -1.0975805397384255,
+        -0.5530323106509151,
+        -3.111076518971878
+      ],
+      [
+        -1.1,
+        -1.1
+      ]
+    ],
+    "map_clearance": 0.19287904696401975,
+    "map_clearance_at": [
+      [
+        -1.1164024173654774,
+        -0.5535118843843431,
+        -3.1029679056335713
+      ],
+      [
+        -1.125,
+        -0.9249999999999989
+      ]
+    ],
+    "centre_pillar_clearance": 0.39673421312789914,
+    "max_tilt": 0.005692477075048681,
+    "odom_drift": [
+      0.012117277098284368,
+      0.0011982128228849032
+    ],
+    "gt_heading_change": 1.5927625717135598,
+    "straight_line_blocked": false,
+    "plan_first": {
+      "t": 0.006000000000000227,
+      "length": 1.9049263974533035,
+      "reversals": 15,
+      "centre_pillar_clearance": 0.3980136207131907,
+      "poses": [
+        [
+          -0.55,
+          -0.55
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.594
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.594
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.594
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.594
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.594
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.584,
+          -0.593
+        ],
+        [
+          -0.562,
+          -0.582
+        ],
+        [
+          -0.585,
+          -0.593
+        ],
+        [
+          -0.563,
+          -0.581
+        ],
+        [
+          -0.585,
+          -0.592
+        ],
+        [
+          -0.565,
+          -0.577
+        ],
+        [
+          -0.576,
+          -0.554
+        ],
+        [
+          -0.601,
+          -0.555
+        ],
+        [
+          -0.625,
+          -0.556
+        ],
+        [
+          -0.65,
+          -0.556
+        ],
+        [
+          -0.675,
+          -0.557
+        ],
+        [
+          -0.7,
+          -0.557
+        ],
+        [
+          -0.725,
+          -0.557
+        ],
+        [
+          -0.75,
+          -0.557
+        ],
+        [
+          -0.775,
+          -0.557
+        ],
+        [
+          -0.8,
+          -0.557
+        ],
+        [
+          -0.825,
+          -0.557
+        ],
+        [
+          -0.85,
+          -0.556
+        ],
+        [
+          -0.875,
+          -0.555
+        ],
+        [
+          -0.9,
+          -0.555
+        ],
+        [
+          -0.925,
+          -0.554
+        ],
+        [
+          -0.95,
+          -0.554
+        ],
+        [
+          -0.975,
+          -0.553
+        ],
+        [
+          -1.0,
+          -0.553
+        ],
+        [
+          -1.025,
+          -0.552
+        ],
+        [
+          -1.05,
+          -0.552
+        ],
+        [
+          -1.075,
+          -0.552
+        ],
+        [
+          -1.1,
+          -0.552
+        ],
+        [
+          -1.125,
+          -0.552
+        ],
+        [
+          -1.15,
+          -0.552
+        ],
+        [
+          -1.175,
+          -0.552
+        ],
+        [
+          -1.2,
+          -0.553
+        ],
+        [
+          -1.225,
+          -0.553
+        ],
+        [
+          -1.25,
+          -0.553
+        ],
+        [
+          -1.275,
+          -0.554
+        ],
+        [
+          -1.3,
+          -0.554
+        ],
+        [
+          -1.325,
+          -0.554
+        ],
+        [
+          -1.35,
+          -0.554
+        ],
+        [
+          -1.375,
+          -0.554
+        ],
+        [
+          -1.4,
+          -0.554
+        ],
+        [
+          -1.425,
+          -0.554
+        ],
+        [
+          -1.45,
+          -0.554
+        ],
+        [
+          -1.475,
+          -0.553
+        ],
+        [
+          -1.5,
+          -0.553
+        ],
+        [
+          -1.525,
+          -0.552
+        ],
+        [
+          -1.55,
+          -0.552
+        ],
+        [
+          -1.575,
+          -0.551
+        ],
+        [
+          -1.6,
+          -0.55
+        ],
+        [
+          -1.625,
+          -0.55
+        ],
+        [
+          -1.65,
+          -0.549
+        ],
+        [
+          -1.675,
+          -0.548
+        ],
+        [
+          -1.7,
+          -0.548
+        ],
+        [
+          -1.725,
+          -0.547
+        ],
+        [
+          -1.75,
+          -0.545
+        ],
+        [
+          -1.775,
+          -0.544
+        ],
+        [
+          -1.8,
+          -0.543
+        ],
+        [
+          -1.825,
+          -0.543
+        ],
+        [
+          -1.85,
+          -0.543
+        ],
+        [
+          -1.875,
+          -0.544
+        ],
+        [
+          -1.9,
+          -0.546
+        ],
+        [
+          -1.925,
+          -0.547
+        ],
+        [
+          -1.95,
+          -0.55
+        ],
+        [
+          -2.0,
+          -0.5
+        ]
+      ]
+    },
+    "plan_last": {
+      "t": 18.711,
+      "length": 0.17099154673734454,
+      "centre_pillar_clearance": 0.7800535806800424,
+      "reversals": 0
+    },
+    "plans_with_reversals": 8,
+    "gt_path_sampled": [
+      [
+        -0.55,
+        -0.551,
+        1.571
+      ],
+      [
+        -0.55,
+        -0.551,
+        1.573
+      ],
+      [
+        -0.551,
+        -0.551,
+        1.588
+      ],
+      [
+        -0.551,
+        -0.551,
+        1.616
+      ],
+      [
+        -0.552,
+        -0.551,
+        1.657
+      ],
+      [
+        -0.552,
+        -0.552,
+        1.708
+      ],
+      [
+        -0.552,
+        -0.553,
+        1.775
+      ],
+      [
+        -0.553,
+        -0.553,
+        1.853
+      ],
+      [
+        -0.553,
+        -0.554,
+        1.943
+      ],
+      [
+        -0.553,
+        -0.555,
+        2.033
+      ],
+      [
+        -0.552,
+        -0.556,
+        2.123
+      ],
+      [
+        -0.552,
+        -0.556,
+        2.213
+      ],
+      [
+        -0.551,
+        -0.557,
+        2.303
+      ],
+      [
+        -0.551,
+        -0.558,
+        2.393
+      ],
+      [
+        -0.55,
+        -0.558,
+        2.483
+      ],
+      [
+        -0.55,
+        -0.559,
+        2.573
+      ],
+      [
+        -0.549,
+        -0.559,
+        2.663
+      ],
+      [
+        -0.548,
+        -0.56,
+        2.753
+      ],
+      [
+        -0.548,
+        -0.56,
+        2.843
+      ],
+      [
+        -0.547,
+        -0.56,
+        2.932
+      ],
+      [
+        -0.546,
+        -0.56,
+        3.02
+      ],
+      [
+        -0.546,
+        -0.56,
+        3.104
+      ],
+      [
+        -0.545,
+        -0.56,
+        -3.097
+      ],
+      [
+        -0.546,
+        -0.56,
+        -3.018
+      ],
+      [
+        -0.547,
+        -0.56,
+        -2.94
+      ],
+      [
+        -0.549,
+        -0.561,
+        -2.866
+      ],
+      [
+        -0.552,
+        -0.561,
+        -2.795
+      ],
+      [
+        -0.556,
+        -0.563,
+        -2.727
+      ],
+      [
+        -0.559,
+        -0.564,
+        -2.663
+      ],
+      [
+        -0.563,
+        -0.566,
+        -2.601
+      ],
+      [
+        -0.567,
+        -0.569,
+        -2.541
+      ],
+      [
+        -0.571,
+        -0.571,
+        -2.485
+      ],
+      [
+        -0.574,
+        -0.573,
+        -2.431
+      ],
+      [
+        -0.577,
+        -0.576,
+        -2.379
+      ],
+      [
+        -0.58,
+        -0.579,
+        -2.329
+      ],
+      [
+        -0.582,
+        -0.581,
+        -2.282
+      ],
+      [
+        -0.582,
+        -0.58,
+        -2.246
+      ],
+      [
+        -0.583,
+        -0.58,
+        -2.222
+      ],
+      [
+        -0.583,
+        -0.58,
+        -2.212
+      ],
+      [
+        -0.583,
+        -0.579,
+        -2.214
+      ],
+      [
+        -0.584,
+        -0.579,
+        -2.227
+      ],
+      [
+        -0.584,
+        -0.579,
+        -2.253
+      ],
+      [
+        -0.585,
+        -0.579,
+        -2.292
+      ],
+      [
+        -0.586,
+        -0.579,
+        -2.343
+      ],
+      [
+        -0.586,
+        -0.579,
+        -2.407
+      ],
+      [
+        -0.587,
+        -0.579,
+        -2.482
+      ],
+      [
+        -0.588,
+        -0.579,
+        -2.569
+      ],
+      [
+        -0.589,
+        -0.58,
+        -2.659
+      ],
+      [
+        -0.59,
+        -0.58,
+        -2.749
+      ],
+      [
+        -0.591,
+        -0.58,
+        -2.837
+      ],
+      [
+        -0.596,
+        -0.582,
+        -2.922
+      ],
+      [
+        -0.603,
+        -0.584,
+        -3.002
+      ],
+      [
+        -0.613,
+        -0.585,
+        -3.071
+      ],
+      [
+        -0.626,
+        -0.586,
+        -3.131
+      ],
+      [
+        -0.641,
+        -0.586,
+        3.101
+      ],
+      [
+        -0.657,
+        -0.586,
+        3.06
+      ],
+      [
+        -0.676,
+        -0.584,
+        3.027
+      ],
+      [
+        -0.686,
+        -0.584,
+        3.016
+      ],
+      [
+        -0.697,
+        -0.582,
+        3.008
+      ],
+      [
+        -0.71,
+        -0.581,
+        3.003
+      ],
+      [
+        -0.725,
+        -0.579,
+        3.002
+      ],
+      [
+        -0.742,
+        -0.576,
+        3.003
+      ],
+      [
+        -0.762,
+        -0.574,
+        3.008
+      ],
+      [
+        -0.787,
+        -0.57,
+        3.015
+      ],
+      [
+        -0.813,
+        -0.567,
+        3.024
+      ],
+      [
+        -0.84,
+        -0.564,
+        3.035
+      ],
+      [
+        -0.867,
+        -0.561,
+        3.048
+      ],
+      [
+        -0.894,
+        -0.559,
+        3.063
+      ],
+      [
+        -0.92,
+        -0.557,
+        3.078
+      ],
+      [
+        -0.947,
+        -0.555,
+        3.094
+      ],
+      [
+        -0.974,
+        -0.554,
+        3.11
+      ],
+      [
+        -1.001,
+        -0.553,
+        3.124
+      ],
+      [
+        -1.028,
+        -0.553,
+        3.138
+      ],
+      [
+        -1.055,
+        -0.553,
+        -3.132
+      ],
+      [
+        -1.081,
+        -0.553,
+        -3.119
+      ],
+      [
+        -1.108,
+        -0.553,
+        -3.106
+      ],
+      [
+        -1.135,
+        -0.554,
+        -3.096
+      ],
+      [
+        -1.162,
+        -0.555,
+        -3.087
+      ],
+      [
+        -1.189,
+        -0.557,
+        -3.081
+      ],
+      [
+        -1.216,
+        -0.558,
+        -3.078
+      ],
+      [
+        -1.243,
+        -0.56,
+        -3.075
+      ],
+      [
+        -1.27,
+        -0.562,
+        -3.075
+      ],
+      [
+        -1.297,
+        -0.563,
+        -3.076
+      ],
+      [
+        -1.324,
+        -0.565,
+        -3.077
+      ],
+      [
+        -1.351,
+        -0.567,
+        -3.079
+      ],
+      [
+        -1.378,
+        -0.568,
+        -3.08
+      ],
+      [
+        -1.405,
+        -0.57,
+        -3.08
+      ],
+      [
+        -1.432,
+        -0.572,
+        -3.08
+      ],
+      [
+        -1.458,
+        -0.574,
+        -3.078
+      ],
+      [
+        -1.485,
+        -0.575,
+        -3.077
+      ],
+      [
+        -1.512,
+        -0.577,
+        -3.076
+      ],
+      [
+        -1.539,
+        -0.579,
+        -3.076
+      ],
+      [
+        -1.566,
+        -0.58,
+        -3.076
+      ],
+      [
+        -1.593,
+        -0.582,
+        -3.078
+      ],
+      [
+        -1.619,
+        -0.584,
+        -3.079
+      ],
+      [
+        -1.645,
+        -0.585,
+        -3.081
+      ],
+      [
+        -1.671,
+        -0.587,
+        -3.084
+      ],
+      [
+        -1.697,
+        -0.589,
+        -3.087
+      ],
+      [
+        -1.722,
+        -0.59,
+        -3.09
+      ],
+      [
+        -1.747,
+        -0.591,
+        -3.093
+      ],
+      [
+        -1.771,
+        -0.592,
+        -3.096
+      ],
+      [
+        -1.794,
+        -0.593,
+        -3.099
+      ],
+      [
+        -1.817,
+        -0.594,
+        -3.103
+      ],
+      [
+        -1.839,
+        -0.595,
+        -3.107
+      ],
+      [
+        -1.86,
+        -0.596,
+        -3.11
+      ],
+      [
+        -1.881,
+        -0.597,
+        -3.113
+      ],
+      [
+        -1.901,
+        -0.597,
+        -3.116
+      ],
+      [
+        -1.92,
+        -0.598,
+        -3.119
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ],
+      [
+        -1.93,
+        -0.598,
+        -3.12
+      ]
+    ],
+    "behaviors_run": [],
+    "nav_warnings": [
+      "[controller_server-8] [WARN] [1792312789.357427003] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 16.6667 Hz.",
+      "[controller_server-8] [ERROR] [1792312794.157743967] [controller_server]: Failed to make progress",
+      "[controller_server-8] [WARN] [1792312794.164553023] [controller_server]: [follow_path] [ActionServer] Aborting handle.",
+      "[controller_server-8] [WARN] [1792312794.318091269] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 7.0922 Hz.",
+      "[controller_server-8] [WARN] [1792312801.759551294] [controller_server]: Control loop missed its desired rate of 20.0000 Hz. Current loop rate is 17.5439 Hz."
+    ],
+    "controller_rate_warnings": 3,
+    "progress_failures": 1
+  },
+  "scenario_checks": [
+    {
+      "id": "T1",
+      "name": "nav2_result_succeeded",
+      "pass": true,
+      "value": "SUCCEEDED",
+      "limit": "SUCCEEDED",
+      "info": false
+    },
+    {
+      "id": "T2",
+      "name": "gt_final_position_error",
+      "pass": true,
+      "value": 0.12076144064145898,
+      "limit": 0.15,
+      "info": false
+    },
+    {
+      "id": "T3",
+      "name": "gt_final_heading_error",
+      "pass": true,
+      "value": 0.021960013951968695,
+      "limit": 0.2,
+      "info": false
+    },
+    {
+      "id": "T2i",
+      "name": "gt_final_within_checker_tolerance",
+      "pass": false,
+      "value": [
+        0.12076144064145898,
+        0.021960013951968695
+      ],
+      "limit": [
+        0.1,
+        0.15
+      ],
+      "info": true
+    },
+    {
+      "id": "T4",
+      "name": "footprint_pillar_clearance",
+      "pass": true,
+      "value": 0.2436392104121439,
+      "limit": 0.05,
+      "info": false
+    },
+    {
+      "id": "T5",
+      "name": "footprint_map_clearance",
+      "pass": true,
+      "value": 0.19287904696401975,
+      "limit": 0.05,
+      "info": false
+    },
+    {
+      "id": "T6",
+      "name": "no_contact_indicators",
+      "pass": true,
+      "value": {
+        "max_tilt": 0.005692477075048681,
+        "odom_drift": [
+          0.012117277098284368,
+          0.0011982128228849032
+        ]
+      },
+      "limit": [
+        0.05,
+        0.05,
+        0.05
+      ],
+      "info": false
+    },
+    {
+      "id": "T7",
+      "name": "time_to_goal",
+      "pass": true,
+      "value": 19.284,
+      "limit": 45.0,
+      "info": false
+    },
+    {
+      "id": "T8",
+      "name": "motion_ceases_after_result",
+      "pass": true,
+      "value": [
+        0.22800000000000153,
+        true,
+        0
+      ],
+      "limit": [
+        2.0,
+        true,
+        0
+      ],
+      "info": false
+    },
+    {
+      "id": "T9",
+      "name": "localization_error",
+      "pass": true,
+      "value": {
+        "amcl_time_matched": [
+          0.05458559838333038,
+          -0.028412026934053536
+        ],
+        "tf_estimate_vs_gt": [
+          0.06042117872075513,
+          -0.02827359326909498
+        ]
+      },
+      "limit": [
+        0.1,
+        0.05
+      ],
+      "info": false
+    },
+    {
+      "id": "T10",
+      "name": "no_recoveries",
+      "pass": false,
+      "value": 1,
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "T11",
+      "name": "cmd_within_bounds",
+      "pass": true,
+      "value": [
+        0.15,
+        0.5
+      ],
+      "limit": [
+        0.15,
+        0.5
+      ],
+      "info": false
+    },
+    {
+      "id": "T12",
+      "name": "plan_and_feedback",
+      "pass": true,
+      "value": [
+        20,
+        1927
+      ],
+      "limit": "> 0",
+      "info": false
+    },
+    {
+      "id": "T13",
+      "name": "rtf_during_goal",
+      "pass": true,
+      "value": 0.9996974511361945,
+      "limit": 0.8,
+      "info": false
+    }
+  ],
+  "actuator_checks": [
+    {
+      "id": "N1",
+      "name": "Nav2 commands reached the DiffDrive input through the watchdog",
+      "pass": true,
+      "value": 383,
+      "limit": "> 0",
+      "info": false
+    },
+    {
+      "id": "N2",
+      "name": "no watchdog timeout while the goal is active",
+      "pass": true,
+      "value": 0,
+      "limit": 0,
+      "info": false
+    },
+    {
+      "id": "N3",
+      "name": "drive input zero after the result, no later non-zero",
+      "pass": true,
+      "value": [
+        [
+          38.412,
+          0.0,
+          0.0,
+          "repeat"
+        ],
+        0
+      ],
+      "limit": "zero, 0",
+      "info": false
+    }
+  ],
+  "stop_result": "sigint",
+  "gz_stop": {
+    "attempted": true,
+    "reply": "data: true",
+    "exited": true,
+    "seconds": 0.59
+  },
+  "stop_wall_s": 2.0420960060000652,
+  "shutdown": {
+    "started": 18,
+    "finished_cleanly": 18,
+    "died": [],
+    "died_sigint": 0,
+    "unexpected_exits": [],
+    "hang_lines": [],
+    "ok": true,
+    "leftover_processes": [],
+    "group_alive": false,
+    "stray_world_files": [],
+    "hang_diag_captured": false
+  },
+  "shutdown_ok": true
+}

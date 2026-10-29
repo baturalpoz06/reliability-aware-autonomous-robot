@@ -1,0 +1,24 @@
+PASS S1        lifecycle_all_active                     {'map_server': 'active', 'amcl': 'active', 'controller_server': 'active', 'smoother_server': 'active', 'planner_server': 'active', 'route_server': 'active', 'behavior_server': 'active', 'bt_navigator': 'active', 'waypoint_follower': 'active', 'velocity_smoother': 'active', 'collision_monitor': 'active', 'docking_server': 'active'}
+PASS S2        navigate_to_pose_available               True
+PASS S3        map_matches_file                         {'width': 384, 'height': 384, 'resolution': 0.05000000074505806, 'origin': [-10.0, -10.0], 'data_matches_file': True}
+PASS* S4_prereg scan_matches_map_at_gt_pose              {'n': 360, 'median': 0.047606444358827105, 'p90': 0.10409662723541424, 'frac_within': 0.8833333333333333}
+PASS S4        scan_matches_map_amendment1              {'median_abs': 0.047606444358827105, 'frac_within': 0.8833333333333333, 'median_signed': 0.04607818126678631}
+PASS S5        initial_amcl_vs_gt                       [0.0005142096011887226, 6.2309667176299905e-06]
+PASS S6        tf_lookups_unique_parents_odom_rate      {'lookups': {'map->base_footprint': 1, 'odom->base_footprint': 1, 'base_link->base_scan': 1}, 'multi_parent': [], 'odom_rate': 27.49450109978005}
+FAIL* S7_prereg tf_stamps_vs_probe_clock                 {'odom_lag': 0.0030000000000001137, 'map_odom_minus_clock': 1.4500000000000002}
+PASS S7        tf_stamps_vs_source_amendment1           {'map_odom=scan+1s': [50, 50], 'odom_tf_in_odom': [275, 275], 'map_base_scan_at_scan_stamp': 1, 'odom_lag': 0.0030000000000001137}
+PASS S8        single_cmd_vel_owner                     {'publishers': ['collision_monitor'], 'types': ['geometry_msgs/msg/Twist'], 'subscribers': ['ros_gz_bridge']}
+PASS S9        scan_qos_compatible                      {'publisher': ['RELIABLE'], 'subscribers': ['BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT', 'BEST_EFFORT'], 'subscriber_nodes': ['amcl', 'local_costmap', 'global_costmap', 'collision_monitor']}
+PASS S10       no_message_filter_drops                  {'active_marker_found': True, 'count': 0, 'first': []}
+PASS S11       rtf                                      1.0557363490096647
+PASS S12       at_rest                                  [0.0, 0]
+PASS C1        cm_reports_approach                      [(1.449, 3, 'FootprintApproach'), (8.649, 0, '')]
+PASS C2        cm_reduces_command                       115
+PASS C3        reduced_command_reaches_actuator         115
+PASS C4        gt_robot_stops_before_injection_ends     {'gt_speed_end': 0.002053999097702224, 'gt_travel': 0.2365989975573055, 'free_travel': 0.7958999999999998}
+PASS C5        no_contact                               [0.19001721153812692, False]
+PASS* C6        final_clearance_in_predicted_range       0.19001721153812692
+PASS C7        watchdog_no_timeout_during_injection_and_zero_after [0, 0.054000000000002046]
+(* = informational, superseded by Amendment 1; not part of the gate)
+stage=cm stop=sigint shutdown_ok=True error=None
+-> results/task8/final/t8_cm_01.json

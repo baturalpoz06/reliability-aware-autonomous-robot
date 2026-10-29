@@ -1,0 +1,22 @@
+{
+ "grow_0": {
+  "bottleneck_centre_distance_m": 0.34999999999999964,
+  "start_dist": 0.4716990566028305,
+  "goal_dist": 0.38078865529319605,
+  "admitted_at": {
+   "0.25": true,
+   "0.27": true,
+   "0.3": true
+  }
+ },
+ "grow_1": {
+  "bottleneck_centre_distance_m": 0.3000000000000007,
+  "start_dist": 0.40311288741492846,
+  "goal_dist": 0.3162277660168385,
+  "admitted_at": {
+   "0.25": true,
+   "0.27": true,
+   "0.3": false
+  }
+ }
+}

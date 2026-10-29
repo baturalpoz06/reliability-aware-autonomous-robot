@@ -1,0 +1,2 @@
+8388f17522b3d7385ed863c88e863a6c0664f3c357237247e6d9acbea728905c  src/rar_sim_bringup/params/nav2_params.yaml
+133872177817d73ee2ad889045e2003eb17fd90e8985912a193adee9108b661d  results/task7/PREREGISTRATION.md

@@ -1,0 +1,2 @@
+    PID    PPID STAT WCHAN                                ELAPSED COMMAND
+  82884   82878 Rsl  -                                      01:06 /usr/bin/python3 /opt/ros/jazzy/bin/ros2 launch rar_sim_bringup nav2_headless.launch.py x_pose:=-2.0 y_pose:=-0.5 yaw:=0.0

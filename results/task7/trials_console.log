@@ -1,0 +1,25 @@
+=== 11:37:42 t7_turn_01
+t7_turn_01 exit=0
+=== 11:38:28 t7_around_01
+t7_around_01 exit=0
+=== 11:39:24 t7_start2_01
+t7_start2_01 exit=1
+=== 11:40:15 t7_turn_02
+t7_turn_02 exit=0
+=== 11:40:59 t7_around_02
+t7_around_02 exit=0
+=== 11:41:54 t7_start2_02
+t7_start2_02 exit=1
+=== 11:42:48 t7_turn_03
+t7_turn_03 exit=0
+=== 11:43:34 t7_around_03
+t7_around_03 exit=0
+=== 11:44:26 t7_start2_03
+t7_start2_03 exit=1
+=== 11:45:22 t7_heldout_01
+t7_heldout_01 exit=0
+=== 11:46:34 t7_heldout_02
+t7_heldout_02 exit=1
+=== 11:47:50 t7_heldout_03
+t7_heldout_03 exit=1
+=== 11:49:12 trials done

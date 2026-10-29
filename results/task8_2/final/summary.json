@@ -1,0 +1,345 @@
+[
+ {
+  "run": "t82_ctl_rotate",
+  "mode": "scenario",
+  "scenario": "rotate",
+  "error": null,
+  "status": "SUCCEEDED",
+  "time_to_result": 6.416999999999998,
+  "recoveries": 0,
+  "failed_gated": [],
+  "failed_info": [
+   "S4_prereg",
+   "S7_prereg"
+  ],
+  "n_checks": 34,
+  "final_gt_vs_goal": [
+   0.011116231605721885,
+   0.037588039312285826
+  ],
+  "pillar_clearance": Infinity,
+  "map_clearance": 0.2353203442624576,
+  "obstacle_clearance": null,
+  "loc_m2_valid": true,
+  "loc_m2_amcl": [
+   0.018825838908342777,
+   -0.012573074458066102
+  ],
+  "loc_m2_tf": [
+   0.01879336920062673,
+   -0.012573657492424672
+  ],
+  "loc_m2_amcl_gap": 0.018000000000000682,
+  "d1_nearest_before_s": 0.0030000000000001137,
+  "d1_gt_0p010": false,
+  "amcl_err_xy": [
+   0.01662596929285609,
+   -0.008831158229580027
+  ],
+  "world_fit": {
+   "amcl": [
+    0.04955683788384614,
+    0.00802147047094337
+   ],
+   "tf": [
+    0.05270430747079642,
+    0.0080208874365848
+   ]
+  },
+  "world_icp": {
+   "amcl": [
+    0.042241907429734035,
+    0.0005089255419337136
+   ],
+   "tf": [
+    0.04545698037050209,
+    0.0005083425075751435
+   ]
+  },
+  "legacy_T9": [
+   [
+    0.018839150442874472,
+    -0.011073074457858656
+   ],
+   [
+    0.01879336920062673,
+    -0.012573657492424672
+   ]
+  ],
+  "amcl_frame_id": "map",
+  "progress_failures_sim": [],
+  "behaviors_run": [],
+  "footprint_local": {
+   "margin": 0.041685588028123166,
+   "inscribed": 0.2745469889430971,
+   "circumscribed": 0.28414213575219954,
+   "vertices": 16
+  },
+  "footprint_global": {
+   "margin": 0.04168566265088318,
+   "inscribed": 0.27454697430115127,
+   "circumscribed": 0.2841422093960199,
+   "vertices": 16
+  },
+  "actuator": {
+   "msgs_during_goal": 127,
+   "nonzero_during_goal": 127,
+   "max_input_gap_during_goal": 0.08099999999999952,
+   "timeouts_during_goal": 0,
+   "reasons_during_goal": [
+    "input"
+   ],
+   "last_cmd_after_result": [
+    25.758,
+    0.0,
+    0.0,
+    "repeat"
+   ],
+   "nonzero_after_quiet": 0
+  },
+  "cm": null,
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "stop_wall_s": 1.6509329810000963,
+  "shutdown_hang_lines": [],
+  "leftover": [],
+  "stray_world_files": [],
+  "rtf": 0.9996318991447902,
+  "src_fingerprint": "0a19ebb1f6c799fdf989ed37e882a4e8fcdfe812efc975ad1578065a05ef1eb1",
+  "params_file_sha256": "bd1fd9e3b8eef435b3694bb41afdf4b9c048ac54fdbec1f8b2bda41ddd796e30"
+ },
+ {
+  "run": "t82_ts1_bt12s",
+  "mode": "scenario",
+  "scenario": "heldout",
+  "error": null,
+  "status": "ABORTED",
+  "time_to_result": 12.057,
+  "recoveries": 0,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T3",
+   "T7"
+  ],
+  "failed_info": [
+   "S4_prereg",
+   "S7_prereg",
+   "T2i"
+  ],
+  "n_checks": 34,
+  "final_gt_vs_goal": [
+   2.2727300055751285,
+   2.0732495414379937
+  ],
+  "pillar_clearance": 0.4731771055884507,
+  "map_clearance": 0.23528882338518284,
+  "obstacle_clearance": null,
+  "loc_m2_valid": true,
+  "loc_m2_amcl": [
+   0.03332029451495813,
+   0.01083999778768685
+  ],
+  "loc_m2_tf": [
+   0.03674070239715768,
+   0.010835960236133979
+  ],
+  "loc_m2_amcl_gap": 0.018000000000000682,
+  "d1_nearest_before_s": 0.0030000000000001137,
+  "d1_gt_0p010": false,
+  "amcl_err_xy": [
+   0.0034933380209094533,
+   -0.0331366657350316
+  ],
+  "world_fit": {
+   "amcl": [
+    0.07752675396250457,
+    0.031434542716696434
+   ],
+   "tf": [
+    0.07931741827925808,
+    0.03143050516514356
+   ]
+  },
+  "world_icp": {
+   "amcl": [
+    0.06971035863626555,
+    0.02392199778768689
+   ],
+   "tf": [
+    0.0719430471671922,
+    0.023917960236134017
+   ]
+  },
+  "legacy_T9": [
+   [
+    0.033065926175363955,
+    0.010104483762875649
+   ],
+   [
+    0.03674070239715768,
+    0.010835960236133979
+   ]
+  ],
+  "amcl_frame_id": "map",
+  "progress_failures_sim": [],
+  "behaviors_run": [],
+  "footprint_local": {
+   "margin": 0.041685588028123166,
+   "inscribed": 0.2745469889430971,
+   "circumscribed": 0.28414213575219954,
+   "vertices": 16
+  },
+  "footprint_global": {
+   "margin": 0.04168566265088318,
+   "inscribed": 0.27454697430115127,
+   "circumscribed": 0.2841422093960199,
+   "vertices": 16
+  },
+  "actuator": {
+   "msgs_during_goal": 241,
+   "nonzero_during_goal": 240,
+   "max_input_gap_during_goal": 0.08099999999999952,
+   "timeouts_during_goal": 0,
+   "reasons_during_goal": [
+    "input",
+    "repeat"
+   ],
+   "last_cmd_after_result": [
+    31.416,
+    0.0,
+    0.0,
+    "repeat"
+   ],
+   "nonzero_after_quiet": 0
+  },
+  "cm": null,
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "stop_wall_s": 3.2766781390000688,
+  "shutdown_hang_lines": [],
+  "leftover": [],
+  "stray_world_files": [],
+  "rtf": 0.9998170124239487,
+  "src_fingerprint": "0a19ebb1f6c799fdf989ed37e882a4e8fcdfe812efc975ad1578065a05ef1eb1",
+  "params_file_sha256": "6a805267ffec4ae4ce79c31b674a66439a7424265cb48b6caa38dfb382463085"
+ },
+ {
+  "run": "t82_ts2_cancel",
+  "mode": "scenario",
+  "scenario": "heldout",
+  "error": null,
+  "status": "CANCELED",
+  "time_to_result": 14.022000000000002,
+  "recoveries": 0,
+  "failed_gated": [
+   "T1",
+   "T2",
+   "T3",
+   "T7",
+   "N2"
+  ],
+  "failed_info": [
+   "S4_prereg",
+   "S7_prereg",
+   "T2i"
+  ],
+  "n_checks": 34,
+  "final_gt_vs_goal": [
+   2.318317749433062,
+   2.1569415968111603
+  ],
+  "pillar_clearance": 0.48439436735604224,
+  "map_clearance": 0.2352726151049019,
+  "obstacle_clearance": null,
+  "loc_m2_valid": true,
+  "loc_m2_amcl": [
+   0.036675400835166835,
+   -0.004592832741604935
+  ],
+  "loc_m2_tf": [
+   0.04123816060663889,
+   -0.004589232176938075
+  ],
+  "loc_m2_amcl_gap": 0.018000000000000682,
+  "d1_nearest_before_s": 0.0030000000000001137,
+  "d1_gt_0p010": false,
+  "amcl_err_xy": [
+   0.026995119847657234,
+   -0.024826367652775516
+  ],
+  "world_fit": {
+   "amcl": [
+    0.06298706016736452,
+    0.01600171218740465
+   ],
+   "tf": [
+    0.06585898579185348,
+    0.01600531275207151
+   ]
+  },
+  "world_icp": {
+   "amcl": [
+    0.0562650895735929,
+    0.008489167258395103
+   ],
+   "tf": [
+    0.05983701660917279,
+    0.008492767823061964
+   ]
+  },
+  "legacy_T9": [
+   [
+    0.03669600818647117,
+    -0.005298126215629196
+   ],
+   [
+    0.04123816060663889,
+    -0.004589232176938075
+   ]
+  ],
+  "amcl_frame_id": "map",
+  "progress_failures_sim": [],
+  "behaviors_run": [],
+  "footprint_local": {
+   "margin": 0.041685588028123166,
+   "inscribed": 0.2745469889430971,
+   "circumscribed": 0.28414213575219954,
+   "vertices": 16
+  },
+  "footprint_global": {
+   "margin": 0.04168566265088318,
+   "inscribed": 0.27454697430115127,
+   "circumscribed": 0.2841422093960199,
+   "vertices": 16
+  },
+  "actuator": {
+   "msgs_during_goal": 263,
+   "nonzero_during_goal": 245,
+   "max_input_gap_during_goal": 0.08100000000000307,
+   "timeouts_during_goal": 1,
+   "reasons_during_goal": [
+    "input",
+    "repeat",
+    "timeout"
+   ],
+   "last_cmd_after_result": [
+    33.489,
+    0.0,
+    0.0,
+    "repeat"
+   ],
+   "nonzero_after_quiet": 0
+  },
+  "cm": null,
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "stop_wall_s": 1.7488625949999914,
+  "shutdown_hang_lines": [],
+  "leftover": [],
+  "stray_world_files": [],
+  "rtf": 0.9998489291872765,
+  "src_fingerprint": "0a19ebb1f6c799fdf989ed37e882a4e8fcdfe812efc975ad1578065a05ef1eb1",
+  "params_file_sha256": "bd1fd9e3b8eef435b3694bb41afdf4b9c048ac54fdbec1f8b2bda41ddd796e30"
+ }
+]

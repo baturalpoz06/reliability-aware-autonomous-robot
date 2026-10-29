@@ -1,0 +1,170 @@
+
+/opt/ros/jazzy/lib/libpose_progress_checker.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+00000000000093d0 <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base>:
+    93d0:	endbr64
+    93d4:	push   %rbp
+    93d5:	mov    %rsp,%rbp
+    93d8:	sub    $0x10,%rsp
+    93dc:	movsd  0x10(%rsi),%xmm0
+    93e1:	subsd  0x10(%rdi),%xmm0
+    93e6:	movsd  0x18ea(%rip),%xmm3        # acd8 <typeinfo name for nav2_core::ProgressChecker@@Base+0x28>
+    93ee:	fldl   0x18ec(%rip)        # ace0 <typeinfo name for nav2_core::ProgressChecker@@Base+0x30>
+    93f4:	addsd  %xmm3,%xmm0
+    93f8:	movsd  %xmm0,-0x8(%rbp)
+    93fd:	fldl   -0x8(%rbp)
+    9400:	fprem
+    9402:	fnstsw %ax
+    9404:	test   $0x4,%ah
+    9407:	jne    9400 <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base+0x30>
+    9409:	fstp   %st(1)
+    940b:	fstpl  -0x10(%rbp)
+    940e:	movsd  -0x10(%rbp),%xmm2
+    9413:	ucomisd %xmm2,%xmm2
+    9417:	jp     944a <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base+0x7a>
+    9419:	pxor   %xmm0,%xmm0
+    941d:	comisd %xmm2,%xmm0
+    9421:	jae    9438 <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base+0x68>
+    9423:	subsd  %xmm3,%xmm2
+    9427:	movapd %xmm2,%xmm0
+    942b:	andpd  0x18bd(%rip),%xmm0        # acf0 <typeinfo name for nav2_core::ProgressChecker@@Base+0x40>
+    9433:	leave
+    9434:	ret
+    9435:	nopl   (%rax)
+    9438:	addsd  %xmm3,%xmm2
+    943c:	movapd %xmm2,%xmm0
+    9440:	andpd  0x18a8(%rip),%xmm0        # acf0 <typeinfo name for nav2_core::ProgressChecker@@Base+0x40>
+    9448:	leave
+    9449:	ret
+    944a:	movsd  0x188e(%rip),%xmm1        # ace0 <typeinfo name for nav2_core::ProgressChecker@@Base+0x30>
+    9452:	movsd  -0x8(%rbp),%xmm0
+    9457:	call   5760 <fmod@plt>
+    945c:	movsd  -0x10(%rbp),%xmm2
+    9461:	movsd  0x186f(%rip),%xmm3        # acd8 <typeinfo name for nav2_core::ProgressChecker@@Base+0x28>
+    9469:	jmp    9423 <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base+0x53>
+    946b:	nop
+    946c:	nopl   0x0(%rax)
+
+0000000000009470 <nav2_controller::PoseProgressChecker::isRobotMovedEnough(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base>:
+    9470:	endbr64
+    9474:	push   %rbp
+    9475:	mov    %rsp,%rbp
+    9478:	push   %r13
+    947a:	lea    0x30(%rdi),%r13
+    947e:	push   %r12
+    9480:	mov    %rsi,%r12
+    9483:	mov    %r13,%rsi
+    9486:	push   %rbx
+    9487:	mov    %rdi,%rbx
+    948a:	mov    %r12,%rdi
+    948d:	sub    $0x8,%rsp
+    9491:	call   57b0 <nav2_controller::SimpleProgressChecker::pose_distance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@plt>
+    9496:	comisd 0x18(%rbx),%xmm0
+    949b:	mov    $0x1,%eax
+    94a0:	jbe    94b0 <nav2_controller::PoseProgressChecker::isRobotMovedEnough(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@@Base+0x40>
+    94a2:	add    $0x8,%rsp
+    94a6:	pop    %rbx
+    94a7:	pop    %r12
+    94a9:	pop    %r13
+    94ab:	pop    %rbp
+    94ac:	ret
+    94ad:	nopl   (%rax)
+    94b0:	mov    %r13,%rsi
+    94b3:	mov    %r12,%rdi
+    94b6:	call   5960 <nav2_controller::PoseProgressChecker::poseAngleDistance(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&, geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@plt>
+    94bb:	comisd 0x98(%rbx),%xmm0
+    94c3:	seta   %al
+    94c6:	add    $0x8,%rsp
+    94ca:	pop    %rbx
+    94cb:	pop    %r12
+    94cd:	pop    %r13
+    94cf:	pop    %rbp
+    94d0:	ret
+    94d1:	nop
+    94d2:	data16 cs nopw 0x0(%rax,%rax,1)
+    94dd:	nopl   (%rax)
+
+00000000000094e0 <nav2_controller::PoseProgressChecker::check(geometry_msgs::msg::PoseStamped_<std::allocator<void> >&)@@Base>:
+    94e0:	endbr64
+    94e4:	push   %rbp
+    94e5:	pxor   %xmm0,%xmm0
+    94e9:	add    $0x28,%rsi
+    94ed:	mov    %rsp,%rbp
+    94f0:	push   %r14
+    94f2:	push   %r13
+    94f4:	push   %r12
+    94f6:	lea    -0x60(%rbp),%r12
+    94fa:	push   %rbx
+    94fb:	mov    %rdi,%rbx
+    94fe:	lea    -0x90(%rbp),%rdi
+    9505:	sub    $0x70,%rsp
+    9509:	mov    %fs:0x28,%rax
+    9512:	mov    %rax,-0x28(%rbp)
+    9516:	xor    %eax,%eax
+    9518:	movq   $0x0,-0x50(%rbp)
+    9520:	movaps %xmm0,-0x60(%rbp)
+    9524:	call   57e0 <nav_2d_utils::poseToPose2D(geometry_msgs::msg::Pose_<std::allocator<void> > const&)@plt>
+    9529:	mov    -0x80(%rbp),%rax
+    952d:	cmpb   $0x0,0x60(%rbx)
+    9531:	movdqu -0x90(%rbp),%xmm1
+    9539:	mov    %rax,-0x50(%rbp)
+    953d:	movaps %xmm1,-0x60(%rbp)
+    9541:	je     9552 <nav2_controller::PoseProgressChecker::check(geometry_msgs::msg::PoseStamped_<std::allocator<void> >&)@@Base+0x72>
+    9543:	mov    %r12,%rsi
+    9546:	mov    %rbx,%rdi
+    9549:	call   5820 <nav2_controller::PoseProgressChecker::isRobotMovedEnough(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@plt>
+    954e:	test   %al,%al
+    9550:	je     9580 <nav2_controller::PoseProgressChecker::check(geometry_msgs::msg::PoseStamped_<std::allocator<void> >&)@@Base+0xa0>
+    9552:	mov    %rbx,%rdi
+    9555:	mov    %r12,%rsi
+    9558:	mov    $0x1,%ebx
+    955d:	call   56f0 <nav2_controller::SimpleProgressChecker::resetBaselinePose(geometry_msgs::msg::Pose2D_<std::allocator<void> > const&)@plt>
+    9562:	mov    -0x28(%rbp),%rax
+    9566:	sub    %fs:0x28,%rax
+    956f:	jne    95be <nav2_controller::PoseProgressChecker::check(geometry_msgs::msg::PoseStamped_<std::allocator<void> >&)@@Base+0xde>
+    9571:	add    $0x70,%rsp
+    9575:	mov    %ebx,%eax
+    9577:	pop    %rbx
+    9578:	pop    %r12
+    957a:	pop    %r13
+    957c:	pop    %r14
+    957e:	pop    %rbp
+    957f:	ret
+    9580:	mov    0x8(%rbx),%rsi
+    9584:	lea    -0x40(%rbp),%r12
+    9588:	lea    -0x70(%rbp),%r13
+    958c:	mov    %r12,%rdi
+    958f:	lea    0x20(%rbx),%r14
+    9593:	call   5910 <rclcpp::Clock::now() const@plt>
+    9598:	lea    0x48(%rbx),%rdx
+    959c:	mov    %r12,%rsi
+    959f:	mov    %r13,%rdi
+    95a2:	call   5550 <rclcpp::Time::operator-(rclcpp::Time const&) const@plt>
+    95a7:	mov    %r14,%rsi
+    95aa:	mov    %r13,%rdi
+    95ad:	call   5880 <rclcpp::Duration::operator<=(rclcpp::Duration const&) const@plt>
+    95b2:	mov    %r12,%rdi
+    95b5:	mov    %eax,%ebx
+    95b7:	call   57d0 <rclcpp::Time::~Time()@plt>
+    95bc:	jmp    9562 <nav2_controller::PoseProgressChecker::check(geometry_msgs::msg::PoseStamped_<std::allocator<void> >&)@@Base+0x82>
+    95be:	call   5810 <__stack_chk_fail@plt>
+    95c3:	endbr64
+    95c7:	mov    %rax,%rbx
+    95ca:	jmp    663c <nav2_controller::SimpleProgressChecker::initialize(std::weak_ptr<rclcpp_lifecycle::LifecycleNode> const&, std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > const&)@plt+0xc4c>
+    95cf:	nop
+    95d0:	endbr64
+    95d4:	push   %rbp
+    95d5:	mov    0x39e4(%rip),%rax        # cfc0 <vtable for nav2_controller::PoseProgressChecker@@Base+0x3b0>
+    95dc:	add    $0x10,%rax
+    95e0:	mov    %rsp,%rbp
+    95e3:	push   %r12
+    95e5:	push   %rbx
+    95e6:	mov    %rdi,%rbx
+    95e9:	mov    %rax,(%rdi)
+    95ec:	rex.W
+    95ed:	.byte 0x8b
+    95ee:	.byte 0xbf
+    95ef:	.byte 0xb0

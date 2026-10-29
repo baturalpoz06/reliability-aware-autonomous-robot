@@ -1,0 +1,8 @@
+build/rar_sim_bringup/pytest.xml: 156 tests, 0 errors, 1 failure, 0 skipped
+- rar_sim_bringup.test.test_nav2_cm_sim test_collision_monitor_stops_robot_before_pillar
+  <<< failure message
+    AssertionError: ('sigterm', {'died': [], 'died_sigint': 0, 'finished_cleanly': 18, 'group_alive': False, ...})
+    assert False
+  >>>
+
+Summary: 189 tests, 0 errors, 1 failure, 0 skipped

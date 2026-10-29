@@ -1,0 +1,33 @@
+{
+ "R_far": 0.23699894514533182,
+ "all_headings": [
+  {
+   "robot_radius": 0.25,
+   "nav2_inscribed": 0.25492781419638766,
+   "worst_clearance_m": -0.019515612189944603,
+   "at_grid_offset": [
+    0.0,
+    0.012
+   ],
+   "alignments_with_contact": 2359,
+   "alignments": 2500
+  },
+  {
+   "robot_radius": 0.27,
+   "nav2_inscribed": 0.2745469974173166,
+   "worst_clearance_m": 0.006860166720827704,
+   "at_grid_offset": [
+    0.021,
+    0.022
+   ],
+   "alignments_with_contact": 0,
+   "alignments": 2500
+  }
+ ],
+ "per_face_r027": {
+  "front": 0.17280246775909333,
+  "rear": 0.04926700991521074,
+  "side": 0.09553800790907752
+ },
+ "F1x_pass": true
+}

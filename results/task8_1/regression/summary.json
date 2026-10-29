@@ -1,0 +1,680 @@
+[
+ {
+  "run_id": "t81_reg_around",
+  "scenario": "around",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 19.659000000000002,
+  "wall_to_result": 19.661296838999988,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 2.177178808226184,
+   "net_displacement": 1.7272499769729464,
+   "yaw_travel": 3.5810522712245327,
+   "rotating_in_place_s": 3.2220000000000013,
+   "translating_s": 16.056,
+   "still_s": 0.3780000000000001
+  },
+  "final_gt_vs_goal": [
+   0.09458249813713916,
+   0.046426950065943315
+  ],
+  "gt_path_length": 2.184368507998313,
+  "post_settle": 0.19500000000000028,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": 0.23389441391941393,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.02518088002308366,
+   0.001500566809645435
+  ],
+  "loc": [
+   0.052447671327728485,
+   -0.028214015390971247
+  ],
+  "amcl": [
+   0.04892835897970293,
+   -0.027955645840793516
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.015000000000000568,
+   "amcl_age_at_eval_s": 5.338000000000001,
+   "amcl_receipt_lag_s": [
+    0.023999999999997357,
+    0.036000000000000004
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.16500000000000004,
+    -0.0030000000000001137,
+    0.0
+   ],
+   "n_gt_timing_samples": 43
+  },
+  "replay": {
+   "simple": [],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.61
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_cm",
+  "scenario": null,
+  "mode": "cm",
+  "config": "nav2_params",
+  "status": null,
+  "time_to_result": null,
+  "wall_to_result": null,
+  "harness_timeout": null,
+  "timed_out_by_harness": null,
+  "recoveries": null,
+  "progress_failures_sim": null,
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": null,
+  "final_gt_vs_goal": null,
+  "gt_path_length": null,
+  "post_settle": null,
+  "last_cmd_zero": null,
+  "nonzero_after_quiet": null,
+  "wd_timeouts_during_goal": null,
+  "wd_max_gap": null,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": null,
+  "obstacle_clearance": null,
+  "odom_drift": null,
+  "loc": null,
+  "amcl": null,
+  "timing_diag": null,
+  "replay": null,
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.63
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": [
+   [
+    "C1",
+    true
+   ],
+   [
+    "C2",
+    true
+   ],
+   [
+    "C3",
+    true
+   ],
+   [
+    "C4",
+    true
+   ],
+   [
+    "C5",
+    true
+   ],
+   [
+    "C6",
+    true
+   ],
+   [
+    "C7",
+    false
+   ]
+  ]
+ },
+ {
+  "run_id": "t81_reg_heldout",
+  "scenario": "heldout",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 39.66,
+  "wall_to_result": 39.66195049900125,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 3.4415497565804225,
+   "net_displacement": 2.7224253016501394,
+   "yaw_travel": 8.900093039674335,
+   "rotating_in_place_s": 12.959999999999997,
+   "translating_s": 25.344,
+   "still_s": 1.3319999999999972
+  },
+  "final_gt_vs_goal": [
+   0.05214611432630884,
+   -0.0143813648632376
+  ],
+  "gt_path_length": 3.44547801722094,
+  "post_settle": 0.5069999999999979,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": 0.23164413440352352,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.03302234014138119,
+   0.00300039751108084
+  ],
+  "loc": [
+   0.03300449172326195,
+   -0.001458321209093061
+  ],
+  "amcl": [
+   0.033768628474630906,
+   -0.007458789380840435
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.015000000000000568,
+   "amcl_age_at_eval_s": 3.9099999999999966,
+   "amcl_receipt_lag_s": [
+    0.02400000000000091,
+    0.03900000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.1949999999999994,
+    0.0,
+    0.0
+   ],
+   "n_gt_timing_samples": 65
+  },
+  "replay": {
+   "simple": [
+    35.504999999999995
+   ],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.72
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_heldout8",
+  "scenario": "heldout8",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 36.195,
+  "wall_to_result": 36.197992518998944,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 3.5053948405833357,
+   "net_displacement": 2.8156557866015763,
+   "yaw_travel": 6.56816767811477,
+   "rotating_in_place_s": 8.046000000000006,
+   "translating_s": 27.074999999999996,
+   "still_s": 1.0619999999999976
+  },
+  "final_gt_vs_goal": [
+   0.029090236556491657,
+   0.031283087567855805
+  ],
+  "gt_path_length": 3.5093598519484477,
+  "post_settle": 0.5309999999999988,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08399999999999608,
+  "failed_gated": [
+   "T9"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": 0.220617332969729,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.036145744803925954,
+   0.0058142850996874
+  ],
+  "loc": [
+   0.12620890151881994,
+   -0.019335251122741592
+  ],
+  "amcl": [
+   0.12260086231977317,
+   -0.013334669251022557
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.012000000000000455,
+   "amcl_age_at_eval_s": 4.018000000000001,
+   "amcl_receipt_lag_s": [
+    0.023999999999997357,
+    0.036000000000000004
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.22199999999999953,
+    0.0,
+    0.0
+   ],
+   "n_gt_timing_samples": 61
+  },
+  "replay": {
+   "simple": [
+    32.565
+   ],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.6
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_rotate",
+  "scenario": "rotate",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 6.369,
+  "wall_to_result": 6.371157767000113,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 0.02793619657847127,
+   "net_displacement": 0.014486935451723162,
+   "yaw_travel": 2.9032872759228114,
+   "rotating_in_place_s": 6.138,
+   "translating_s": 0.0,
+   "still_s": 0.2159999999999993
+  },
+  "final_gt_vs_goal": [
+   0.011111186967004628,
+   0.02070162692416755
+  ],
+  "gt_path_length": 0.03174356364370669,
+  "post_settle": 0.5130000000000017,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08099999999999952,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": Infinity,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.01448693545140254,
+   0.0015005680456155945
+  ],
+  "loc": [
+   0.0056569468810667356,
+   -0.03786159276301592
+  ],
+  "amcl": [
+   0.00814598886851543,
+   -0.03612119030378703
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.005999999999996675,
+   "amcl_age_at_eval_s": 3.841000000000001,
+   "amcl_receipt_lag_s": [
+    0.023999999999997357,
+    0.04500000000000001
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.1739999999999995,
+    0.0,
+    0.0
+   ],
+   "n_gt_timing_samples": 28
+  },
+  "replay": {
+   "simple": [],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.63
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_start2",
+  "scenario": "start2",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 20.784,
+  "wall_to_result": 20.786647078999522,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 1.4390199414249465,
+   "net_displacement": 1.3994919802454209,
+   "yaw_travel": 4.414260534998669,
+   "rotating_in_place_s": 8.157,
+   "translating_s": 11.717999999999996,
+   "still_s": 0.9000000000000021
+  },
+  "final_gt_vs_goal": [
+   0.11201958753081688,
+   0.01136426046875474
+  ],
+  "gt_path_length": 1.4492383133353002,
+  "post_settle": 0.23400000000000176,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08099999999999952,
+  "failed_gated": [
+   "T9"
+  ],
+  "s8_pass": true,
+  "pillar_clearance": 0.21952941242575216,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.01226246813335082,
+   0.0015005640979786072
+  ],
+  "loc": [
+   0.06974646009595487,
+   -0.05293497973371888
+  ],
+  "amcl": [
+   0.06935312369759143,
+   -0.05293498291236378
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.0,
+   "amcl_age_at_eval_s": 3.9819999999999993,
+   "amcl_receipt_lag_s": [
+    0.021000000000000796,
+    0.056999999999999995
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.24899999999999967,
+    0.0,
+    0.0
+   ],
+   "n_gt_timing_samples": 44
+  },
+  "replay": {
+   "simple": [
+    10.038
+   ],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.61
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_turn",
+  "scenario": "turn",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 11.751000000000001,
+  "wall_to_result": 11.753135873001156,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 0.9512285821002807,
+   "net_displacement": 0.9221378896548796,
+   "yaw_travel": 2.402277808375282,
+   "rotating_in_place_s": 3.2219999999999995,
+   "translating_s": 8.193000000000001,
+   "still_s": 0.32399999999999984
+  },
+  "final_gt_vs_goal": [
+   0.0765654767589583,
+   -0.08858988718304996
+  ],
+  "gt_path_length": 0.9593054731936391,
+  "post_settle": 0.2099999999999973,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": 0.6804870123171541,
+  "obstacle_clearance": null,
+  "odom_drift": [
+   0.011376757500272129,
+   0.0030005666952324576
+  ],
+  "loc": [
+   0.028499109942667532,
+   0.009130782276970617
+  ],
+  "amcl": [
+   0.031022598008544566,
+   0.009278622118203295
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.006000000000000227,
+   "amcl_age_at_eval_s": 5.530000000000001,
+   "amcl_receipt_lag_s": [
+    0.02400000000000091,
+    0.036000000000000004
+   ],
+   "gt_stamp_vs_clock_s": [
+    -0.26400000000000023,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 34
+  },
+  "replay": {
+   "simple": [],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.51
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ },
+ {
+  "run_id": "t81_reg_unmapped",
+  "scenario": "unmapped",
+  "mode": "scenario",
+  "config": "nav2_params",
+  "status": "SUCCEEDED",
+  "time_to_result": 22.647,
+  "wall_to_result": 22.649311541001225,
+  "harness_timeout": 90.0,
+  "timed_out_by_harness": false,
+  "recoveries": 0,
+  "progress_failures_sim": [],
+  "behaviors_run": [
+   "Nav2"
+  ],
+  "bt_failure_lines": [],
+  "motion": {
+   "path_length": 1.9035592843682219,
+   "net_displacement": 1.5703022827673472,
+   "yaw_travel": 3.4085519902061865,
+   "rotating_in_place_s": 4.572000000000003,
+   "translating_s": 17.012999999999998,
+   "still_s": 1.043999999999997
+  },
+  "final_gt_vs_goal": [
+   0.08320789393538489,
+   0.15565166140477538
+  ],
+  "gt_path_length": 1.9041938674376484,
+  "post_settle": 0.07500000000000284,
+  "last_cmd_zero": true,
+  "nonzero_after_quiet": 0,
+  "wd_timeouts_during_goal": 0,
+  "wd_max_gap": 0.08100000000000307,
+  "failed_gated": [],
+  "s8_pass": true,
+  "pillar_clearance": 0.532747182586712,
+  "obstacle_clearance": 0.2060976354085384,
+  "odom_drift": [
+   0.019316522057988696,
+   0.007500682663488467
+  ],
+  "loc": [
+   0.03604642778169121,
+   -0.02533732686818957
+  ],
+  "amcl": [
+   0.03764933992340537,
+   -0.022245156411986988
+  ],
+  "timing_diag": {
+   "amcl_minus_matched_gt_s": 0.015000000000000568,
+   "amcl_age_at_eval_s": 4.341999999999999,
+   "amcl_receipt_lag_s": [
+    0.021000000000000796,
+    0.036000000000000004
+   ],
+   "gt_stamp_vs_clock_s": [
+    -1.3949999999999996,
+    0.0,
+    0.0030000000000001137
+   ],
+   "n_gt_timing_samples": 50
+  },
+  "replay": {
+   "simple": [
+    10.05
+   ],
+   "pose_0.5rad": []
+  },
+  "shutdown_ok": true,
+  "stop_result": "sigint",
+  "gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.61
+  },
+  "hang_lines": [],
+  "unexpected_exits": [],
+  "error": null,
+  "src_fingerprint": "62d4738ae5b4",
+  "params_sha256": "4c7014d9bc10",
+  "plugin_sha256": "29b3378bfc24",
+  "cm_checks": []
+ }
+]

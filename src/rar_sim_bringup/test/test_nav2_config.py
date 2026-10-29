@@ -37,7 +37,56 @@ def test_params_differ_from_upstream_only_by_marked_lines():
     # every removed upstream line is replaced by a marked line for the same key
     keys_changed = {a.split(':')[0].strip() for a in added if '# RAR:' in a}
     assert all(r.split(':')[0].strip() in keys_changed for r in removed), removed
-    assert len([a for a in added if '# RAR:' in a]) == 13
+    # Task 7: + the two goal-checker tolerances, the 11 RotationShimController lines (Amendment 1) and the MPPI
+    # horizon (Amendment 2); Task 8: + robot_radius in both costmaps and the progress checker (plugin, angle);
+    # Task 8.1: + the bounded navigate_to_pose behavior tree
+    assert len([a for a in added if '# RAR:' in a]) == 32
+
+
+UP_BT = '/opt/ros/jazzy/share/nav2_bt_navigator/behavior_trees/navigate_to_pose_w_replanning_and_recovery.xml'
+
+
+@pytest.mark.skipif(not os.path.exists(UP_BT), reason='nav2_bt_navigator not installed')
+def test_navigate_to_pose_tree_is_upstream_default_inside_a_timeout():
+    """Task 8.1 (results/task8_1/PREREGISTRATION.md section 2, configuration R): the project tree is the installed
+    default with only a 90 s BT.CPP Timeout around the whole tree (plus one comment); bt_navigator uses it."""
+    import xml.etree.ElementTree as ET
+    bt = _params()['bt_navigator']['ros__parameters']['default_nav_to_pose_bt_xml']
+    name = os.path.basename(bt)
+    assert bt == '$(find-pkg-share rar_sim_bringup)/behavior_trees/' + name
+    own = ET.parse(os.path.join(PKG, 'behavior_trees', name)).getroot()
+    up = ET.parse(UP_BT).getroot()
+    timeout = own.find('BehaviorTree')[0]
+    assert timeout.tag == 'Timeout' and timeout.attrib == {'msec': '90000'} and len(timeout) == 1
+    canon = lambda e: ET.tostring(e, encoding='unicode').replace(' ', '').replace('\n', '')  # noqa: E731
+    assert canon(timeout[0]) == canon(up.find('BehaviorTree')[0])
+
+
+def test_progress_checker_counts_rotation_and_keeps_the_stall_window():
+    """Task 8 (results/task8/PREREGISTRATION.md section 3, selected configuration P): PoseProgressChecker with the
+    Task 7 radius and window; 0.5 rad of in-place rotation (1 s at wz_max) also counts as progress."""
+    pc = _params()['controller_server']['ros__parameters']['progress_checker']
+    assert pc == {'plugin': 'nav2_controller::PoseProgressChecker', 'required_movement_radius': 0.5,
+                  'required_movement_angle': 0.5, 'movement_time_allowance': 10.0}
+
+
+def test_costmap_robot_radius_covers_the_collision_geometry():
+    """Task 8: Nav2 builds a 16-vertex polygon on the robot_radius circle; before its padding, that polygon must contain
+    every corner of the SDF collision footprint (rear box corners 0.237 m from base_footprint)."""
+    p = _params()
+    for cm in ('local_costmap', 'global_costmap'):
+        assert p[cm][cm]['ros__parameters']['robot_radius'] == nc.NAV2_ROBOT_RADIUS
+    r = nc.NAV2_ROBOT_RADIUS
+    poly = [(r * math.cos(2 * math.pi * k / 16), r * math.sin(2 * math.pi * k / 16)) for k in range(16)]
+    cov = nc.footprint_coverage(poly)
+    assert cov['margin'] > 0.005 and cov['inscribed'] == pytest.approx(r * math.cos(math.pi / 16))
+    # the Task 7 radius did not cover the rear corners
+    poly22 = [(0.22 * math.cos(2 * math.pi * k / 16), 0.22 * math.sin(2 * math.pi * k / 16)) for k in range(16)]
+    assert nc.footprint_coverage(poly22)['margin'] < 0.0
+    # the collision monitor's approach polygon is the local costmap's published (padded) footprint
+    cmp = p['collision_monitor']['ros__parameters']
+    assert cmp['polygons'] == ['FootprintApproach']
+    assert cmp['FootprintApproach']['footprint_topic'] == '/local_costmap/published_footprint'
 
 
 def test_velocity_bounds_consistent_and_within_plugin_limits():
@@ -50,6 +99,13 @@ def test_velocity_bounds_consistent_and_within_plugin_limits():
     # DiffDrive limits in the SDF: 0.46 m/s, 1.9 rad/s, 1 m/s^2, 2 rad/s^2
     assert sm['max_accel'][0] <= 1.0 and sm['max_accel'][2] <= 2.0 and nc.V_MAX <= 0.46 and nc.W_MAX <= 1.9
     assert sm['max_decel'] == [-a for a in sm['max_accel']]
+    # Task 7: the rotation shim in front of MPPI rotates no faster, and accelerates no harder, than the bounds
+    assert mp['plugin'] == 'nav2_rotation_shim_controller::RotationShimController'
+    assert mp['primary_controller'] == 'nav2_mppi_controller::MPPIController'
+    assert mp['rotate_to_heading_angular_vel'] <= nc.W_MAX and mp['max_angular_accel'] <= sm['max_accel'][2]
+    # Amendment 2: the MPPI horizon contains a 90 deg in-place turn at wz_max, at the controller period
+    assert mp['time_steps'] * mp['model_dt'] >= (math.pi / 2) / mp['wz_max']
+    assert mp['model_dt'] == 1.0 / p['controller_server']['ros__parameters']['controller_frequency']
 
 
 def test_amcl_initial_pose_equals_launch_start_pose():
@@ -60,6 +116,13 @@ def test_amcl_initial_pose_equals_launch_start_pose():
     assert m, 'START_POSE not found in launch file'
     launch_pose = tuple(float(v) for v in m.groups())
     assert (ip['x'], ip['y'], ip['yaw']) == launch_pose == nc.START_POSE
+
+
+def test_planner_is_upstream_navfn():
+    """Task 7 Amendment 3: NavFn A* and SmacPlanner2D were tried in dev runs; the frozen configuration keeps NavFn."""
+    gb = _params()['planner_server']['ros__parameters']['GridBased']
+    assert gb == {'plugin': 'nav2_navfn_planner::NavfnPlanner', 'tolerance': 0.5, 'use_astar': False,
+                  'allow_unknown': True}
 
 
 def test_launch_routes_docking_through_smoother_and_keeps_processes_separate():

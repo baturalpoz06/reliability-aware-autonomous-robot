@@ -1,0 +1,22 @@
+Starting >>> rar_gz_watchdog
+Starting >>> rar_progress_checker_probe
+Finished <<< rar_gz_watchdog [0.57s]
+Starting >>> rar_sim_bringup
+Finished <<< rar_sim_bringup [3.14s]
+[14.462s] WARNING:colcon.colcon_cmake.task.cmake.build:Could not run installation step for package 'rar_progress_checker_probe' because it has no 'install' target
+--- stderr: rar_progress_checker_probe
+/home/user/projects/reliability-aware-autonomous-robot/results/task8_1/plugin_probe/probe.cpp: In function ‘void run(const std::string&, const std::string&, Pose, double, double)’:
+/home/user/projects/reliability-aware-autonomous-robot/results/task8_1/plugin_probe/probe.cpp:39:31: warning: ignoring return value of ‘rcl_ret_t rcl_enable_ros_time_override(rcl_clock_t*)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   39 |   rcl_enable_ros_time_override(clk);
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~
+/home/user/projects/reliability-aware-autonomous-robot/results/task8_1/plugin_probe/probe.cpp:40:28: warning: ignoring return value of ‘rcl_ret_t rcl_set_ros_time_override(rcl_clock_t*, rcl_time_point_value_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   40 |   rcl_set_ros_time_override(clk, RCUTILS_S_TO_NS(1000));
+      |   ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/home/user/projects/reliability-aware-autonomous-robot/results/task8_1/plugin_probe/probe.cpp:46:30: warning: ignoring return value of ‘rcl_ret_t rcl_set_ros_time_override(rcl_clock_t*, rcl_time_point_value_t)’ declared with attribute ‘warn_unused_result’ [-Wunused-result]
+   46 |     rcl_set_ros_time_override(clk, RCUTILS_S_TO_NS(1000) + static_cast<int64_t>(t * 1e9));
+      |     ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+---
+Finished <<< rar_progress_checker_probe [12.6s]
+
+Summary: 3 packages finished [13.2s]
+  1 package had stderr output: rar_progress_checker_probe

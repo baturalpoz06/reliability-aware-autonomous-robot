@@ -47,6 +47,23 @@ simulation convenience, not a safety mechanism. See [docs/SIMULATION_BASELINE.md
 Not implemented yet: sensor-health monitoring, fault injection, safety supervision and
 benchmarking.
 
+## Research Status: Tasks 7–8.3 (checkpoint, not a Week 2 completion)
+
+Tasks 7–8.3 extended Nav2 navigation and robustness experiments in simulation: ground-truth-validated scenarios, held-out
+goals, an unmapped-obstacle scenario, collision-monitor and actuator-watchdog tests, and costmap footprint studies. Raw
+evidence is kept under `results/`. This checkpoint is **simulation-only**; nothing here is a real-world safety guarantee.
+
+Open results and limitations (stated as found):
+
+- The experimental **0.30 m footprint (`robot_radius`) FAILED its preregistered acceptance criteria** (K3 and G4 failed; the
+  decision is "not accepted", not "shown unsafe") and is escalated, not validated ([docs/NAV2_TASK8_3.md](docs/NAV2_TASK8_3.md)).
+- In the unmapped-obstacle scenario, navigation was **aborted by the behavior tree after 21 recoveries**.
+- The full test suites were not green on the final source (190 of 191 and 189 of 191 passed); all failures are Gazebo
+  shutdown escalations. **Gazebo shutdown instability remains unresolved.**
+- The **map/world alignment is unresolved**: the preregistered check failed, and the gates assume identity frames
+  ([docs/NAV2_TASK8_2.md](docs/NAV2_TASK8_2.md)).
+- **Waypoint missions and mission logging are not yet implemented**; no mission-level metrics exist.
+
 ## Documentation
 
 - [Project plan](docs/PROJECT_PLAN.md)
@@ -56,4 +73,7 @@ benchmarking.
 - [First Nav2 bring-up (Task 6)](docs/NAV2_BRINGUP.md)
 - [Actuator-side command watchdog (Task 6.1)](docs/CMD_WATCHDOG.md)
 - [Nav2 lifecycle and simulation stability (Task 6.2)](docs/STABILITY.md)
+- [Nav2 scenarios with ground-truth validation (Task 7)](docs/NAV2_SCENARIOS.md)
+- Nav2 recovery, footprint and collision-monitor studies: [Task 8](docs/NAV2_TASK8.md), [8.1](docs/NAV2_TASK8_1.md),
+  [8.2](docs/NAV2_TASK8_2.md), [8.3](docs/NAV2_TASK8_3.md)
 - [Tooling inventory](docs/TOOLING_INVENTORY.md)

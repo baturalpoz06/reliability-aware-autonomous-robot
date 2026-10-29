@@ -1,0 +1,60 @@
+{
+ "R_far": 0.23699894514533182,
+ "results": [
+  {
+   "robot_radius": 0.25,
+   "nav2_inscribed": 0.25492781419638766,
+   "worst_clearance_m": -0.019515612189944603,
+   "at_grid_offset": [
+    0.0,
+    0.012
+   ],
+   "offsets_with_contact": 2359,
+   "offsets": 2500
+  },
+  {
+   "robot_radius": 0.26,
+   "nav2_inscribed": 0.2647374403338362,
+   "worst_clearance_m": -0.001325508154916305,
+   "at_grid_offset": [
+    0.0,
+    0.012
+   ],
+   "offsets_with_contact": 40,
+   "offsets": 2500
+  },
+  {
+   "robot_radius": 0.27,
+   "nav2_inscribed": 0.2745469974173166,
+   "worst_clearance_m": 0.006860166720827704,
+   "at_grid_offset": [
+    0.021,
+    0.022
+   ],
+   "offsets_with_contact": 0,
+   "offsets": 2500
+  },
+  {
+   "robot_radius": 0.28,
+   "nav2_inscribed": 0.2843564880430284,
+   "worst_clearance_m": 0.01300105485466821,
+   "at_grid_offset": [
+    0.0,
+    0.0
+   ],
+   "offsets_with_contact": 0,
+   "offsets": 2500
+  },
+  {
+   "robot_radius": 0.3,
+   "nav2_inscribed": 0.30397528080384373,
+   "worst_clearance_m": 0.028385214398577635,
+   "at_grid_offset": [
+    0.0,
+    0.012
+   ],
+   "offsets_with_contact": 0,
+   "offsets": 2500
+  }
+ ]
+}
