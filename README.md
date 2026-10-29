@@ -64,6 +64,43 @@ Open results and limitations (stated as found):
   ([docs/NAV2_TASK8_2.md](docs/NAV2_TASK8_2.md)).
 - **Waypoint missions and mission logging are not yet implemented**; no mission-level metrics exist.
 
+## Build and Test
+
+Run from the repository root (a colcon workspace; `build/`, `install/` and `log/` are gitignored). Everything below is
+simulation only.
+
+```bash
+source /opt/ros/jazzy/setup.bash && colcon build --symlink-install          # build
+source install/setup.bash
+colcon test --packages-select rar_gz_watchdog rar_sim_bringup --event-handlers console_direct+; colcon test-result --verbose
+RAR_SKIP_SIM=1 colcon test --packages-select rar_gz_watchdog rar_sim_bringup   # unit tests only, no simulation
+```
+
+- The full suite starts bounded headless simulations and takes about 12 minutes (193 tests at the last full run).
+  `colcon test` exits 0 even when tests fail; the verdict is `colcon test-result`, which exits non-zero on failure.
+- Launch the simulated robot (Gazebo server, bridge, robot_state_publisher):
+  `ros2 launch rar_sim_bringup sim_headless.launch.py` ([docs/SIMULATION_BASELINE.md](docs/SIMULATION_BASELINE.md)).
+  Manual motion helper: `ros2 run rar_sim_bringup rar_move --linear 0.1 --duration 3` (`--stop` sends zero velocity).
+- Launch Nav2 headless: `ros2 launch rar_sim_bringup nav2_headless.launch.py`; gated experiment:
+  `ros2 run rar_sim_bringup rar_nav2_experiment --mode goal --run-id <id> --domain-id 160`
+  ([docs/NAV2_BRINGUP.md](docs/NAV2_BRINGUP.md)). Scenarios, collision-monitor tests and trial series for Tasks 7–8.3 are
+  described in [docs/NAV2_SCENARIOS.md](docs/NAV2_SCENARIOS.md) and the Task 8–8.3 documents listed below.
+- Actuator-side watchdog experiments: `ros2 run rar_sim_bringup rar_watchdog_experiment run --mode <mode> --run-id <id>`
+  ([docs/CMD_WATCHDOG.md](docs/CMD_WATCHDOG.md)). Shutdown behaviour of the simulation processes:
+  [docs/STABILITY.md](docs/STABILITY.md).
+- `results/` holds experiment evidence; earlier task directories are frozen and are never overwritten (the series
+  scripts refuse to write into an existing output directory).
+
+Verification status of the commands above (as of 2026-10-29):
+
+- **Re-executed while writing this section:** `RAR_SKIP_SIM=1 colcon test …` (193 tests collected, 0 failures, 27 skipped
+  by design, `colcon test-result` exit 0); `--help` of `rar_move`, `rar_nav2_experiment`, `rar_watchdog_experiment` and
+  `rar_baseline_experiments`; `ros2 launch … --show-args` for both launch files. No simulation was started for these.
+- **Run in earlier tasks on this machine, not repeated now:** the full-suite command (three consecutive runs in the most
+  recent engineering task), the two launch files, and `rar_nav2_experiment --mode scenario`.
+- **Not re-run now:** `colcon build --symlink-install`, the `rar_nav2_experiment --mode goal … --domain-id 160` form,
+  `rar_move`, and `rar_watchdog_experiment`; they are copied from earlier project notes.
+
 ## Documentation
 
 - [Project plan](docs/PROJECT_PLAN.md)

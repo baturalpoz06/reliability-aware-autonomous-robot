@@ -22,7 +22,7 @@ Develop a simulated autonomous differential-drive robot with:
 
 ## Roles
 
-- User: final authority over commits, pushes, merges and releases
+- Project owner: final authority over commits, pushes, merges and releases
 
 ## Workflow
 
