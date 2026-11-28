@@ -25,7 +25,8 @@ How the identities relate:
 - Today's tree differs from the V1 freeze in 6 frozen files and from the Task 13 freeze in 10. These are the
   intentional V2 and Task 14 changes.
 - All 35 Task 14 frozen files are unchanged.
-- Git HEAD is `0dcb6f0`, and most of the final source is still uncommitted (§9).
+- Git HEAD was `0dcb6f0` (pre-publication ID, published as `639ddd5`), and most of the final source was still
+  uncommitted (§9).
 
 ## 2. Architecture (final)
 
@@ -283,8 +284,8 @@ Notes on the manifest:
 - Local development configuration is excluded through local Git mechanisms only.
 - Already-published history and its handling are recorded in the publication record
   ([PUBLICATION.md](PUBLICATION.md)).
-- Local home paths and the machine name occur in raw logs of already-tracked historical evidence (Tasks 3–8.3).
-  New publication content was checked and is free of them.
+- Local user paths, the machine name and private addresses in recorded logs were replaced with placeholders
+  throughout the published history ([PUBLICATION.md](PUBLICATION.md) §5).
 - Maintainer e-mail in `package.xml` and `setup.py` is standard ROS metadata.
 
 ## 11. Remaining findings

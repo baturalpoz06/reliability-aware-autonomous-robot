@@ -240,7 +240,7 @@ for everything except the living `PREREGISTRATION.md` (see below).
 | Copied pytest temp dirs | `task8_3/suite/pytest_tmp_run1` and `_run2`, 1.9 MB and 118 files each. They contain **no symlinks** (the Task 8.2 `*current` links were not copied) |
 | Dangling symlinks | 51 in `results/task6_2` and 46 in `results/task8_2/suite/pytest_tmp_run*` (absolute `/tmp/pytest-of-<user>/…` targets). **All 97 are matched by `.gitignore`.** The pause note listed 17 and "only task6_2". That was incomplete. None in `task8_3` |
 | Duplicates | 30 byte-identical duplicate groups across `results/` (per-run records and copies; kept as evidence, no deduplication). No duplicate large file inside `task8_3` |
-| Absolute paths (`/home/<user>`) | in logs and JSON only: task7 30, task8 115, task8_1 42, task8_2 118, task8_3 115 files. None in `src/`, `docs/` or `.gitignore`. The evidence is not relocatable without a path rewrite; it is kept unmodified, so provenance stays intact |
+| Absolute paths (`/home/<user>`) | in logs and JSON only: task7 30, task8 115, task8_1 42, task8_2 118, task8_3 115 files. None in `src/`, `docs/` or `.gitignore`. The evidence is not relocatable without a path rewrite; it is kept unmodified, so provenance stays intact. Published copies use the `/home/user` placeholder ([publication record](PUBLICATION.md) §5) |
 | Build discovery under `results/` | `results/COLCON_IGNORE` exists, and `colcon list` finds only `rar_gz_watchdog` and `rar_sim_bringup`. No further file is needed |
 
 **Provenance of the two hygiene files (checked, no new change made).** `.gitignore` (3 added lines, Task 8.2

@@ -102,4 +102,38 @@ original's SHA-256. Historical scripts and series runners refer to the original 
 `results/task6/hook_tests.txt`, a test log of local development tooling unrelated to the experiments (SHA-256
 `18e0fbebfac22e12…`), was withdrawn from the published tree and kept in the archive.
 
-Git history before the publication commit contains the earlier versions of these files.
+Earlier commits contain in-place redacted versions of these files, each starting with a disclosure header (§5).
+
+## 5. History sanitization (2026-11-28)
+
+The repository history was rewritten once, before publication, with a deterministic filter applied to every commit.
+Authorship, dates and the commit sequence are unchanged, and every commit message carries a publication note.
+
+**What changed:**
+- Local development-tool files (configuration, instructions, hook scripts and their test log, and one stored review
+  report) were removed from all commits.
+- In evidence files, names of local development tools and review roles were replaced by neutral descriptions, and
+  lines about local development-tool files were omitted. Each such file starts with a disclosure header giving the
+  SHA-256 of its byte-exact original.
+- In documentation, the same names were replaced with the neutral wording later adopted in the documents themselves.
+- Local user paths (`/home/user`), the user name, the machine name (`host`) and private network addresses
+  (`<private-ip>`) in recorded logs and JSON were replaced with placeholders. These files carry no individual header.
+- Source code and scientific content are unchanged. The final source fingerprint is `26b09326…`, and numerical
+  values, decisions and verdicts are untouched.
+
+**Consequences:**
+- 657 entries in the frozen-evidence hash lists of Tasks 3–8.3 (for example `frozen_sha256.txt`) no longer match
+  the published files, because the placeholders changed those files. Before the rewrite, 29 entries already did not
+  match. The byte-exact originals are in the private evidence archive and match the recorded hashes.
+- Evidence records and documents that name a Git commit use the pre-publication commit IDs. They map as follows:
+
+| Pre-publication ID | Published ID | Commit |
+|---|---|---|
+| `b7e5b41` | `e32784a` | Week 1 simulation baseline |
+| `01d9869` | `a7e3715` | Nav2 navigation, actuator watchdog and stability diagnostics |
+| `a87e540` | `c004654` | Watchdog configuration hardening |
+| `85f1fed` | `cad3fd6` | Nav2 navigation and robustness research checkpoint |
+| `0dcb6f0` | `639ddd5` | README build and test section |
+| `f81f4fb` | `9550fde` | Reliability-aware safety layer, fault-tolerant navigation and benchmark evidence |
+
+A private backup of the pre-publication history is kept locally. It has not been published.
