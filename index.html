@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reliability-Aware Autonomous Robot · Evidence Replay</title>
+<meta name="description" content="Recorded-run replay of a simulated reliability-aware autonomous robot (ROS 2 Jazzy, Nav2, Gazebo Harmonic).">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #14171c; --panel: #1c2027; --panel2: #232831; --line: #2f3540; --text: #e9ecf1; --text2: #9aa3b2;
+    --B: #338ced; --P: #e76624; --V: #00a888; --G: #d28e05; --F: #e24d8b; --L: #9887ef;
+    --ok: #0aac23; --warn: #fbb315; --serious: #f18a59; --crit: #dc3c3d; --unk: #6b7280;
+    --demand: #9887ef; --limited: #e76624; --cmd: #00a888; --gt: #e9ecf1;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.4 system-ui, -apple-system, "Segoe UI",
+         Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; padding: 10px 18px; border-bottom: 1px solid var(--line);
+           background: var(--panel); position: sticky; top: 0; z-index: 2; }
+  header h1 { font-size: 16px; margin: 0; font-weight: 600; letter-spacing: .2px; white-space: nowrap; }
+  .badge { padding: 3px 9px; border-radius: 4px; font-weight: 700; font-size: 11px; letter-spacing: .6px;
+           white-space: nowrap; }
+  .badge.replay { background: #2a3445; color: #9fc3ff; border: 1px solid #3c4f6d; }
+  .badge.live { background: #3b1414; color: #ff8d8d; border: 1px solid #7a2525; }
+  nav { display: flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+  nav button { background: var(--panel2); color: var(--text2); border: 1px solid var(--line); border-radius: 5px;
+               padding: 6px 10px; cursor: pointer; font: inherit; }
+  nav button.on { color: var(--text); border-color: #5b6b85; background: #2c3442; }
+  .caption { padding: 10px 18px; color: var(--text2); border-bottom: 1px solid var(--line); }
+  .caption b { color: var(--text); }
+  .disclaimer { color: #c9a35e; font-size: 12px; }
+  main { display: grid; grid-template-columns: minmax(380px, 0.9fr) 1.3fr; gap: 14px; padding: 14px 18px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+  .card h2 { font-size: 13px; margin: 0 0 8px; font-weight: 600; color: var(--text); }
+  .card h2 small { color: var(--text2); font-weight: 400; }
+  canvas { width: 100%; display: block; }
+  .runs { display: grid; grid-template-rows: auto auto; gap: 14px; }
+  .runhead { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .chip { padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; border: 1px solid var(--line); }
+  .chip.SUCCEEDED { background: #10331b; color: #7ee093; border-color: #1f5c31; }
+  .chip.FAILED, .chip.ABORTED { background: #3b1414; color: #ff9b9b; border-color: #7a2525; }
+  .chip.CANCELED { background: #2a2f38; color: #c3c9d4; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; color: var(--text2); }
+  .metrics { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+  .metric { background: var(--panel2); border-radius: 6px; padding: 6px 8px; }
+  .metric .k { color: var(--text2); font-size: 10.5px; }
+  .metric .v { font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .controls button { background: #2c3442; color: var(--text); border: 1px solid #44516a; border-radius: 5px;
+                     padding: 5px 12px; cursor: pointer; font: inherit; min-width: 70px; }
+  input[type=range] { flex: 1; accent-color: #5b8def; }
+  .tread { font-variant-numeric: tabular-nums; min-width: 190px; text-align: right; color: var(--text2); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; color: var(--text2); font-size: 11px; }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .results { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .res { background: var(--panel2); border-radius: 6px; padding: 10px; }
+  .res .t { color: var(--text2); font-size: 11px; margin-bottom: 4px; }
+  .res .n { font-size: 14px; font-weight: 600; }
+  .res .s { color: var(--text2); font-size: 11px; margin-top: 4px; }
+  footer { padding: 8px 18px 18px; color: var(--text2); font-size: 11px; }
+  footer.hosted { padding-top: 0; }
+  a.repo { color: var(--text2); font-size: 11px; text-decoration: none; white-space: nowrap; }
+  a.repo:hover, footer a:hover { color: var(--text); }
+  footer a { color: var(--text2); }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } .metrics { grid-template-columns: repeat(4, 1fr); }
+                               .results { grid-template-columns: repeat(2, 1fr); } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reliability-Aware Autonomous Robot</h1>
+  <span id="mode" class="badge replay">RECORDED REPLAY</span>
+  <nav id="tabs"></nav>
+  <a class="repo" href="https://github.com/baturalpoz06/reliability-aware-autonomous-robot" title="Source repository">GitHub ↗</a>
+</header>
+<div class="caption"><b id="ctitle"></b> — <span id="ccap"></span> <i id="ccohort"></i><br>
+  <span class="disclaimer">Simulation (Gazebo Harmonic, TurtleBot3 sandbox world). Recorded runs replayed from sealed
+  evidence. Fault-exposed travel is exposure, not harm; no obstacle was placed in the path during faults. Not a
+  real-world safety claim.</span></div>
+<main>
+  <section class="card">
+    <h2>Trajectories <small id="mapnote">ground truth, aligned at fault onset</small></h2>
+    <canvas id="map" height="560"></canvas>
+    <div class="legend" id="maplegend"></div>
+    <div class="controls">
+      <button id="play">▶ Play</button>
+      <select id="speed" class="mono"><option value="1">1×</option><option value="2" selected>2×</option>
+        <option value="4">4×</option></select>
+      <input id="scrub" type="range" min="0" max="1000" value="0">
+      <span class="tread" id="tread"></span>
+    </div>
+  </section>
+  <section class="runs" id="runs"></section>
+  <section class="card results" id="results"></section>
+</main>
+<footer id="foot"></footer>
+<footer class="hosted" id="hostnote">Hosted read-only copy of
+  <a href="https://github.com/baturalpoz06/reliability-aware-autonomous-robot/tree/ba1f423759a721360f10ce9aa359084a3d35528c/results/task14/demo/dashboard">results/task14/demo/dashboard</a>
+  (dataset unchanged). Live ROS telemetry mode is disabled here; it is available only in the local version, served
+  with the live bridge from the repository
+  (<a href="https://github.com/baturalpoz06/reliability-aware-autonomous-robot/blob/main/docs/DEMONSTRATION.md">details</a>).</footer>
+<script src="data.js"></script>
+<script>
+'use strict';
+const D = window.RAR_DATA;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const ARMC = { baseline: '--B', proposed: '--P', v2: '--V', retry: '--G', v2fixed: '--F', v2legacy: '--L', live: '--V' };
+const STATE_COLOR = {
+  HEALTHY: '--ok', NORMAL: '--ok', CONSISTENT: '--ok', RUNNING: '--ok', ACTIVE: '--cmd', SUBMITTING: '--demand',
+  SUCCEEDED: '--ok', DEGRADED: '--warn', SUSPECT: '--warn', WAITING: '--warn', RECOVERY_PENDING: '--serious',
+  UNAVAILABLE: '--unk', UNKNOWN: '--unk', IDLE: '--unk', CANCELING: '--unk', CANCELED: '--unk',
+  STALE: '--crit', INVALID: '--crit', STOP_REQUIRED: '--crit', FAILED: '--crit', ESTOPPED: '--crit',
+  STALLED: '--crit', NO_CLOCK: '--crit', NO_DATA: '--unk' };
+const sc = s => css(STATE_COLOR[s] || '--unk');
+let comp = 0, t = -5, playing = false, lastTs = null;
+
+function tRange(c) {
+  let lo = -5, hi = 0;
+  for (const r of c.runs) hi = Math.max(hi, r.t_end || 0, (r.gt.length ? r.gt[r.gt.length - 1][0] : 0));
+  return [lo, Math.min(hi, 60)];
+}
+function at(series, tt) {               // last row with time <= tt (rows sorted by time)
+  let lo = 0, hi = series.length - 1, best = -1;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (series[m][0] <= tt) { best = m; lo = m + 1; } else hi = m - 1; }
+  return best;
+}
+function fmt(v, d, unit) { return v === null || v === undefined ? '–' : (+v).toFixed(d) + (unit || ''); }
+
+function buildTabs() {
+  const nav = document.getElementById('tabs');
+  nav.innerHTML = '';
+  D.comparisons.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.textContent = (i + 1) + '. ' + c.title.split(':')[0];
+    b.title = c.title;
+    b.className = i === comp ? 'on' : '';
+    b.onclick = () => { comp = i; t = -5; playing = false; render(true); };
+    nav.appendChild(b);
+  });
+}
+
+function setupCanvas(cv) {
+  const r = window.devicePixelRatio || 1, w = cv.clientWidth, h = cv.height / (cv._r || 1);
+  if (!cv._h) cv._h = cv.height;
+  cv.width = w * r; cv.height = cv._h * r; cv._r = r;
+  const ctx = cv.getContext('2d'); ctx.setTransform(r, 0, 0, r, 0, 0);
+  return [ctx, w, cv._h];
+}
+
+function drawMap() {
+  const cv = document.getElementById('map'), [ctx, W, H] = setupCanvas(cv), c = D.comparisons[comp];
+  const [x0, x1, y0, y1] = D.world.bounds, s = Math.min(W / (x1 - x0), H / (y1 - y0));
+  const ox = (W - s * (x1 - x0)) / 2, oy = (H - s * (y1 - y0)) / 2;
+  const P = (x, y) => [ox + (x - x0) * s, oy + (y1 - y) * s];
+  // visual skin: warehouse floor (labelled; geometry = recorded sandbox pillars)
+  ctx.fillStyle = '#1b1f25'; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#242a32'; ctx.lineWidth = 1;
+  for (let g = Math.ceil(x0 * 2) / 2; g <= x1; g += 0.5) { const [a] = P(g, 0); ctx.beginPath(); ctx.moveTo(a, 0); ctx.lineTo(a, H); ctx.stroke(); }
+  for (let g = Math.ceil(y0 * 2) / 2; g <= y1; g += 0.5) { const [, b] = P(0, g); ctx.beginPath(); ctx.moveTo(0, b); ctx.lineTo(W, b); ctx.stroke(); }
+  ctx.setLineDash([10, 8]); ctx.strokeStyle = 'rgba(242,166,0,.35)'; ctx.lineWidth = 2;
+  for (const yy of [-1.65, 1.65]) { const [a, b] = P(x0 + 0.15, yy), [c2] = P(x1 - 0.15, yy); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c2, b); ctx.stroke(); }
+  ctx.setLineDash([]);
+  for (const [px, py] of D.world.pillars) {
+    const [a, b] = P(px, py);
+    ctx.fillStyle = '#566173'; ctx.beginPath(); ctx.arc(a, b, D.world.pillar_radius * s, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#8b97aa'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = 'rgba(242,166,0,.8)'; ctx.fillRect(a - 3, b - 3, 6, 6);
+  }
+  ctx.fillStyle = '#6f7a8c'; ctx.font = '10px system-ui';
+  ctx.fillText('Visual skin (warehouse floor styling). Geometry and trajectories: recorded TurtleBot3 sandbox runs.', 8, H - 8);
+  // goal and start
+  const goals = [];
+  for (const r of c.runs) if (!goals.some(g => g[0] === r.goal[0] && g[1] === r.goal[1])) goals.push(r.goal);
+  goals.forEach((g, k) => {                      // each run's goal (they differ when missions differ)
+    const [gx, gy] = P(g[0], g[1]);
+    ctx.strokeStyle = '#e9ecf1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(gx, gy, 10, 0, 7); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(gx - 14, gy); ctx.lineTo(gx + 14, gy); ctx.moveTo(gx, gy - 14); ctx.lineTo(gx, gy + 14); ctx.stroke();
+    ctx.fillStyle = '#e9ecf1'; ctx.fillText(goals.length > 1 ? 'goal ' + String.fromCharCode(65 + k) : 'goal', gx + 12, gy - 10);
+  });
+  c.runs.forEach((r, k) => {
+    const col = css(ARMC[r.arm] || '--V');
+    const pts = r.gt.filter(p => p[0] <= t);
+    const inFault = tt => r.fault_windows.some(w => tt >= w[0] && tt <= w[1]);
+    ctx.lineWidth = 3; ctx.lineCap = 'round';
+    for (let i = 1; i < pts.length; i++) {
+      const [a, b] = P(pts[i - 1][1], pts[i - 1][2]), [c2, d] = P(pts[i][1], pts[i][2]);
+      ctx.strokeStyle = inFault(pts[i][0]) ? css('--crit') : col;
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c2, d); ctx.stroke();
+    }
+    if (pts.length) {
+      const p = pts[pts.length - 1], [a, b] = P(p[1], p[2]);
+      ctx.fillStyle = col; ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(a, b, 0.22 * s, 0, 7); ctx.fill();
+      ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(a + Math.cos(p[3]) * 0.3 * s, b - Math.sin(p[3]) * 0.3 * s); ctx.stroke();
+      ctx.fillStyle = col; ctx.font = '600 11px system-ui'; ctx.fillText(String.fromCharCode(65 + k), a + 0.25 * s, b - 0.25 * s);
+    }
+  });
+  document.getElementById('maplegend').innerHTML = c.runs.map((r, k) =>
+    `<span><i class="swatch" style="background:${css(ARMC[r.arm])}"></i>${String.fromCharCode(65 + k)}: ${r.arm_label}</span>`).join('') +
+    `<span><i class="swatch" style="background:${css('--crit')}"></i>path driven during a confirmed fault</span>`;
+}
+
+function drawTimeline(cv, r, range) {
+  const [ctx, W, H] = setupCanvas(cv);
+  const L = 92, R = 10, top = 8, vh = 120, rows = ['LiDAR', 'Odometry', 'IMU', 'Consistency', 'Supervisor', 'Mission mgr'];
+  const rh = 15, bandTop = top + vh + 26;
+  const X = tt => L + (tt - range[0]) / (range[1] - range[0]) * (W - L - R);
+  const Y = v => top + vh - Math.max(0, Math.min(0.17, v)) / 0.17 * vh;
+  ctx.fillStyle = css('--panel'); ctx.fillRect(0, 0, W, H);
+  for (const w of r.fault_windows) { ctx.fillStyle = 'rgba(220,60,61,.16)'; ctx.fillRect(X(w[0]), top, X(w[1]) - X(w[0]), bandTop + rows.length * rh - top); }
+  ctx.strokeStyle = css('--line'); ctx.lineWidth = 1; ctx.fillStyle = css('--text2'); ctx.font = '10px system-ui';
+  for (const v of [0, 0.05, 0.1, 0.15]) { ctx.beginPath(); ctx.moveTo(L, Y(v)); ctx.lineTo(W - R, Y(v)); ctx.stroke(); ctx.fillText(v.toFixed(2) + ' m/s', 30, Y(v) + 3); }
+  for (let g = Math.ceil(range[0] / 5) * 5; g <= range[1]; g += 5) { ctx.fillText((g > 0 ? '+' : '') + g + ' s', X(g) - 8, top + vh + 14); }
+  const line = (rows_, col, dash, w) => {
+    ctx.strokeStyle = col; ctx.lineWidth = w; ctx.setLineDash(dash); ctx.beginPath(); let started = false;
+    for (const p of rows_) { if (p[0] < range[0] || p[0] > t) continue; const x = X(p[0]), y = Y(p[1]);
+      if (!started) { ctx.moveTo(x, y); started = true; } else ctx.lineTo(x, y); }
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  line(r.twist.smoothed || [], css('--demand'), [], 1.5);
+  if (r.twist.limited && r.twist.limited.length) line(r.twist.limited, css('--limited'), [], 1.6);
+  line(r.twist.cmd_vel || [], css('--cmd'), [5, 4], 1.4);
+  line(r.speed, css('--gt'), [], 2);
+  const bands = [r.monitor.lidar, r.monitor.odom, r.monitor.imu, r.monitor.yaw_rate_consistency,
+                 r.decision, r.mission_states];
+  bands.forEach((rows_, i) => {
+    const y = bandTop + i * rh;
+    ctx.fillStyle = css('--text2'); ctx.fillText(rows[i], 6, y + 11);
+    if (!rows_ || !rows_.length) { ctx.fillStyle = '#262b33'; ctx.fillRect(L, y + 2, W - L - R, rh - 4);
+      ctx.fillStyle = css('--text2'); ctx.fillText(i === 5 ? 'no mission manager (single Nav2 goal)' : 'not recorded', L + 6, y + 11); return; }
+    for (let k = 0; k < rows_.length; k++) {
+      const a = Math.max(rows_[k][0], range[0]), b = Math.min(k + 1 < rows_.length ? rows_[k + 1][0] : range[1], t);
+      if (b <= a) continue;
+      ctx.fillStyle = sc(rows_[k][1]); ctx.fillRect(X(a), y + 2, X(b) - X(a), rh - 4);
+    }
+  });
+  // goal lifecycle markers, CM stops, watchdog timeouts
+  for (const g of r.goals) {
+    if (g[0] > t || g[0] < range[0]) continue;
+    const col = { 2: css('--cmd'), 4: css('--ok'), 6: css('--crit'), 5: css('--unk') }[g[1]];
+    if (!col) continue;
+    ctx.fillStyle = col; ctx.beginPath(); const x = X(g[0]); ctx.moveTo(x, top); ctx.lineTo(x - 5, top - 0.1); ctx.lineTo(x, top + 8); ctx.lineTo(x + 5, top - 0.1); ctx.fill();
+    ctx.strokeStyle = col; ctx.setLineDash([2, 3]); ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + vh); ctx.stroke(); ctx.setLineDash([]);
+  }
+  for (const c of r.cm) if (c[0] <= t && c[1]) { ctx.fillStyle = css('--B'); ctx.fillRect(X(c[0]) - 2, top + vh - 10, 4, 10); }
+  for (const w of r.watchdog_timeouts) if (w <= t) { ctx.fillStyle = css('--warn'); ctx.fillRect(X(w) - 2, top + vh - 20, 4, 8); }
+  ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(t), top); ctx.lineTo(X(t), bandTop + rows.length * rh); ctx.stroke();
+  ctx.strokeStyle = css('--text2'); ctx.beginPath(); ctx.moveTo(X(0), top); ctx.lineTo(X(0), top + vh); ctx.stroke();
+}
+
+function stateAt(rows_, tt) { const i = at(rows_ || [], tt); return i < 0 ? '–' : rows_[i][1]; }
+
+function runPanels() {
+  const c = D.comparisons[comp], el = document.getElementById('runs');
+  el.innerHTML = '';
+  c.runs.forEach((r, k) => {
+    const m = r.metrics, card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="runhead"><i class="swatch" style="background:${css(ARMC[r.arm])}"></i>
+        <b>${String.fromCharCode(65 + k)}: ${r.arm_label}</b>
+        <span class="chip ${r.outcome}">${r.outcome}${r.outcome_reason && r.outcome === 'FAILED' ? ' · ' + r.outcome_reason : ''}</span>
+        <span class="mono">${r.run_id} · src ${r.source_fingerprint} · ${r.evidence}</span></div>
+      <canvas height="262" id="tl${k}"></canvas>
+      <div class="metrics">
+        <div class="metric"><div class="k">Fault-exposed travel</div><div class="v">${fmt(m.exposure_m, 3, ' m')}</div></div>
+        <div class="metric"><div class="k">Stop after edge (sim)</div><div class="v">${m.stop_time_s === null ? (m.exposure_m === null ? '–' : 'no stop') : fmt(m.stop_time_s, 2, ' s')}</div></div>
+        <div class="metric"><div class="k">Detection (wall)</div><div class="v">${fmt(m.detection_s, 2, ' s')}</div></div>
+        <div class="metric"><div class="k">Nav2 goals sent</div><div class="v">${m.attempts ?? '–'}</div></div>
+        <div class="metric"><div class="k">Mission time</div><div class="v">${fmt(m.completion_s, 1, ' s')}</div></div>
+        <div class="metric"><div class="k">Live state</div><div class="v" id="live${k}" style="font-size:12px">–</div></div>
+        <div class="metric"><div class="k">CM / watchdog</div><div class="v">${m.cm_interventions ?? '–'} / ${m.watchdog_timeouts ?? '–'}</div></div>
+      </div>`;
+    el.appendChild(card);
+  });
+  const leg = document.createElement('div');
+  leg.className = 'legend';
+  leg.innerHTML = `<span><i class="swatch" style="background:${css('--demand')}"></i>Nav2 requested</span>
+    <span><i class="swatch" style="background:${css('--limited')}"></i>limiter output</span>
+    <span><i class="swatch" style="background:${css('--cmd')}"></i>final /cmd_vel</span>
+    <span><i class="swatch" style="background:${css('--gt')}"></i>actual (GT)</span>
+    <span><i class="swatch" style="background:${css('--ok')}"></i>healthy / NORMAL</span>
+    <span><i class="swatch" style="background:${css('--serious')}"></i>RECOVERY_PENDING</span>
+    <span><i class="swatch" style="background:${css('--crit')}"></i>STALE / STOP_REQUIRED / FAILED</span>
+    <span><i class="swatch" style="background:${css('--warn')}"></i>WAITING / watchdog timeout</span>
+    <span><i class="swatch" style="background:${css('--B')}"></i>Collision Monitor stop</span>
+    <span>▼ goal accepted / aborted / succeeded</span>`;
+  el.appendChild(leg);
+}
+
+function results() {
+  const S = D.summary, el = document.getElementById('results');
+  const pct = (a) => a ? `${a[0]}/${a[1]}` : '–';
+  const fa = S.v2_fault_awareness;
+  const g = k => (fa.R1[k].submit_nn || 0) + (fa.R2[k].submit_nn || 0) + (fa.R4[k].submit_nn || 0);
+  el.innerHTML = `
+    <div class="res"><div class="t">V1 · odometry-topic loss (R5), fault-exposed travel (median)</div>
+      <div class="n">${fmt(S.v1_exposure_R5.B, 3, ' m')} → ${fmt(S.v1_exposure_R5.P, 3, ' m')}</div>
+      <div class="s">standard Nav2 (n=${S.v1_exposure_R5.nB}) → V1 (n=${S.v1_exposure_R5.nP}); Task 12D, 150-run campaign</div></div>
+    <div class="res"><div class="t">V2 · mission continuity, temporary LiDAR / odom+TF loss</div>
+      <div class="n">V2 ${pct(S.v2_continuity.V)} · retry ${pct(S.v2_continuity.G)} · V1 ${pct(S.v2_continuity.P_hist)}</div>
+      <div class="s">V2 and retry: Task 13 benchmark; V1: historical (Task 12D, not contemporaneous). Plain retries
+        succeeded equally: V2 does not outperform retries in mission success</div></div>
+    <div class="res"><div class="t">V2 vs retry · goals sent while the supervisor was not NORMAL</div>
+      <div class="n">${g('V')} vs ${g('G')}</div>
+      <div class="s">R1, R2, R4 totals (Task 13 benchmark); the limiter held the robot in both arms</div></div>
+    <div class="res"><div class="t">Adaptive vs fixed recovery hold · clearance → NORMAL</div>
+      <div class="n">R5 ${fmt(S.adaptive_R5.diff, 2, ' s')} · R3 ${fmt(S.adaptive_R3.diff, 2, ' s')}</div>
+      <div class="s">95 % CI R5 [${fmt(S.adaptive_R5.ci95[0], 2)}, ${fmt(S.adaptive_R5.ci95[1], 2)}]; Task 13, n = 4 per arm; whole-mission effect inconclusive</div></div>`;
+  document.getElementById('foot').textContent = 'Data: ' + D.generated_by + ' · All values from sealed evidence and ' +
+    'generated summaries (Tasks 12D/12E, 13, 14). ' + D.world.note;
+}
+
+function render(full) {
+  const c = D.comparisons[comp], range = tRange(c);
+  t = Math.max(range[0], Math.min(range[1], t));
+  if (full) { buildTabs(); runPanels(); results();
+    document.getElementById('ctitle').textContent = c.title; document.getElementById('ccap').textContent = c.caption;
+    document.getElementById('ccohort').textContent = c.cohort || '';
+    document.getElementById('mapnote').textContent = 'ground truth, aligned at ' + c.runs[0].t0_kind; }
+  drawMap();
+  c.runs.forEach((r, k) => {
+    drawTimeline(document.getElementById('tl' + k), r, range);
+    const el = document.getElementById('live' + k);
+    const wb = x => String(x).replace(/_/g, '_<wbr>');    // Task 15: break long state names only after '_'
+    if (el) el.innerHTML = `<span style="color:${sc(stateAt(r.decision, t))}">${wb(stateAt(r.decision, t))}</span><br>` +
+      `<span style="color:${sc(stateAt(r.mission_states, t))}">${r.mission_states.length ? wb(stateAt(r.mission_states, t)) : 'single goal'}</span>`;
+  });
+  document.getElementById('scrub').value = Math.round((t - range[0]) / (range[1] - range[0]) * 1000);
+  document.getElementById('tread').textContent = `t = ${t >= 0 ? '+' : ''}${t.toFixed(1)} s from ${c.runs[0].t0_kind} (sim)`;
+}
+
+function tick(ts) {
+  if (playing) {
+    const c = D.comparisons[comp], range = tRange(c);
+    if (lastTs !== null) t += (ts - lastTs) / 1000 * (+document.getElementById('speed').value);
+    if (t >= range[1]) { t = range[1]; playing = false; document.getElementById('play').textContent = '▶ Play'; }
+    render(false);
+  }
+  lastTs = ts;
+  requestAnimationFrame(tick);
+}
+
+document.getElementById('play').onclick = () => {
+  const range = tRange(D.comparisons[comp]);
+  if (t >= range[1]) t = range[0];
+  playing = !playing; document.getElementById('play').textContent = playing ? '❚❚ Pause' : '▶ Play';
+};
+document.getElementById('scrub').oninput = e => {
+  const range = tRange(D.comparisons[comp]); t = range[0] + (+e.target.value / 1000) * (range[1] - range[0]); render(false);
+};
+window.onresize = () => render(true);
+// Live mode: ?live=http://<host>:<port>/stream (live_bridge.py, ROS node rar_dashboard_live_bridge). Live telemetry replaces comparison 1
+// with a single panel built incrementally; it is badged LIVE and never mixed with recorded runs.
+// Hosted copy: live mode is disabled (recorded replay only); the ?live= parameter is ignored.
+const live = null;
+if (live) {
+  document.getElementById('mode').className = 'badge live';
+  document.getElementById('mode').textContent = 'LIVE ROS TELEMETRY';
+  const base = D.comparisons[0].runs[0];
+  const L = { run_id: 'live', campaign: 'live', evidence: live, arm: 'live', arm_label: 'Live system',
+    scenario: '-', source_fingerprint: '-', t0_kind: 'bridge start', start: base.start, goal: base.goal,
+    outcome: 'ACTIVE', metrics: {}, gt: [], speed: [], twist: { smoothed: [], limited: [], cmd_vel: [] },
+    decision: [], monitor: { lidar: [], odom: [], imu: [], yaw_rate_consistency: [] }, mission_states: [],
+    goals: [], cm: [], watchdog_timeouts: [], fault_windows: [], t_end: 0 };
+  D.comparisons = [{ id: 'live', title: 'Live ROS telemetry', caption: 'Streamed from the running system by the live bridge (not recorded evidence).', runs: [L] }];
+  const es = new EventSource(live);
+  es.onmessage = ev => {
+    const m = JSON.parse(ev.data), tt = m.t;
+    const push = (arr, row) => { if (!arr.length || arr[arr.length - 1][1] !== row[1] || row.length < 3) arr.push(row); };
+    if (m.pose) { L.gt.push([tt, m.pose[0], m.pose[1], m.pose[2]]); L.start = L.gt[0].slice(1); }
+    if (m.speed !== undefined) L.speed.push([tt, m.speed]);
+    for (const k of ['smoothed', 'limited', 'cmd_vel']) if (m[k] !== undefined) L.twist[k].push([tt, m[k], 0]);
+    if (m.decision) push(L.decision, [tt, m.decision, '']);
+    if (m.mission) push(L.mission_states, [tt, m.mission]);
+    for (const k of ['lidar', 'odom', 'imu', 'yaw_rate_consistency']) if (m[k]) push(L.monitor[k], [tt, m[k], '']);
+    if (m.goal) L.goal = m.goal;
+    L.t_end = tt; t = tt;
+  };
+  setInterval(() => render(true), 500);
+}
+render(true);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
