@@ -5,6 +5,9 @@ sensors, limits its velocity when they fail, stops when its own safety component
 mission after recoverable faults. All results come from preregistered, controlled fault-injection experiments with
 sealed per-run evidence. **Everything here is simulation; nothing is a real-world safety claim.**
 
+**▶ Live interactive dashboard: <https://baturalpoz06.github.io/reliability-aware-autonomous-robot/>** — replay of
+six recorded comparisons in the browser, no installation needed.
+
 ## Demonstration
 
 ![V1 and V2 during a temporary LiDAR loss (recorded simulation runs)](results/task14/video/preview/lidar_loss_v1_vs_v2.gif)
@@ -13,10 +16,11 @@ sealed per-run evidence. **Everything here is simulation; nothing is a real-worl
 requested, limited and actual velocity, with sensor, supervisor and mission-manager states.*
 
 - **Video (2.5 min):** [`rar_demo.mp4`](results/task14/video/rar_demo.mp4)
-- **Interactive replay dashboard:** [`dashboard/index.html`](results/task14/demo/dashboard/index.html). It is a
-  self-contained page: clone the repository and open it in a browser. It replays six recorded comparisons with
-  synchronized trajectories, velocities and state timelines, and has an optional live ROS mode
-  ([details](docs/DEMONSTRATION.md)). The warehouse floor is a visual skin over the recorded sandbox geometry.
+- **Interactive replay dashboard:** [open online](https://baturalpoz06.github.io/reliability-aware-autonomous-robot/)
+  (hosted, recorded replay only) or locally from [`dashboard/index.html`](results/task14/demo/dashboard/index.html),
+  a self-contained page. It replays six recorded comparisons with synchronized trajectories, velocities and state
+  timelines; the local version also has an optional live ROS mode ([details](docs/DEMONSTRATION.md)). The warehouse
+  floor is a visual skin over the recorded sandbox geometry.
 
 ## The problem
 
