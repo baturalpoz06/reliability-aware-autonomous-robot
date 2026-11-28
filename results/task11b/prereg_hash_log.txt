@@ -1,0 +1,1 @@
+24fcc23c0738d8815626321ec80c760949827ee27b8cb33d9598e6a164712be2  results/task11b/PREREGISTRATION.md  2026-10-31T07:51:54Z written before any Task 11B simulation run

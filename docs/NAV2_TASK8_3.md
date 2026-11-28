@@ -238,9 +238,9 @@ for everything except the living `PREREGISTRATION.md` (see below).
 | Secrets | none: a pattern scan for keys, tokens, passwords and private-key headers found only the word "tokens" in a PGM parser and the `gh` row in the tooling inventory. The only e-mail address is the repo-local git identity `baturalpoz2606@gmail.com` in `package.xml`, `setup.py` and the saved diff patches |
 | Binaries | text/JSON/gz dominate. 144 `.gz` are per-run copies, 8 `.pgm` maps, 6 `.pyc` (2 each in task8_1, task8_2, task8_3; gitignored via `__pycache__/`), 1 `.so` and 1 `.c` in `task6_2/tools` (existing, tracked state unchanged) and `task8_1/plugin_probe/probe.cpp`. No other binary |
 | Copied pytest temp dirs | `task8_3/suite/pytest_tmp_run1` and `_run2`, 1.9 MB and 118 files each. They contain **no symlinks** (the Task 8.2 `*current` links were not copied) |
-| Dangling symlinks | 51 in `results/task6_2` and 46 in `results/task8_2/suite/pytest_tmp_run*` (absolute `/tmp/pytest-of-user/…` targets). **All 97 are matched by `.gitignore`.** The pause note listed 17 and "only task6_2". That was incomplete. None in `task8_3` |
+| Dangling symlinks | 51 in `results/task6_2` and 46 in `results/task8_2/suite/pytest_tmp_run*` (absolute `/tmp/pytest-of-<user>/…` targets). **All 97 are matched by `.gitignore`.** The pause note listed 17 and "only task6_2". That was incomplete. None in `task8_3` |
 | Duplicates | 30 byte-identical duplicate groups across `results/` (per-run records and copies; kept as evidence, no deduplication). No duplicate large file inside `task8_3` |
-| Absolute paths (`/home/user`) | in logs and JSON only: task7 30, task8 115, task8_1 42, task8_2 118, task8_3 115 files. None in `src/`, `docs/` or `.gitignore`. The evidence is not relocatable without a path rewrite; it is kept unmodified, so provenance stays intact |
+| Absolute paths (`/home/<user>`) | in logs and JSON only: task7 30, task8 115, task8_1 42, task8_2 118, task8_3 115 files. None in `src/`, `docs/` or `.gitignore`. The evidence is not relocatable without a path rewrite; it is kept unmodified, so provenance stays intact |
 | Build discovery under `results/` | `results/COLCON_IGNORE` exists, and `colcon list` finds only `rar_gz_watchdog` and `rar_sim_bringup`. No further file is needed |
 
 **Provenance of the two hygiene files (checked, no new change made).** `.gitignore` (3 added lines, Task 8.2
@@ -354,13 +354,12 @@ was reproduced on 2026-10-21 at fingerprint `a5d965e09e76` with `RAR_SKIP_SIM=1`
 (`results/task8_3/review/unit_tests_checkpoint_prep_2026-10-21.txt`). This is a rerun, not the original record.
 
 **Evidence limitations that stay**
-- Raw outputs of the read-only specialist reviews (the safety and Nav2/lifecycle review passes and the
-  earlier verification passes) for Tasks 8–8.3 were **not stored**; only the summaries in `docs/NAV2_TASK8.md` § 10,
+- Raw outputs of the internal review passes (safety, Nav2 lifecycle and verification) for Tasks 8–8.3 were **not stored**; only the summaries in `docs/NAV2_TASK8.md` § 10,
   the Task 8.2/8.3 outcome notes and § 10 above exist. The one stored review record is the § 10 report
   (local-only, not published). Nothing was reconstructed.
 - `PREREGISTRATION.md` outcome notes 1–3 are retrospective write-ups (§ 10, M1). `manifest_reverify.txt` is a one-line
   summary.
-- The machine hostname (`host`) and a private WSL address (`<private-ip>`) appear in logs and JSON, as
+- The machine hostname and a private WSL address appear in logs and JSON, as
   they already do in earlier tracked evidence; the evidence is not rewritten.
 - A local pause record in `results/task8_3/` is ephemeral (its "Remaining" list is superseded by this document);
   it stays on disk and is **not** part of the checkpoint.

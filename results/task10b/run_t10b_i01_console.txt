@@ -1,0 +1,185 @@
+{
+ "end_sim_s": 38.748,
+ "rar_move_returncodes": [
+  0,
+  0
+ ],
+ "demo_stop": "sigint",
+ "sim_stop": "sigint",
+ "sim_gz_stop": {
+  "attempted": true,
+  "reply": "data: true",
+  "exited": true,
+  "seconds": 0.66
+ },
+ "leftover_gz_servers": [],
+ "new_world_files": []
+}
+{
+ "E3_separation": {
+  "faulted_on_diagnostics": 0,
+  "live_on_rar_fault_diagnostics": 0
+ },
+ "E1_clock_stall": {
+  "sensor_health_live/lidar": {
+   "stalled_after_pause_wall_s": 1.902,
+   "healthy_after_resume_wall_s": 0.008
+  },
+  "sensor_health_live/imu": {
+   "stalled_after_pause_wall_s": 1.902,
+   "healthy_after_resume_wall_s": 0.008
+  },
+  "sensor_health_live/odom": {
+   "stalled_after_pause_wall_s": 1.902,
+   "healthy_after_resume_wall_s": 0.008
+  },
+  "sensor_health_live/consistency": {
+   "states_during_stall": [
+    "UNAVAILABLE"
+   ],
+   "consistent_after_resume_wall_s": 0.552
+  },
+  "sensor_health_faulted/lidar": {
+   "stalled_after_pause_wall_s": 1.999,
+   "healthy_after_resume_wall_s": 0.052
+  },
+  "sensor_health_faulted/imu": {
+   "stalled_after_pause_wall_s": 1.999,
+   "healthy_after_resume_wall_s": 0.052
+  },
+  "sensor_health_faulted/odom": {
+   "stalled_after_pause_wall_s": 1.999,
+   "healthy_after_resume_wall_s": 0.052
+  },
+  "sensor_health_faulted/consistency": {
+   "states_during_stall": [
+    "UNAVAILABLE"
+   ],
+   "consistent_after_resume_wall_s": 0.55
+  }
+ },
+ "E4_live_consistency": {
+  "first_consistent_t": 0.573,
+  "states_after": {
+   "CONSISTENT": 793,
+   "SUSPECT": 0,
+   "UNAVAILABLE": 61
+  },
+  "suspect_records": [],
+  "max_abs_residual": 0.0905
+ },
+ "E5_E6_faulted": [
+  {
+   "window": "imu_bias",
+   "start": 14.0,
+   "end": 17.0,
+   "expected_reason": "RESIDUAL_EXCEEDS_TOLERANCE",
+   "bound_s": 0.8,
+   "detected_t": 14.514,
+   "latency_s": 0.514,
+   "reasons": "RESIDUAL_EXCEEDS_TOLERANCE",
+   "residual_at_detection": "0.0926",
+   "recovered_t": 17.514,
+   "recovery_latency_s": 0.514,
+   "per_sensor_states_in_window": {
+    "lidar": [
+     "HEALTHY"
+    ],
+    "imu": [
+     "HEALTHY"
+    ],
+    "odom": [
+     "HEALTHY"
+    ]
+   },
+   "suspect_outside_windows_before_this": 0
+  },
+  {
+   "window": "odom_bias",
+   "start": 20.5,
+   "end": 22.0,
+   "expected_reason": "RESIDUAL_EXCEEDS_TOLERANCE",
+   "bound_s": 0.8,
+   "detected_t": 21.015,
+   "latency_s": 0.515,
+   "reasons": "RESIDUAL_EXCEEDS_TOLERANCE",
+   "residual_at_detection": "0.0999",
+   "recovered_t": 22.515,
+   "recovery_latency_s": 0.515,
+   "per_sensor_states_in_window": {
+    "lidar": [
+     "HEALTHY"
+    ],
+    "imu": [
+     "HEALTHY"
+    ],
+    "odom": [
+     "HEALTHY"
+    ]
+   },
+   "suspect_outside_windows_before_this": 0
+  },
+  {
+   "window": "imu_stuck",
+   "start": 23.0,
+   "end": 24.5,
+   "expected_reason": "IMU_VALUE_FROZEN",
+   "bound_s": 0.4,
+   "detected_t": 23.214,
+   "latency_s": 0.214,
+   "reasons": "IMU_VALUE_FROZEN",
+   "residual_at_detection": "-0.0000",
+   "recovered_t": 25.065,
+   "recovery_latency_s": 0.565,
+   "per_sensor_states_in_window": {
+    "lidar": [
+     "HEALTHY"
+    ],
+    "imu": [
+     "HEALTHY"
+    ],
+    "odom": [
+     "HEALTHY"
+    ]
+   },
+   "suspect_outside_windows_before_this": 0
+  }
+ ],
+ "faulted_suspect_outside_windows": 0,
+ "E2_refusals": [
+  {
+   "case": "remap_to_scan",
+   "returncode": 1,
+   "seconds": 1.7,
+   "refused_message": true,
+   "publishers_before": {
+    "/scan": 1,
+    "/imu": 1
+   },
+   "publishers_after": {
+    "/scan": 1,
+    "/imu": 1
+   }
+  },
+  {
+   "case": "param_imu",
+   "returncode": 1,
+   "seconds": 1.63,
+   "refused_message": true,
+   "publishers_before": {
+    "/scan": 1,
+    "/imu": 1
+   },
+   "publishers_after": {
+    "/scan": 1,
+    "/imu": 1
+   }
+  }
+ ],
+ "raw_counts": {
+  "imu": 6765,
+  "odom": 957,
+  "joint_states": 956
+ }
+}
+exit 0

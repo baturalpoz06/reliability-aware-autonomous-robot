@@ -1,0 +1,87 @@
+{
+ "authorized_runs": [
+  "R0_M1_B_r00",
+  "R0_M1_P_r00",
+  "R1_M1_B_r00",
+  "R1_M1_P_r00",
+  "R5_M1_B_r00",
+  "R5_M1_P_r00"
+ ],
+ "source": {
+  "git_head": "0dcb6f07c95530745688752ef39df1b550129fce",
+  "dirty": true,
+  "src_fingerprint": "1ce9c7355f7d0b2931f23ea53a83f6f45dd1038c1748c02df78a8e71d47331a3",
+  "src_files": 92,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "files": {
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_harness.py": "ab72afbcbbff4a442d72c7046d63469074c8ff7cfbc3af9a35031cda8c8387ef",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_core.py": "96592b21d22ad0fc262d0728d390a328ab2aac7fadcce19df1dc0ed919ab5dfb",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_scoring.py": "7c4a8a3db1cde6d616c273f3779b7ba78667aeae58f4654db84856f9e00bf1d0",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_relay.py": "43cdd3906340fbca22d7e1cbdcd59202da6bb24378382ad158dcb840dc206e9f",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_faults.py": "edcd8a181785d1a7843d4fcf60228ff0ee86918ae0635b468fbd1c207b7c8dfe",
+  "src/rar_sim_bringup/rar_sim_bringup/fault_relay.py": "6317faf245de1eaef36c1238782b7c9e2da6b3516babc49c4c29ab62e054a5e2",
+  "src/rar_sim_bringup/rar_sim_bringup/safety_supervisor_node.py": "38388f386976a3237b55bd9bee664873e4b23f3f757c860fe4991e619c83315f",
+  "src/rar_sim_bringup/rar_sim_bringup/velocity_limiter_node.py": "d483783799c79850e0523b0c5707854508bc140d7bc40c65bbc486bb8cd8dbda",
+  "src/rar_sim_bringup/rar_sim_bringup/sensor_health_monitor.py": "d0833d5063a88c12ba54f470c73f44d41498693a592b371f2054e3dfb1c85095",
+  "src/rar_sim_bringup/launch/nav2_benchmark.launch.py": "23805249048f965ded8e6076959977dd3fc9574887bd27a4080a6f23b8e65a94",
+  "src/rar_sim_bringup/launch/nav2_headless.launch.py": "8aac12edc21933f4608efa08c7b8d0cbb807de08dd21b5856c151981fcb57645",
+  "src/rar_sim_bringup/launch/nav2_enforced.launch.py": "6e5266e3f8d6a7761dc41f3918851b8af3a1f41034b30b80d0f3393ce7005c2c",
+  "src/rar_sim_bringup/launch/sim_headless.launch.py": "a00735fb46e5ac1449477845a666a79721ac38bed2ce2f062d3fce50d0481e13",
+  "src/rar_sim_bringup/params/nav2_params.yaml": "2c7e0551c565f8b30dff9ee02a719fbcf9ddfde9282d9f5fd87ff48bfb54716e",
+  "docs/BENCHMARK_DESIGN.md": "3cd87954c6b408cc0e5eb1290e59b074d52014f2f5e0aa464404c82adb34ba9a"
+ },
+ "installed_matches_src": {
+  "launch/nav2_benchmark.launch.py": true,
+  "params/nav2_params.yaml": true
+ },
+ "watchdog_plugin": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6",
+ "bridge_yaml": "50beae0738620cb972d6c4ac9864ff5344faf252a45484fb91173b4808f8f2c0",
+ "scenarios": {
+  "R0": {
+   "category": "clean",
+   "group": null,
+   "windows": [],
+   "severity": null,
+   "purpose": "clean navigation through the real-stream relay"
+  },
+  "R1": {
+   "category": "real",
+   "group": "lidar",
+   "windows": [
+    [
+     0.0,
+     3.0,
+     "drop"
+    ]
+   ],
+   "severity": "stop",
+   "purpose": "temporary LiDAR loss, recovery during the mission"
+  },
+  "R5": {
+   "category": "real",
+   "group": "odom",
+   "windows": [
+    [
+     0.0,
+     3.0,
+     "drop_topic"
+    ]
+   ],
+   "severity": "stop",
+   "purpose": "odometry message loss with TF intact (not visible to the Collision Monitor)"
+  }
+ },
+ "mission": "heldout",
+ "trigger": {
+  "progress_m": 0.8,
+  "speed_mps": 0.05,
+  "hold_s": 0.5,
+  "timeout_s": 40.0
+ },
+ "meminfo": [
+  "MemTotal:        7739580 kB",
+  "MemFree:          765584 kB",
+  "MemAvailable:    2676044 kB"
+ ]
+}

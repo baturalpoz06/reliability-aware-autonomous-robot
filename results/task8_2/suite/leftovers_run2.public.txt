@@ -1,0 +1,2 @@
+# Publication-safe copy of results/task8_2/suite/leftovers_run2.txt (prepared for publication, 2026-11-28). Names of local development tools and review roles were replaced by neutral descriptions, local paths were shortened and lines about local development-tool files were omitted; scientific content, data and decisions are unchanged. Original SHA-256 26ee83c1d6e93625b7bae1526f49cdcf6beae0dfcef1ec32d49f1c6144861311, kept in the local evidence archive.
+[line concerning a local development-tool file omitted in this publication copy]

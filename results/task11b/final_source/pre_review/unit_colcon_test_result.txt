@@ -1,0 +1,2 @@
+Summary: 356 tests, 0 errors, 0 failures, 27 skipped
+test-result rc=0

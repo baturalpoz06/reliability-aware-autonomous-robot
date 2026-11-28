@@ -1,0 +1,174 @@
+{
+ "source_run": "t10s_02",
+ "analysis_version": 2,
+ "analysis": {
+  "faulted": {
+   "lidar": [
+    {
+     "kind": "drop",
+     "start": 20.0,
+     "end": 23.0,
+     "expected": "STALE",
+     "detected_at": 20.34,
+     "detection_latency_s": 0.34,
+     "reasons": "TIMEOUT",
+     "recovered_at": 23.238,
+     "recovery_latency_s": 0.238,
+     "other_states_in_window": []
+    },
+    {
+     "kind": "corrupt",
+     "start": 34.0,
+     "end": 36.0,
+     "expected": "INVALID",
+     "detected_at": 34.038,
+     "detection_latency_s": 0.038,
+     "reasons": "SCAN_TOO_MANY_NAN,SCAN_NO_USABLE_RANGES",
+     "recovered_at": 36.24,
+     "recovery_latency_s": 0.24,
+     "other_states_in_window": []
+    }
+   ],
+   "imu": [
+    {
+     "kind": "drop",
+     "start": 26.0,
+     "end": 27.0,
+     "expected": "STALE",
+     "detected_at": 26.088,
+     "detection_latency_s": 0.088,
+     "reasons": "TIMEOUT",
+     "recovered_at": 27.039,
+     "recovery_latency_s": 0.039,
+     "other_states_in_window": []
+    },
+    {
+     "kind": "corrupt",
+     "start": 38.0,
+     "end": 39.0,
+     "expected": "INVALID",
+     "detected_at": 38.04,
+     "detection_latency_s": 0.04,
+     "reasons": "IMU_ACCEL_NONFINITE",
+     "recovered_at": 39.039,
+     "recovery_latency_s": 0.039,
+     "other_states_in_window": []
+    }
+   ],
+   "odom": [
+    {
+     "kind": "drop",
+     "start": 30.0,
+     "end": 31.5,
+     "expected": "STALE",
+     "detected_at": 30.189,
+     "detection_latency_s": 0.189,
+     "reasons": "TIMEOUT",
+     "recovered_at": 31.539,
+     "recovery_latency_s": 0.039,
+     "other_states_in_window": []
+    },
+    {
+     "kind": "corrupt",
+     "start": 41.0,
+     "end": 42.0,
+     "expected": "INVALID",
+     "detected_at": 41.04,
+     "detection_latency_s": 0.04,
+     "reasons": "ODOM_POSITION_NONFINITE",
+     "recovered_at": 42.09,
+     "recovery_latency_s": 0.09,
+     "other_states_in_window": []
+    }
+   ]
+  },
+  "live": {
+   "lidar": {
+    "first_healthy_t": 0.429,
+    "non_healthy_after_first_healthy": 0,
+    "samples": 952,
+    "first_non_healthy": []
+   },
+   "imu": {
+    "first_healthy_t": 0.429,
+    "non_healthy_after_first_healthy": 0,
+    "samples": 952,
+    "first_non_healthy": []
+   },
+   "odom": {
+    "first_healthy_t": 0.429,
+    "non_healthy_after_first_healthy": 0,
+    "samples": 952,
+    "first_non_healthy": []
+   }
+  },
+  "independence": [
+   {
+    "faulted_sensor": "lidar",
+    "kind": "drop",
+    "window": [
+     20.0,
+     23.6
+    ],
+    "other_sensor_samples": 144,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   },
+   {
+    "faulted_sensor": "lidar",
+    "kind": "corrupt",
+    "window": [
+     34.0,
+     36.6
+    ],
+    "other_sensor_samples": 104,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   },
+   {
+    "faulted_sensor": "imu",
+    "kind": "drop",
+    "window": [
+     26.0,
+     27.6
+    ],
+    "other_sensor_samples": 64,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   },
+   {
+    "faulted_sensor": "imu",
+    "kind": "corrupt",
+    "window": [
+     38.0,
+     39.6
+    ],
+    "other_sensor_samples": 64,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   },
+   {
+    "faulted_sensor": "odom",
+    "kind": "drop",
+    "window": [
+     30.0,
+     32.1
+    ],
+    "other_sensor_samples": 84,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   },
+   {
+    "faulted_sensor": "odom",
+    "kind": "corrupt",
+    "window": [
+     41.0,
+     42.6
+    ],
+    "other_sensor_samples": 64,
+    "other_sensor_non_healthy": 0,
+    "first_non_healthy": []
+   }
+  ]
+ }
+}

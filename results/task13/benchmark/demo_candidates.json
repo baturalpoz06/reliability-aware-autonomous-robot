@@ -1,0 +1,17 @@
+{
+ "R0_baseline": "R0_M1_B_r00",
+ "R0_proposed": "R0_M1_P_r00",
+ "R0_v2": "R0_M1_V_r00",
+ "R1_v2": "R1_M1_V_r00",
+ "R1_retry": "R1_M1_G_r00",
+ "R2_v2": "R2_M1_V_r00",
+ "R2_retry": "R2_M1_G_r01",
+ "R3_proposed": "R3_M1_P_r00",
+ "R3_v2": "R3_M1_V_r00",
+ "R3_v2fixed": "R3_M1_F_r01",
+ "R5_proposed": "R5_M1_P_r00",
+ "R5_v2": "R5_M1_V_r00",
+ "R5_v2fixed": "R5_M1_F_r00",
+ "R4_v2": "R4_M1_V_r00",
+ "R4_retry": "R4_M1_G_r00"
+}

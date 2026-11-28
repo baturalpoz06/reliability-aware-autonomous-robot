@@ -1,0 +1,176 @@
+--- ../task11b_1_r2/tools/enforcement_validation_r2.py	2026-11-26 10:08:08.157481584 +0300
++++ tools/enforcement_validation_r3.py	2026-11-26 10:29:36.461142302 +0300
+@@ -10,6 +10,13 @@
+     revoke_problem, realtime_steps, last_realtime_step_s and the limiter counters (b05 false stop attribution).
+   Limit: with ~0.25 m travelled per fault leg, a third case of a three-target sequence finds no leg >= 0.60 m (about
+   0.5 m to both poses) and is refused with a recorded reason; one- and two-target sequences are unaffected.
++Revision r3 (26 November 2026, Task 11B.1 A1/A5 closure) of r2 (SHA-256 d23c55bc...c4c88a, a06/b07). Only:
++  * A1 window rule `a1_window_ready` (> A1_PRE_FAULT_SIM = 2.0 sim s after drive start, the rule the rotation phase
++    already used): the forward odometry fault now also waits for it (a06 injected 0.67 s after drive start, before
++    the scorer's unchanged 1.0 s settle had elapsed, so A1 forward tracking was not evaluable).
++  * --a-mode normal_cm (Session A only): same launch, relays, graph/identity/pre-motion gates and rest proofs, but no
++    fault injection: NORMAL rotation and NORMAL forward segments ('rotation_normal', 'forward_normal'), each ended once
++    the window rule holds, then the unchanged Collision Monitor approach. For the targeted A1/A5 session.
+ All other gates, thresholds, signals and recordings are unchanged. The usage lines below are historical.
+ 
+ One session per invocation, one launch, no retries. Run it directly from a sourced workspace:
+@@ -91,6 +98,7 @@
+ RELAYS = {'imu': ('/imu', '/rar_fault/imu'), 'odom': ('/odom', '/rar_fault/odom')}
+ LIVE_TOPICS = {'lidar': '/scan', 'imu': '/imu', 'odom': '/odom'}
+ DEFAULT_START = (-2.0, -0.5, 0.0)  # Shipped nav2_headless.launch.py default.
++A1_PRE_FAULT_SIM = 2.0             # sim s after drive start before a fault/segment end: 1.0 s settle + 1.0 s window
+ PREREG_B_GOAL = (-1.0, -0.5, 0.0)  # results/task11b_1/PREREGISTRATION.md: Session B initial target (r2: leg candidate)
+ DIAG_KEYS = ('state', 'reasons', 'triggers', 'envelope_reason', 'v_max_mps', 'w_max_radps', 'decision_state',
+              'decision_wall_s', 'stop_required', 'clock_stalled', 'enforcement', 'demand_level', 'recovery_reports',
+@@ -220,6 +228,11 @@
+     return math.atan2(math.sin(d), math.cos(d))
+ 
+ 
++def a1_window_ready(now_sim, start_sim):
++    """True once the scorer's A1 steady window (drive start + 1.0 s settle, then >= 1.0 s) exists before an end/fault."""
++    return now_sim - start_sim > A1_PRE_FAULT_SIM
++
++
+ # ----------------------------------------------------------------------------------------------------- relay mode
+ def relay_main(a):
+     """Harness-owned relay (r2): rar_sim_bringup.fault_relay, source topic -> /rar_fault/<x> only, gate-file faults."""
+@@ -272,6 +285,8 @@
+     ap.add_argument('--cm-hard-guard-m', type=float, default=0.03)
+     ap.add_argument('--cm-max-sim-s', type=float, default=25.0)
+     ap.add_argument('--rot-max-sim-s', type=float, default=40.0)
++    ap.add_argument('--a-mode', choices=['full', 'normal_cm'], default='full',
++                    help='Session A: full (faults) or normal_cm (r3 targeted A1/A5, no fault injection)')
+     ap.add_argument('--relay', choices=['imu', 'odom'], help=argparse.SUPPRESS)
+     ap.add_argument('--gate-file', help=argparse.SUPPRESS)
+     ap.add_argument('--count-file', help=argparse.SUPPRESS)
+@@ -299,6 +314,8 @@
+             sys.exit('--kill-sequence needs 1-3 unique targets')
+     if a.kill is None:
+         a.kill = 'monitor'
++    if a.session != 'A' and a.a_mode != 'full':
++        sys.exit('--a-mode is a Session A option')
+     if a.session == 'A' and (a.restart or a.kill != 'monitor'):
+         sys.exit('--kill/--restart are Session B options')
+     if a.restart and a.kill == 'none' and not a.kill_sequence:
+@@ -1067,7 +1084,7 @@
+ 
+             def rot_ok():
+                 m = gt_motion(1.0)
+-                return m is not None and abs(m[1]) >= a.move_min_yaw and r.clock - ph['t0'] > 2.0
++                return m is not None and abs(m[1]) >= a.move_min_yaw and a1_window_ready(r.clock, ph['t0'])
+ 
+             def imu_on():
+                 if not fault_gate('imu', ph['t0']):
+@@ -1081,13 +1098,18 @@
+                 ph['off'] = r.clock
+                 clear_gate('imu')
+             ph['t0'] = r.clock
+-            drive(0.0, 0.5, a.rot_max_sim_s, 'rotation_imu_fault', hooks=[
+-                (rot_ok, imu_on), (lambda: 'on' in ph and r.clock - ph['on'] >= a.imu_fault_s, imu_off)],
+-                until=lambda: 'off' in ph and r.clock - ph['off'] >= a.recovery_window_s)
+-            if 'on' not in ph:
+-                fail('rotation never verified; IMU fault not applied')
+-            if 'off' not in ph and os.path.exists(gate_file['imu']):
+-                clear_gate('imu')
++            if a.a_mode == 'normal_cm':                         # r3 targeted: NORMAL rotation, no fault
++                reason = drive(0.0, 0.5, a.rot_max_sim_s, 'rotation_normal', until=rot_ok)
++                if reason != 'until':
++                    fail('NORMAL rotation window not reached (%s)' % reason)
++            else:
++                drive(0.0, 0.5, a.rot_max_sim_s, 'rotation_imu_fault', hooks=[
++                    (rot_ok, imu_on), (lambda: 'on' in ph and r.clock - ph['on'] >= a.imu_fault_s, imu_off)],
++                    until=lambda: 'off' in ph and r.clock - ph['off'] >= a.recovery_window_s)
++                if 'on' not in ph:
++                    fail('rotation never verified; IMU fault not applied')
++                if 'off' not in ph and os.path.exists(gate_file['imu']):
++                    clear_gate('imu')
+             rest(3.0, 'rest_after_rotation')
+             if not rest_proof('after_rotation'):
+                 raise RuntimeError('rest after rotation was not verified')
+@@ -1119,39 +1141,54 @@
+             if not aligned:
+                 fail('alignment failed; forward phases skipped')
+             else:
+-                # P3: odometry fault during forward motion (STOP)
+-                pf = {'d0': gt_last()}
++                if a.a_mode == 'normal_cm':                     # r3 targeted: NORMAL forward segment, no fault
++                    pn = {'t0': r.clock}
++
++                    def near_pillar():
++                        c = clearance()
++                        return c is not None and c < a.approach_guard_m
++                    reason = drive(0.10, 0.0, 10.0, 'forward_normal',
++                                   until=lambda: near_pillar() or a1_window_ready(r.clock, pn['t0']))
++                    if not a1_window_ready(r.clock, pn['t0']):
++                        fail('NORMAL forward window not reached (%s)' % reason)
++                    rest(3.0, 'rest_after_forward')
++                    if not rest_proof('after_forward'):
++                        raise RuntimeError('rest after NORMAL forward segment was not verified')
++                else:
++                    # P3: odometry fault during forward motion (STOP)
++                    pf = {'d0': gt_last(), 't0': r.clock}
+ 
+-                def fwd_ok():
+-                    m, g1 = gt_motion(0.5), gt_last()
+-                    return (m is not None and m[0] >= a.move_min_speed and
+-                            math.hypot(g1[1] - pf['d0'][1], g1[2] - pf['d0'][2]) >= 0.05)
+-
+-                def od_on():
+-                    if not fault_gate('odom', pf['d0'][0]):
+-                        raise RuntimeError('odometry fault gate failed')
+-                    identify('prefault_odom', True)
+-                    event('forward_verified', gt=gt_last(), motion=gt_motion(0.5))
+-                    pf['on'] = r.clock
+-                    set_gate('odom', 'drop')
+-
+-                def od_off():
+-                    pf['off'] = r.clock
+-                    clear_gate('odom')
+-
+-                def too_close():
+-                    c = clearance()
+-                    return c is not None and c < a.approach_guard_m
+-                reason = drive(0.10, 0.0, 30.0, 'forward_odom_fault', hooks=[
+-                    (fwd_ok, od_on), (lambda: 'on' in pf and r.clock - pf['on'] >= a.odom_fault_s, od_off)],
+-                    until=lambda: too_close() or ('off' in pf and r.clock - pf['off'] >= a.recovery_window_s))
+-                if 'on' not in pf:
+-                    fail('forward motion never verified; odometry fault not applied (%s)' % reason)
+-                if os.path.exists(gate_file['odom']):
+-                    clear_gate('odom')
+-                rest(3.0, 'rest_after_odom')
+-                if not rest_proof('after_odom'):
+-                    raise RuntimeError('rest after odometry fault was not verified')
++                    def fwd_ok():
++                        m, g1 = gt_motion(0.5), gt_last()
++                        return (m is not None and m[0] >= a.move_min_speed and
++                                math.hypot(g1[1] - pf['d0'][1], g1[2] - pf['d0'][2]) >= 0.05 and
++                                a1_window_ready(r.clock, pf['t0']))          # r3: complete A1 window before the fault
++
++                    def od_on():
++                        if not fault_gate('odom', pf['d0'][0]):
++                            raise RuntimeError('odometry fault gate failed')
++                        identify('prefault_odom', True)
++                        event('forward_verified', gt=gt_last(), motion=gt_motion(0.5))
++                        pf['on'] = r.clock
++                        set_gate('odom', 'drop')
++
++                    def od_off():
++                        pf['off'] = r.clock
++                        clear_gate('odom')
++
++                    def too_close():
++                        c = clearance()
++                        return c is not None and c < a.approach_guard_m
++                    reason = drive(0.10, 0.0, 30.0, 'forward_odom_fault', hooks=[
++                        (fwd_ok, od_on), (lambda: 'on' in pf and r.clock - pf['on'] >= a.odom_fault_s, od_off)],
++                        until=lambda: too_close() or ('off' in pf and r.clock - pf['off'] >= a.recovery_window_s))
++                    if 'on' not in pf:
++                        fail('forward motion never verified; odometry fault not applied (%s)' % reason)
++                    if os.path.exists(gate_file['odom']):
++                        clear_gate('odom')
++                    rest(3.0, 'rest_after_odom')
++                    if not rest_proof('after_odom'):
++                        raise RuntimeError('rest after odometry fault was not verified')
+                 # P4: Collision Monitor approach (all NORMAL)
+                 if decision_state() != 'NORMAL':
+                     spin_until(lambda: decision_state() == 'NORMAL', 20.0)

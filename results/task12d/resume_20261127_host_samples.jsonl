@@ -1,0 +1,12 @@
+{"t": 0.0, "avail_mib": 1499, "swap_used_mib": 531, "pswpin": 17355, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.39", "psi_full10": "avg10=0.24"}
+{"t": 2.0, "avail_mib": 1471, "swap_used_mib": 531, "pswpin": 17407, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.32", "psi_full10": "avg10=0.20"}
+{"t": 4.0, "avail_mib": 1468, "swap_used_mib": 531, "pswpin": 17444, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.26", "psi_full10": "avg10=0.16"}
+{"t": 6.0, "avail_mib": 1454, "swap_used_mib": 531, "pswpin": 17464, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.17", "psi_full10": "avg10=0.11"}
+{"t": 8.0, "avail_mib": 1453, "swap_used_mib": 531, "pswpin": 17477, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.14", "psi_full10": "avg10=0.09"}
+{"t": 10.0, "avail_mib": 1447, "swap_used_mib": 531, "pswpin": 17491, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.11", "psi_full10": "avg10=0.07"}
+{"t": 12.0, "avail_mib": 1442, "swap_used_mib": 529, "pswpin": 18404, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.09", "psi_full10": "avg10=0.06"}
+{"t": 14.0, "avail_mib": 1441, "swap_used_mib": 529, "pswpin": 18458, "pswpout": 138968, "oom": 0, "psi_some10": "avg10=0.07", "psi_full10": "avg10=0.04"}
+{"t": 16.0, "avail_mib": 1436, "swap_used_mib": 529, "pswpin": 18508, "pswpout": 139254, "oom": 0, "psi_some10": "avg10=0.06", "psi_full10": "avg10=0.03"}
+{"t": 18.0, "avail_mib": 1445, "swap_used_mib": 603, "pswpin": 18525, "pswpout": 157996, "oom": 0, "psi_some10": "avg10=0.23", "psi_full10": "avg10=0.03"}
+{"t": 26.1, "avail_mib": 2347, "swap_used_mib": 623, "pswpin": 19261, "pswpout": 164197, "oom": 0, "psi_some10": "avg10=0.10", "psi_full10": "avg10=0.01"}
+{"t": 28.1, "avail_mib": 2432, "swap_used_mib": 623, "pswpin": 19299, "pswpout": 164197, "oom": 0, "psi_some10": "avg10=0.06", "psi_full10": "avg10=0.00"}

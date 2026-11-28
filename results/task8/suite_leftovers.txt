@@ -1,2 +1,0 @@
-# Redacted for publication (2026-11-28): names of local development tools and review roles were replaced by neutral descriptions and lines about local development-tool files were omitted; scientific content, data and decisions are unchanged. The byte-exact original (SHA-256 bb1ec727c0ec05ab1b3c43d7e64c3d55b6a09907df346d49f0e16374f127308a) is kept in a private archive.
-[line concerning a local development-tool file omitted for publication]

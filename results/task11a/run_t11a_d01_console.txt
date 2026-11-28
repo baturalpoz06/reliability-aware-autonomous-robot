@@ -1,0 +1,1 @@
+run t11a_d01: error=None stop={'sup_faulted': 'sigint', 'sup_live': 'sigint', 'demo': 'sigint', 'sim': 'sigterm'} records={'/diagnostics': 1287, '/rar_fault/diagnostics': 1287, '/rar_supervisor/diagnostics': 1227, '/rar_fault/supervisor': 1226}

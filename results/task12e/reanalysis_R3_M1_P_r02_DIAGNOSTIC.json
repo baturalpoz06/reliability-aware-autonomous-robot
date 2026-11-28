@@ -1,0 +1,146 @@
+{
+ "note": "DIAGNOSTIC ONLY. Frozen benchmark_core.analyze on the sealed evidence with the pre-/clock reception rows (sim stamp None) removed from series.rx; not part of the registered primary dataset. Sealed run directory unchanged.",
+ "analysis": {
+  "run_id": "R3_M1_P_r02",
+  "scenario": "R3",
+  "category": "real",
+  "arm": "proposed",
+  "mission": "M1",
+  "valid": true,
+  "failures": [],
+  "graph_ok": true,
+  "status": 4,
+  "success": true,
+  "completion_time_s": 50.463,
+  "path_length_m": 3.3512095145659777,
+  "clearance": {
+   "evaluable": true,
+   "min_pillar_clearance_m": 0.23122208570472122,
+   "min_map_clearance_m": 0.17815051463692166,
+   "min_clearance_m": 0.17815051463692166,
+   "contact": false,
+   "near_contact": false
+  },
+  "onset_sim": 14.886,
+  "pre_fault_failure": false,
+  "observation_end_sim": 55.017,
+  "fault_windows_actual": [
+   [
+    15.022199170253812,
+    16.0220865076914,
+    "drop"
+   ],
+   [
+    20.02355897860601,
+    21.020918531293955,
+    "drop"
+   ],
+   [
+    25.02433544841536,
+    26.023199714939803,
+    "drop"
+   ]
+  ],
+  "fault_windows_source": "relay_edges",
+  "schedule_deviation": {
+   "windows": [
+    {
+     "window": 0,
+     "applied": true,
+     "start_offset_s": 0.13619917025381234,
+     "planned_s": 1.0,
+     "actual_s": 0.9998873374375901,
+     "duration_deviation_s": -0.00011266256240993755
+    },
+    {
+     "window": 1,
+     "applied": true,
+     "start_offset_s": 0.13755897860601252,
+     "planned_s": 1.0,
+     "actual_s": 0.9973595526879429,
+     "duration_deviation_s": -0.002640447312057148
+    },
+    {
+     "window": 2,
+     "applied": true,
+     "start_offset_s": 0.13833544841536138,
+     "planned_s": 1.0,
+     "actual_s": 0.9988642665244427,
+     "duration_deviation_s": -0.0011357334755572879
+    }
+   ],
+   "extra_actual_windows": 0
+  },
+  "fault_ended_before_schedule": false,
+  "fault": {
+   "evaluable": true,
+   "exposure_horizon_s": 3.0,
+   "fault_exposed_travel_m": 0.06867027447152624,
+   "exposure_complete": true,
+   "rest_onset": 15.573,
+   "stopping_time_s": 0.5508008297461888,
+   "stopping_distance_m": 0.0679826130205736,
+   "stopped_before_clear": true,
+   "motion_recovery_s": 3.4209134923085998,
+   "recovery_censored": false
+  },
+  "masking": [
+   {
+    "stream": "scan",
+    "in_window": 0,
+    "ok": true
+   }
+  ],
+  "fault_confirmed": true,
+  "masking_ok": true,
+  "detection_latency_wall_s": 0.47183070599930943,
+  "detected_state": "STOP_REQUIRED",
+  "stops": {
+   "arm": "proposed",
+   "time_base": "wall_monotonic",
+   "evaluable": true,
+   "reason": "",
+   "healthy_s": 34.481735,
+   "healthy_observed_s": 34.481735,
+   "windows": [
+    [
+     22506.5981,
+     22512.59805,
+     "lidar",
+     "stop"
+    ],
+    [
+     22511.60086,
+     22517.5965,
+     "lidar",
+     "stop"
+    ],
+    [
+     22516.60059,
+     22522.59942,
+     "lidar",
+     "stop"
+    ]
+   ],
+   "intended_stop_count": 5,
+   "intended_stop_duration_s": 8.350436,
+   "over_response_count": 0,
+   "over_response_duration_s": 0,
+   "false_stop_count": 0,
+   "false_stop_duration_s": 0,
+   "cm_stop_count": 0,
+   "cm_stop_duration_s": 0,
+   "unattributed_halt_count": 0,
+   "unattributed_halt_duration_s": 0,
+   "startup_wait_count": 1,
+   "startup_wait_duration_s": 0.0,
+   "intended_overrun_s": 0.0,
+   "false_stops_per_min": 0.0,
+   "healthy_halts_per_min": 0.0,
+   "false_stop_structural_zero": false
+  },
+  "watchdog_timeouts": 3,
+  "cm_interventions": 3,
+  "rtf": 0.9999722193012971
+ }
+}

@@ -1,0 +1,9 @@
+{"name": "streams_ready", "wall": 19528.833529812, "sim": 0.20400000000000001}
+{"name": "nav2_active", "wall": 19532.868849682, "sim": 4.239}
+{"name": "decision_normal", "wall": 19532.868995972, "sim": 4.239}
+{"name": "graph_ok", "wall": 19533.871455159, "sim": 5.241}
+{"name": "goal_accepted", "wall": 19533.900756494, "sim": 5.241}
+{"name": "fault_onset", "wall": 19545.764356691, "sim": 17.136, "progress_m": 0.8009193462650513}
+{"name": "gate", "wall": 19545.765066035, "sim": 17.136, "group": "lidar", "mode": "drop"}
+{"name": "goal_result", "wall": 19547.303097195, "sim": 18.675, "status": 6}
+{"name": "gates_cleared", "wall": 19562.778553113, "sim": 34.137}

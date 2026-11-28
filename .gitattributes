@@ -5,3 +5,7 @@
 *.pdf binary
 *.bag binary
 *.db3 binary
+*.mp4 binary
+*.gif binary
+# Evidence tables are kept byte-exact (some were written with CRLF by the csv module)
+*.csv -text

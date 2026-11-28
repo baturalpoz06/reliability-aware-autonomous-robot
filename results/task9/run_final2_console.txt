@@ -1,0 +1,13 @@
+=== 12:39:27 M0 x10 (t9f2_m0, domain 213)
+t9f2_m0 exit=0
+=== 12:40:42 M1 x10 (t9f2_m1, domain 214)
+t9f2_m1 exit=0
+=== 12:41:52 M2 x10 (t9f2_m2, domain 215)
+t9f2_m2 exit=0
+=== 12:44:23 t9f2_m5_turn (domain 216)
+t9f2_m5_turn exit=0
+=== 12:45:15 t9f2_m5_heldout83 (domain 217)
+t9f2_m5_heldout83 exit=0
+=== 12:46:30 t9f2_m5_rotate (domain 218)
+t9f2_m5_rotate exit=0
+=== 12:47:10 done

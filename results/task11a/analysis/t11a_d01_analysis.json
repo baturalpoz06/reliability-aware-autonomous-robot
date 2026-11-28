@@ -1,0 +1,216 @@
+{
+ "run_id": "t11a_d01",
+ "error": null,
+ "A1_wall": 748.96815,
+ "first_clock_change_after_resume_wall": 752.42916,
+ "pause_s": 3.4610099999999875,
+ "D1_live": {
+  "stop_after_A1_s": 0.5577599999999165,
+  "stop_reasons": "DIAGNOSTICS_STALE",
+  "stop_held_until_resume": true,
+  "normal_after_resume_s": 2.6963200000000143,
+  "pause_pass": true,
+  "first_normal_wall": 699.12563,
+  "non_normal_before_pause": [],
+  "states_seen": [
+   "NORMAL",
+   "RECOVERY_PENDING",
+   "STOP_REQUIRED"
+  ],
+  "pass": true
+ },
+ "D2_faulted": {
+  "first_normal_wall": 699.14157,
+  "windows": [
+   {
+    "window": "lidar_drop",
+    "sim": [
+     25.0,
+     27.0
+    ],
+    "wall": [
+     721.06526,
+     723.06302
+    ],
+    "latency_s": 0.47648000000003776,
+    "reasons": "LIDAR_STALE",
+    "normal_after_end_s": 2.2787799999999834,
+    "recovery_pending_seen": true,
+    "normal_inside_window_D3": [],
+    "normal_just_before_window": true,
+    "pass": true
+   },
+   {
+    "window": "imu_bias",
+    "sim": [
+     33.0,
+     37.0
+    ],
+    "wall": [
+     729.12522,
+     733.19044
+    ],
+    "latency_s": 0.5669199999999819,
+    "reasons": "YAW_RATE_INCONSISTENT",
+    "normal_after_end_s": 2.6511500000000296,
+    "recovery_pending_seen": true,
+    "normal_inside_window_D3": [],
+    "normal_just_before_window": true,
+    "pass": true
+   },
+   {
+    "window": "odom_corrupt",
+    "sim": [
+     43.0,
+     44.0
+    ],
+    "wall": [
+     739.19039,
+     740.18933
+    ],
+    "latency_s": 0.10149999999998727,
+    "reasons": "ODOM_INVALID",
+    "normal_after_end_s": 2.702609999999936,
+    "recovery_pending_seen": true,
+    "normal_inside_window_D3": [],
+    "normal_just_before_window": true,
+    "pass": true
+   }
+  ],
+  "pause": {
+   "stop_after_A1_s": 0.57353999999998,
+   "stop_reasons": "DIAGNOSTICS_STALE",
+   "stop_held_until_resume": true,
+   "normal_after_resume_s": 2.6623499999999467,
+   "pause_pass": true
+  },
+  "pass": true
+ },
+ "D3_pass": true,
+ "D4": {
+  "supervisor_publishers": {
+   "rar_safety_supervisor": [
+    "/parameter_events",
+    "/rar_supervisor/diagnostics",
+    "/rosout"
+   ],
+   "rar_safety_supervisor_faulted": [
+    "/parameter_events",
+    "/rar_fault/supervisor",
+    "/rosout"
+   ]
+  },
+  "cmd_vel_publishers_before": [],
+  "cmd_vel_publishers_with": [],
+  "pass": true
+ },
+ "transitions_live": [
+  [
+   699.126,
+   "NORMAL",
+   "OK"
+  ],
+  [
+   749.526,
+   "STOP_REQUIRED",
+   "DIAGNOSTICS_STALE"
+  ],
+  [
+   752.875,
+   "RECOVERY_PENDING",
+   "RECOVERY_IN_PROGRESS,CONSISTENCY_UNAVAILABLE"
+  ],
+  [
+   755.125,
+   "NORMAL",
+   "OK"
+  ]
+ ],
+ "transitions_faulted": [
+  [
+   699.142,
+   "NORMAL",
+   "OK"
+  ],
+  [
+   721.542,
+   "STOP_REQUIRED",
+   "LIDAR_STALE"
+  ],
+  [
+   723.142,
+   "RECOVERY_PENDING",
+   "RECOVERY_IN_PROGRESS,LIDAR_UNKNOWN_TRANSIENT"
+  ],
+  [
+   725.342,
+   "NORMAL",
+   "OK"
+  ],
+  [
+   729.692,
+   "DEGRADED",
+   "YAW_RATE_INCONSISTENT"
+  ],
+  [
+   733.792,
+   "RECOVERY_PENDING",
+   "RECOVERY_IN_PROGRESS"
+  ],
+  [
+   735.842,
+   "NORMAL",
+   "OK"
+  ],
+  [
+   739.292,
+   "STOP_REQUIRED",
+   "ODOM_INVALID"
+  ],
+  [
+   740.292,
+   "RECOVERY_PENDING",
+   "RECOVERY_IN_PROGRESS,ODOM_UNKNOWN_TRANSIENT"
+  ],
+  [
+   742.892,
+   "NORMAL",
+   "OK"
+  ],
+  [
+   749.542,
+   "STOP_REQUIRED",
+   "DIAGNOSTICS_STALE"
+  ],
+  [
+   752.842,
+   "RECOVERY_PENDING",
+   "RECOVERY_IN_PROGRESS,CONSISTENCY_UNAVAILABLE"
+  ],
+  [
+   755.092,
+   "NORMAL",
+   "OK"
+  ]
+ ],
+ "shutdown": {
+  "stop": {
+   "sup_faulted": "sigint",
+   "sup_live": "sigint",
+   "demo": "sigint",
+   "sim": "sigterm"
+  },
+  "sim_gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 2.02
+  },
+  "sim_escalations": [
+   "[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'",
+   "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM', escalating to 'SIGKILL'"
+  ],
+  "leftover_gz_servers": [],
+  "new_world_files": []
+ }
+}

@@ -329,6 +329,7 @@ def run_one(kind, yaw, domain_id, out_dir, raw_dir, run_id, helper, variant='fix
     result.update({
         'error': error, 'stop_result': stop_result,
         'shutdown': {'stop_result': stop_result, 'group_alive': sim.group_alive(), 'leftover_processes': len(left),
+                     'gz_stop': sim.gz_stop, 'launch_escalations': sim.escalations,
                      'stray_world_files': sorted(set(glob.glob(os.path.join(tempfile.gettempdir(), 'rar_world_*.sdf')))
                                                   - worlds_before)},
         'log_errors': {'count': len(errs), 'first': errs[:5]}, 'launch_log': log, 'baseline_dump': dump})

@@ -1,0 +1,492 @@
+{
+ "note": "DERIVED. healthy_halts_outside_windows counts cm_stop + unattributed_halt + false_stop episodes whose start lies outside every expected-response window; registered healthy_halts_per_min is unchanged in summary.json.",
+ "by_arm": {
+  "B_all": {
+   "runs": 72,
+   "healthy_min": 33.12359804573312,
+   "halts_outside_windows": {
+    "events": 1,
+    "exposure": 33.12359804573312,
+    "rate": 0.03018995697929069,
+    "ci95": [
+     0.0007643435338556537,
+     0.16820767427639463
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 1,
+    "n": 72,
+    "ci95": [
+     0.0003515744052335976,
+     0.07497131085391912
+    ]
+   },
+   "cm_stops_inside_windows": 53
+  },
+  "B_R0": {
+   "runs": 20,
+   "healthy_min": 12.600674596466584,
+   "halts_outside_windows": {
+    "events": 1,
+    "exposure": 12.600674596466584,
+    "rate": 0.079360830433667,
+    "ci95": [
+     0.0020092422663933697,
+     0.44217024638516333
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 1,
+    "n": 20,
+    "ci95": [
+     0.0012650894979498038,
+     0.24873276277202777
+    ]
+   },
+   "cm_stops_inside_windows": 0
+  },
+  "B_faulted": {
+   "runs": 52,
+   "healthy_min": 20.522923449266536,
+   "halts_outside_windows": {
+    "events": 0,
+    "exposure": 20.522923449266536,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.17974434603495884
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 0,
+    "n": 52,
+    "ci95": [
+     0.0,
+     0.06848220870331956
+    ]
+   },
+   "cm_stops_inside_windows": 53
+  },
+  "P_all": {
+   "runs": 77,
+   "healthy_min": 38.57999900666684,
+   "halts_outside_windows": {
+    "events": 0,
+    "exposure": 38.57999900666684,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.09561636985725366
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 0,
+    "n": 77,
+    "ci95": [
+     0.0,
+     0.046778068160404106
+    ]
+   },
+   "cm_stops_inside_windows": 0
+  },
+  "P_R0": {
+   "runs": 20,
+   "healthy_min": 13.43787791648336,
+   "halts_outside_windows": {
+    "events": 0,
+    "exposure": 13.43787791648336,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.27451354127789995
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 0,
+    "n": 20,
+    "ci95": [
+     0.0,
+     0.1684334709830853
+    ]
+   },
+   "cm_stops_inside_windows": 0
+  },
+  "P_faulted": {
+   "runs": 57,
+   "healthy_min": 25.142121090183473,
+   "halts_outside_windows": {
+    "events": 0,
+    "exposure": 25.142121090183473,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.14672109170432032
+    ]
+   },
+   "runs_with_halt_outside": {
+    "k": 0,
+    "n": 57,
+    "ci95": [
+     0.0,
+     0.06266748091448493
+    ]
+   },
+   "cm_stops_inside_windows": 0
+  }
+ },
+ "by_cell": {
+  "R0_B": {
+   "intended_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 1
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": [
+    {
+     "run_id": "R0_M1_B_r03",
+     "cls": "cm_stop",
+     "cause": "collision_monitor",
+     "dur": 0.2020906139998715,
+     "rel_onset_wall": null
+    }
+   ]
+  },
+  "R0_P": {
+   "intended_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R1_B": {
+   "intended_stop": {
+    "inside": 2,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 8,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R1_P": {
+   "intended_stop": {
+    "inside": 8,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R2_B": {
+   "intended_stop": {
+    "inside": 5,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 6,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R2_P": {
+   "intended_stop": {
+    "inside": 8,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R3_B": {
+   "intended_stop": {
+    "inside": 11,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 33,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R3_P": {
+   "intended_stop": {
+    "inside": 73,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R4_B": {
+   "intended_stop": {
+    "inside": 4,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 6,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R4_P": {
+   "intended_stop": {
+    "inside": 6,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R5_B": {
+   "intended_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R5_P": {
+   "intended_stop": {
+    "inside": 26,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R6_B": {
+   "intended_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "R6_P": {
+   "intended_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 2,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  },
+  "K1_P": {
+   "intended_stop": {
+    "inside": 31,
+    "outside": 0
+   },
+   "cm_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "unattributed_halt": {
+    "inside": 0,
+    "outside": 0
+   },
+   "false_stop": {
+    "inside": 0,
+    "outside": 0
+   },
+   "over_response": {
+    "inside": 0,
+    "outside": 0
+   },
+   "outside_detail": []
+  }
+ }
+}

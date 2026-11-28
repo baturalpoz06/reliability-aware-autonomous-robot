@@ -1,0 +1,227 @@
+{
+ "source_run": "t10b_i01",
+ "eval_dt": 0.05,
+ "config": {
+  "tolerance_rad_s": 0.05,
+  "clear_tolerance_rad_s": 0.03,
+  "persist_on_s": 0.5,
+  "persist_off_s": 0.5,
+  "lag_s": 0.0,
+  "min_imu_samples": 2,
+  "max_interval_s": 0.2,
+  "max_residual_age_s": 0.5,
+  "imu_buffer_s": 2.0,
+  "imu_frozen_count": 40
+ },
+ "scenarios": [
+  {
+   "id": "S0",
+   "fault": "clean",
+   "window": null,
+   "suspect_episodes": [],
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S1",
+   "fault": "IMU bias +0.02 (below tolerance)",
+   "window": [
+    13.0,
+    17.0
+   ],
+   "suspect_episodes": [],
+   "detected": false,
+   "latency_s": null,
+   "reasons": null,
+   "recovery_s": 0.0,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S2",
+   "fault": "IMU bias +0.06",
+   "window": [
+    13.0,
+    17.0
+   ],
+   "suspect_episodes": [
+    [
+     13.5,
+     17.5,
+     [
+      "RESIDUAL_EXCEEDS_TOLERANCE"
+     ]
+    ]
+   ],
+   "detected": true,
+   "latency_s": 0.5,
+   "reasons": [
+    "RESIDUAL_EXCEEDS_TOLERANCE"
+   ],
+   "recovery_s": 0.5,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S3",
+   "fault": "IMU bias +0.10 at rest",
+   "window": [
+    6.0,
+    9.0
+   ],
+   "suspect_episodes": [
+    [
+     6.55,
+     9.55,
+     [
+      "RESIDUAL_EXCEEDS_TOLERANCE"
+     ]
+    ]
+   ],
+   "detected": true,
+   "latency_s": 0.55,
+   "reasons": [
+    "RESIDUAL_EXCEEDS_TOLERANCE"
+   ],
+   "recovery_s": 0.55,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S4",
+   "fault": "odometry offset -0.10",
+   "window": [
+    21.0,
+    24.0
+   ],
+   "suspect_episodes": [
+    [
+     21.5,
+     24.5,
+     [
+      "RESIDUAL_EXCEEDS_TOLERANCE"
+     ]
+    ]
+   ],
+   "detected": true,
+   "latency_s": 0.5,
+   "reasons": [
+    "RESIDUAL_EXCEEDS_TOLERANCE"
+   ],
+   "recovery_s": 0.5,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S5",
+   "fault": "IMU stuck while turning",
+   "window": [
+    14.0,
+    16.0
+   ],
+   "suspect_episodes": [
+    [
+     14.2,
+     16.55,
+     [
+      "IMU_VALUE_FROZEN"
+     ]
+    ]
+   ],
+   "detected": true,
+   "latency_s": 0.2,
+   "reasons": [
+    "IMU_VALUE_FROZEN"
+   ],
+   "recovery_s": 0.55,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S6",
+   "fault": "IMU stuck at rest",
+   "window": [
+    6.0,
+    8.0
+   ],
+   "suspect_episodes": [
+    [
+     6.2,
+     8.05,
+     [
+      "IMU_VALUE_FROZEN"
+     ]
+    ]
+   ],
+   "detected": true,
+   "latency_s": 0.2,
+   "reasons": [
+    "IMU_VALUE_FROZEN"
+   ],
+   "recovery_s": 0.05,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S6b",
+   "fault": "IMU stuck at rest, frozen check disabled",
+   "window": [
+    6.0,
+    8.0
+   ],
+   "suspect_episodes": [],
+   "detected": false,
+   "latency_s": null,
+   "reasons": null,
+   "recovery_s": 0.0,
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S7",
+   "fault": "single spikes (IMU +5 at 15.0, odom +1 at 22.0)",
+   "window": null,
+   "suspect_episodes": [],
+   "false_positive_episodes": 0
+  },
+  {
+   "id": "S8",
+   "fault": "20 seeded single-sample IMU spikes of +-2 rad/s",
+   "window": null,
+   "suspect_episodes": [],
+   "false_positive_episodes": 0
+  }
+ ],
+ "residual_stats_clean": {
+  "rest (|odom wz| < 0.01)": {
+   "n": 654,
+   "mean": 9e-06,
+   "p50_abs": 5.5e-05,
+   "p99_abs": 0.000217,
+   "max_abs": 0.001979,
+   "over_tolerance": 0
+  },
+  "turning (|odom wz| >= 0.01)": {
+   "n": 284,
+   "mean": -0.000129,
+   "p50_abs": 5.4e-05,
+   "p99_abs": 0.008836,
+   "max_abs": 0.009125,
+   "over_tolerance": 0
+  }
+ },
+ "s8_spike_times": [
+  11.715,
+  13.71,
+  13.857,
+  15.807,
+  17.562,
+  17.625,
+  17.775,
+  22.425,
+  26.226,
+  30.687,
+  30.9,
+  30.921,
+  30.945,
+  31.467,
+  31.881,
+  33.195,
+  33.36,
+  36.732,
+  37.596,
+  38.727
+ ]
+}

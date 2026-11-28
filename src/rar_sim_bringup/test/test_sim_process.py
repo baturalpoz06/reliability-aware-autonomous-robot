@@ -62,6 +62,52 @@ def test_stop_escalates_when_sigint_is_ignored(tmp_path):
     assert not s.group_alive()
 
 
+def test_zombie_leader_with_live_threads_is_still_running():
+    """Task 9: a thread-group leader in state Z whose other threads still run has not exited (the gz server is in that
+    state at the end of every service stop); a zombie without other threads has exited and only awaits reaping."""
+    from rar_sim_bringup.sim_process import _running
+    exiting = subprocess.Popen([sys.executable, '-c', 'import ctypes, threading, time; '
+                                'threading.Thread(target=time.sleep, args=(1.5,)).start(); '
+                                'ctypes.CDLL(None).pthread_exit(None)'])
+    unreaped = subprocess.Popen(['true'])
+    try:
+        time.sleep(0.5)
+        with open('/proc/%d/stat' % exiting.pid) as f:
+            assert f.read().rsplit(')', 1)[1].split()[0] == 'Z'
+        assert _running(exiting.pid)
+        assert not _running(unreaped.pid)        # zombie, not yet reaped by us, no other threads
+        exiting.wait(timeout=5)
+        assert not _running(exiting.pid)
+    finally:
+        for p in (exiting, unreaped):
+            p.kill()
+            p.wait()
+
+
+def test_stop_reports_escalation_by_launch(tmp_path):
+    """Task 9: if ros2 launch escalated a child during the stop, the group may still end inside the SIGINT window;
+    that is reported as 'escalated', never as 'sigint'."""
+    script = textwrap.dedent('''
+        import signal, sys, time
+        def on_int(*_):
+            print("[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', "
+                  "escalating to 'SIGTERM'", flush=True)
+            sys.exit(0)
+        signal.signal(signal.SIGINT, on_int)
+        print("[ERROR] [old-1]: process[old-1] failed to terminate, escalating to 'SIGTERM' (before the stop)",
+              flush=True)
+        time.sleep(60)
+    ''')
+    s = SimSession([sys.executable, '-c', script], dict(os.environ), str(tmp_path / 'd.log'))
+    s.start()
+    time.sleep(0.5)
+    assert s.stop() == 'escalated'
+    assert len(s.escalations) == 1 and 'gz-1' in s.escalations[0]   # lines before the stop are not counted
+    quiet = SimSession(['sleep', '60'], dict(os.environ), str(tmp_path / 'e.log'))
+    quiet.start()
+    assert quiet.stop() == 'sigint' and quiet.escalations == []
+
+
 def test_leftover_detector_ignores_mentions_and_finds_real_servers(tmp_path):
     from rar_sim_bringup.sim_process import leftover_sim_processes
     assert leftover_sim_processes() == []

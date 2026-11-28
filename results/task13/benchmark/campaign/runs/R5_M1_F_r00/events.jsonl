@@ -1,0 +1,12 @@
+{"name": "streams_ready", "wall": 15268.736317741, "sim": 0.069}
+{"name": "nav2_active", "wall": 15272.785223488, "sim": 4.083}
+{"name": "decision_normal", "wall": 15272.785466825, "sim": 4.083}
+{"name": "mission_manager_idle", "wall": 15272.785514627, "sim": 4.083}
+{"name": "graph_ok", "wall": 15273.762545863, "sim": 5.085}
+{"name": "mission_started", "wall": 15274.281769026, "sim": 5.598, "state": "ACTIVE"}
+{"name": "goal_accepted", "wall": 15274.281869121, "sim": 5.598}
+{"name": "fault_onset", "wall": 15285.533797538, "sim": 16.416, "progress_m": 0.8024312612693372}
+{"name": "gate", "wall": 15285.534194125, "sim": 16.416, "group": "odom", "mode": "drop_topic"}
+{"name": "gate", "wall": 15288.646969452, "sim": 19.422, "group": "odom", "mode": null}
+{"name": "goal_result", "wall": 15320.739140684, "sim": 51.354, "status": 4, "mission_state": "SUCCEEDED", "reason": "goal 1 succeeded", "attempts": 1}
+{"name": "gates_cleared", "wall": 15320.739473077, "sim": 51.354}

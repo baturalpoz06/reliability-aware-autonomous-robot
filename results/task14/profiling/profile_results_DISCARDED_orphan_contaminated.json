@@ -1,0 +1,78 @@
+{
+ "warm_s": 6.0,
+ "measure_s": 15.0,
+ "rows": [
+  {
+   "rep": 0,
+   "clock_hz": 333,
+   "mode": "subscription",
+   "cpu_cores": 0.33266296501492276
+  },
+  {
+   "rep": 0,
+   "clock_hz": 333,
+   "mode": "sampled",
+   "cpu_cores": 0.06799826505599615
+  },
+  {
+   "rep": 0,
+   "clock_hz": 1000,
+   "mode": "subscription",
+   "cpu_cores": 0.4586409023610659
+  },
+  {
+   "rep": 0,
+   "clock_hz": 1000,
+   "mode": "sampled",
+   "cpu_cores": 0.06866489903075688
+  },
+  {
+   "rep": 1,
+   "clock_hz": 333,
+   "mode": "subscription",
+   "cpu_cores": 0.36199540591636986
+  },
+  {
+   "rep": 1,
+   "clock_hz": 333,
+   "mode": "sampled",
+   "cpu_cores": 0.07066534799944849
+  },
+  {
+   "rep": 1,
+   "clock_hz": 1000,
+   "mode": "subscription",
+   "cpu_cores": 0.5353249424004778
+  },
+  {
+   "rep": 1,
+   "clock_hz": 1000,
+   "mode": "sampled",
+   "cpu_cores": 0.07999568789110675
+  },
+  {
+   "rep": 2,
+   "clock_hz": 333,
+   "mode": "subscription",
+   "cpu_cores": 0.36999427438788207
+  },
+  {
+   "rep": 2,
+   "clock_hz": 333,
+   "mode": "sampled",
+   "cpu_cores": 0.08799872136683629
+  },
+  {
+   "rep": 2,
+   "clock_hz": 1000,
+   "mode": "subscription",
+   "cpu_cores": 0.641322504987627
+  },
+  {
+   "rep": 2,
+   "clock_hz": 1000,
+   "mode": "sampled",
+   "cpu_cores": 0.08866457272273831
+  }
+ ]
+}

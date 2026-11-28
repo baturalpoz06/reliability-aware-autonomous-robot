@@ -1,0 +1,33 @@
+{
+ "purpose": "source identity at Task 13 live validation start",
+ "time": "2026-11-27 13:56:28",
+ "source": {
+  "git_head": "0dcb6f07c95530745688752ef39df1b550129fce",
+  "dirty": true,
+  "src_fingerprint": "a0cf935b48697bdb85747db6ce3a7f89feef117ba0ad5fb94cce847b63ddad9a",
+  "src_files": 102,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "files": {
+  "src/rar_sim_bringup/rar_sim_bringup/mission_manager.py": "954cecc0e1e357376842a83f328463c7f61924f5f0fac88e014376cf2c6118cd",
+  "src/rar_sim_bringup/rar_sim_bringup/mission_manager_node.py": "120904d331d3b948b2ccada419b436b377fe45d08ccb318bd5f6006c449aa1ed",
+  "src/rar_sim_bringup/rar_sim_bringup/safety_supervisor.py": "f66c4cc2403fa09eae4bed127980a2270c5a465b7b9a0cba5a805c72d453426b",
+  "src/rar_sim_bringup/rar_sim_bringup/safety_supervisor_node.py": "c948a8f59a7cb3094f6b7eaf852c32ee01901e8772de6e0ba2d8d8c6966021c0",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_core.py": "e94dc277c8eb6f189e4658dbc143cae260c513eb0710f89c955679a4b03de91a",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_harness.py": "e57d35c1ca6489ddfd3a48bf08bde6e1d9961bd4a5344c5cc1a2ab5079ef6526",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_campaign.py": "84bc5ecea46718a179499f72250f121ae639c175765fbcfa2a34a5f197723783",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_scoring.py": "deee64e24d57badd59b90e1552534a4b70cd2befee48dee4e35e9ca67b8d99a5",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_relay.py": "43cdd3906340fbca22d7e1cbdcd59202da6bb24378382ad158dcb840dc206e9f",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_faults.py": "edcd8a181785d1a7843d4fcf60228ff0ee86918ae0635b468fbd1c207b7c8dfe",
+  "src/rar_sim_bringup/rar_sim_bringup/velocity_limiter.py": "c6af894247fa8f9527641642a9cb9d2fc5c4df6c2aa8b4f62483ec8697c6d481",
+  "src/rar_sim_bringup/rar_sim_bringup/velocity_limiter_node.py": "d483783799c79850e0523b0c5707854508bc140d7bc40c65bbc486bb8cd8dbda",
+  "src/rar_sim_bringup/rar_sim_bringup/sensor_health.py": "6c55291f0b71bf6ce530d5ac8ff716182f7d677694a86d2866cd1e2702c18632",
+  "src/rar_sim_bringup/rar_sim_bringup/sensor_health_monitor.py": "d0833d5063a88c12ba54f470c73f44d41498693a592b371f2054e3dfb1c85095",
+  "src/rar_sim_bringup/launch/nav2_benchmark.launch.py": "51bc896a8f3e04a4b9cd0ab67e1eb15ff715cd45dffa83a77d807dc4c204856c",
+  "src/rar_sim_bringup/launch/nav2_enforced.launch.py": "3958e5a76c573c5ce0919e7d9a261ee121cdd7884e170ab3965360fbe3ef3eb5",
+  "src/rar_sim_bringup/params/nav2_params.yaml": "2c7e0551c565f8b30dff9ee02a719fbcf9ddfde9282d9f5fd87ff48bfb54716e",
+  "src/rar_sim_bringup/behavior_trees/navigate_to_pose_w_replanning_and_recovery_timeout.xml": "0afe06eb375f87042c59de55130eca944261d6ea4dee94015938ebb01d587500",
+  "src/rar_sim_bringup/setup.py": "c746faef1052a75f076f7cd270e8c06e0f3baf7098f50031db217e6301ca3f70"
+ },
+ "plan_sha256": "504b9f1e9c02506639e09504c2802f876430f1c98e58062e27a106018a6be6bd"
+}

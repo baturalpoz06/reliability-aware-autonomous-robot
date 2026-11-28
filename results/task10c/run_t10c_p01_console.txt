@@ -1,0 +1,1 @@
+run t10c_p01: error=None monitor_stop=sigint sim_stop=sigint diag=542 clock=9387

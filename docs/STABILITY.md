@@ -1,5 +1,10 @@
 # Nav2 lifecycle and simulation stability (Task 6.2)
 
+> **Task 9 update** (`docs/SHUTDOWN_TASK9.md`): the gz service-stop hang of §3 (mode 2) is reproduced (4/103, and
+> 5/100 without the watchdog plugin), characterised before any signal and classified as upstream gz-sim; it is not
+> fixed. The harness's gz exit detection and its `stop_result` reporting were corrected. This file is otherwise the
+> unchanged Task 6.2 record.
+
 Simulation infrastructure only. Labels: **evidence** (captured logs, counters, gdb backtraces under `results/task6_2/`)
 and **hypothesis** (consistent with the evidence, not proven).
 

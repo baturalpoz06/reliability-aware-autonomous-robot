@@ -1,0 +1,22 @@
+{
+ "note": "post hoc, not pre-registered",
+ "normal_after_bias_end_sim": 35.751,
+ "max_gt_speed_and_yaw_rate_bias_end_to_normal": [
+  0.0022441153806956617,
+  0.25000002347557854
+ ],
+ "first_gt_yaw_rate_above_0.28_after_bias_end_sim": 35.92,
+ "first_gt_yaw_rate_above_0.28_minus_normal_s": 0.16900000000000404,
+ "gt_yaw_rate_after_normal": {
+  "0.0": 0.2500000234524537,
+  "0.1": 0.25161523274446224,
+  "0.2": 0.3054988714123754,
+  "0.3": 0.41558852020030507,
+  "0.4": 0.4952047761648317,
+  "0.5": 0.49999999530527484
+ },
+ "imu_bias_start_sim": 29.2,
+ "consistency_suspect_sim": 29.739,
+ "consistency_detection_sim_s": 0.5390000000000015,
+ "suspect_record_to_degraded_decision_wall_s": 0.012070000000221626
+}

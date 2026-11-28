@@ -1,0 +1,231 @@
+[
+ {
+  "sensor": "lidar",
+  "fault": "drop",
+  "expected": "STALE",
+  "S": 0.5,
+  "P": 0.2,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.51,
+  "reasons": [
+   "TIMEOUT"
+  ],
+  "latency_from_window_start": 0.48,
+  "latency_from_last_good_message": 0.51,
+  "recovered_at": 5.4,
+  "recovery_latency": 0.37,
+  "transitions": [
+   [
+    1.2,
+    "HEALTHY"
+   ],
+   [
+    3.51,
+    "STALE"
+   ],
+   [
+    5.2,
+    "UNKNOWN"
+   ],
+   [
+    5.4,
+    "HEALTHY"
+   ]
+  ]
+ },
+ {
+  "sensor": "lidar",
+  "fault": "corrupt",
+  "expected": "INVALID",
+  "S": 0.5,
+  "P": 0.2,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.2,
+  "reasons": [
+   "SCAN_TOO_MANY_NAN",
+   "SCAN_NO_USABLE_RANGES"
+  ],
+  "latency_from_window_start": 0.17,
+  "latency_from_last_good_message": null,
+  "recovered_at": 5.4,
+  "recovery_latency": 0.37,
+  "transitions": [
+   [
+    1.2,
+    "HEALTHY"
+   ],
+   [
+    3.2,
+    "INVALID"
+   ],
+   [
+    5.2,
+    "UNKNOWN"
+   ],
+   [
+    5.4,
+    "HEALTHY"
+   ]
+  ]
+ },
+ {
+  "sensor": "imu",
+  "fault": "drop",
+  "expected": "STALE",
+  "S": 0.05,
+  "P": 0.005,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.08,
+  "reasons": [
+   "TIMEOUT"
+  ],
+  "latency_from_window_start": 0.05,
+  "latency_from_last_good_message": 0.055,
+  "recovered_at": 5.04,
+  "recovery_latency": 0.01,
+  "transitions": [
+   [
+    1.01,
+    "HEALTHY"
+   ],
+   [
+    3.08,
+    "STALE"
+   ],
+   [
+    5.03,
+    "UNKNOWN"
+   ],
+   [
+    5.04,
+    "HEALTHY"
+   ]
+  ]
+ },
+ {
+  "sensor": "imu",
+  "fault": "corrupt",
+  "expected": "INVALID",
+  "S": 0.05,
+  "P": 0.005,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.03,
+  "reasons": [
+   "IMU_ACCEL_NONFINITE"
+  ],
+  "latency_from_window_start": 0.0,
+  "latency_from_last_good_message": null,
+  "recovered_at": 5.04,
+  "recovery_latency": 0.01,
+  "transitions": [
+   [
+    1.01,
+    "HEALTHY"
+   ],
+   [
+    3.03,
+    "INVALID"
+   ],
+   [
+    5.03,
+    "UNKNOWN"
+   ],
+   [
+    5.04,
+    "HEALTHY"
+   ]
+  ]
+ },
+ {
+  "sensor": "odom",
+  "fault": "drop",
+  "expected": "STALE",
+  "S": 0.15,
+  "P": 0.036,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.17,
+  "reasons": [
+   "TIMEOUT"
+  ],
+  "latency_from_window_start": 0.14,
+  "latency_from_last_good_message": 0.1542,
+  "recovered_at": 5.07,
+  "recovery_latency": 0.04,
+  "transitions": [
+   [
+    1.04,
+    "HEALTHY"
+   ],
+   [
+    3.17,
+    "STALE"
+   ],
+   [
+    5.04,
+    "UNKNOWN"
+   ],
+   [
+    5.07,
+    "HEALTHY"
+   ]
+  ]
+ },
+ {
+  "sensor": "odom",
+  "fault": "corrupt",
+  "expected": "INVALID",
+  "S": 0.15,
+  "P": 0.036,
+  "E": 0.01,
+  "window": [
+   3.03,
+   5.03
+  ],
+  "detected_at": 3.06,
+  "reasons": [
+   "ODOM_POSITION_NONFINITE"
+  ],
+  "latency_from_window_start": 0.03,
+  "latency_from_last_good_message": null,
+  "recovered_at": 5.07,
+  "recovery_latency": 0.04,
+  "transitions": [
+   [
+    1.04,
+    "HEALTHY"
+   ],
+   [
+    3.06,
+    "INVALID"
+   ],
+   [
+    5.04,
+    "UNKNOWN"
+   ],
+   [
+    5.07,
+    "HEALTHY"
+   ]
+  ]
+ }
+]

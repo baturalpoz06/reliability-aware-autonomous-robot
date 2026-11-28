@@ -1,0 +1,100 @@
+{
+ "run_id": "t10c_p01",
+ "error": null,
+ "frozen_clock_s": 15.3,
+ "A1_wall": 15568.01873,
+ "A2_wall": 15568.03589,
+ "pause_sent_wall": 15567.62166,
+ "pause_reply_wall": 15568.02086,
+ "resume_sent_wall": 15571.6238,
+ "first_clock_advance_after_resume_wall": 15572.01855,
+ "clock_msgs_while_frozen": 2287,
+ "clock_values_while_frozen": [
+  15.3
+ ],
+ "E1": {
+  "first_stalled_wall": 15568.53957,
+  "latency_from_A1_s": 0.5208400000010442,
+  "latency_from_A2_s": 0.5036800000016228,
+  "level": 2,
+  "reasons": "CLOCK_STALLED",
+  "pass": true
+ },
+ "E2": {
+  "records_stall_to_resume": 70,
+  "no_healthy_no_consistent": true,
+  "all_clock_stalled_after_0.1s": true,
+  "first_full_stall_record_after_first_stalled_s": 0.0,
+  "pass": true
+ },
+ "E3": {
+  "arrays_during_pause": 72,
+  "distinct_stamps": [
+   15.3
+  ],
+  "pause_wall_s": 3.605069999999614,
+  "pass": true
+ },
+ "E4": {
+  "sim_clock_running_after_s": 0.019650000000183354,
+  "first_healthy": {
+   "lidar": {
+    "after_s": 0.36832999999933236,
+    "stamp_after_resume_s": 0.3689999999999998,
+    "valid_increase": 2,
+    "states_before_healthy": [
+     "AWAITING_FRESH_DATA_AFTER_CLOCK_STALL"
+    ]
+   },
+   "imu": {
+    "after_s": 0.019650000000183354,
+    "stamp_after_resume_s": 0.017999999999998906,
+    "valid_increase": 3,
+    "states_before_healthy": []
+   },
+   "odom": {
+    "after_s": 0.1185299999997369,
+    "stamp_after_resume_s": 0.1169999999999991,
+    "valid_increase": 3,
+    "states_before_healthy": [
+     "AWAITING_FRESH_DATA_AFTER_CLOCK_STALL"
+    ]
+   }
+  },
+  "consistent_after_wall_s": 0.6187499999996362,
+  "consistent_after_sim_s": 0.6179999999999986,
+  "pass": true
+ },
+ "E5": {
+  "stalled_records": 70,
+  "stalled_outside_window": [
+   15571.93676,
+   15571.98654
+  ],
+  "suspect_records": 0,
+  "stall_count_end": "2",
+  "pass": false
+ },
+ "frozen_evidence_window": {
+  "records": 10,
+  "last_healthy_after_A1_s": 0.4673000000002503,
+  "last_consistent_after_A1_s": 0.4673000000002503
+ },
+ "shutdown": {
+  "monitor_stop": "sigint",
+  "sim_stop": "sigint",
+  "sim_gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.67
+  },
+  "sim_escalations": [],
+  "leftover_gz_servers": [],
+  "new_world_files": []
+ },
+ "gz_replies": {
+  "pause_reply": "data: true",
+  "resume_reply": "data: true"
+ }
+}

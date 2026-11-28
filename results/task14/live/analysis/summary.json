@@ -1,0 +1,1344 @@
+{
+ "n_attempted": 20,
+ "n_valid": 20,
+ "runs": [
+  {
+   "run_id": "R0_M2_V_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 38.307,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 4.680500882137451,
+   "rss_med_mib": 1711.9,
+   "rtf": 0.9989864522781841,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.1783245898249231,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R3_M2_F_r00",
+   "class": "valid",
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2fixed",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 48.117,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.2329352220003784,
+    2.285660788998939,
+    2.281010596998385
+   ],
+   "recovery_holds_seen": [],
+   "progress_failures": [
+    15.02
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 3
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 4.867996647509488,
+   "rss_med_mib": 1717.2,
+   "rtf": 0.998203581400847,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.33967269500135444,
+   "exposure_m": 0.06686569993074616,
+   "stop_time_s": 0.5394362589688306,
+   "motion_recovery_s": 2.7411409869454495,
+   "contact": false,
+   "min_clearance_m": 0.1678121775466222,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R1_M1_V_r00",
+   "class": "valid",
+   "scenario": "R1",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 2 succeeded",
+   "attempts": 2,
+   "goal_statuses": [
+    "aborted",
+    "succeeded"
+   ],
+   "completion_s": 51.086999999999996,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    1.8707751530018868
+   ],
+   "recovery_holds_seen": [
+    "1.5800",
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "aborted",
+     "class": "safety",
+     "attribution": "immediate:supervisor_not_normal",
+     "error_code": 102,
+     "error_msg": "",
+     "safety_interruptions": 1
+    },
+    {
+     "id": 2,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [
+    [
+     1.05,
+     "controller_server",
+     "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 17.604000 but the latest data is at time 17.602000, when looking"
+    ],
+    [
+     1.05,
+     "controller_server",
+     "Unable to transform goal pose into costmap frame"
+    ],
+    [
+     1.08,
+     "bt_navigator",
+     "Goal failed"
+    ]
+   ],
+   "cpu_cores": 4.976839887570663,
+   "rss_med_mib": 1710.4,
+   "rtf": 0.9956577912911053,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.3874496110001928,
+   "exposure_m": 0.07620611685357613,
+   "stop_time_s": 0.5856622441628332,
+   "motion_recovery_s": 3.542366339670558,
+   "contact": false,
+   "min_clearance_m": 0.18181077731598033,
+   "false_stops": 0,
+   "host_overlap": [
+    "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+   ]
+  },
+  {
+   "run_id": "R8_M1_L_r00",
+   "class": "valid",
+   "scenario": "R8",
+   "mission": "M1",
+   "arm": "v2legacy",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 59.616,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.6331597860007605
+   ],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [
+    8.19,
+    18.28
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 1
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.6331776291994595,
+   "rss_med_mib": 1716.1,
+   "rtf": 0.998122581120507,
+   "clock_mode": "subscription",
+   "attribution": "window",
+   "detection_latency_wall_s": 0.18034477900073398,
+   "exposure_m": 0.0455387992681857,
+   "stop_time_s": 0.3832105098945604,
+   "motion_recovery_s": 4.5457792490811535,
+   "contact": false,
+   "min_clearance_m": 0.19038937399604092,
+   "false_stops": 0,
+   "host_overlap": [
+    "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+   ]
+  },
+  {
+   "run_id": "R0_M1_L_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "v2legacy",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 37.722,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.996034762628049,
+   "rss_med_mib": 1714.3,
+   "rtf": 0.984058571570881,
+   "clock_mode": "subscription",
+   "attribution": "window",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.1945734914972594,
+   "false_stops": 0,
+   "host_overlap": [
+    "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+   ]
+  },
+  {
+   "run_id": "R0_M1_P_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "proposed",
+   "mission_state": null,
+   "mission_reason": null,
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 40.965,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [],
+   "progress_failures": [],
+   "attempt_details": [],
+   "abort_log": [],
+   "cpu_cores": 4.819872508149063,
+   "rss_med_mib": 1620.7,
+   "rtf": 0.9977574059171678,
+   "clock_mode": null,
+   "attribution": null,
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.1902153287008962,
+   "false_stops": 0,
+   "host_overlap": [
+    "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+   ]
+  },
+  {
+   "run_id": "R5_M1_V_r00",
+   "class": "valid",
+   "scenario": "R5",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 49.005,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.2166754650024814
+   ],
+   "recovery_holds_seen": [
+    "1.5800",
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 1
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 6.117233589522543,
+   "rss_med_mib": 1711.8,
+   "rtf": 0.976369325203526,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.16798156699951505,
+   "exposure_m": 0.04747252412241711,
+   "stop_time_s": 0.41881028503105,
+   "motion_recovery_s": 3.1174714462900326,
+   "contact": false,
+   "min_clearance_m": 0.17366323248500012,
+   "false_stops": 0,
+   "host_overlap": [
+    "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+   ]
+  },
+  {
+   "run_id": "R3_M1_V_r00",
+   "class": "valid",
+   "scenario": "R3",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 51.135,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    1.424901750000572,
+    2.3355342079994443,
+    2.2658585039971513
+   ],
+   "recovery_holds_seen": [
+    "1.1800",
+    "2.0000"
+   ],
+   "progress_failures": [
+    13.26
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 3
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.319889331271515,
+   "rss_med_mib": 1724.1,
+   "rtf": 0.9954066935250068,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.3248632169998018,
+   "exposure_m": 0.07933109506709324,
+   "stop_time_s": 0.516815257252464,
+   "motion_recovery_s": 2.3051792033644602,
+   "contact": false,
+   "min_clearance_m": 0.18468095996387063,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R0_M3_V_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M3",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 69.888,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.2549447268602885,
+   "rss_med_mib": 1715.4,
+   "rtf": 0.99802257854023,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.18020621736730202,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R0_M3_G_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M3",
+   "arm": "retry",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 44.634,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.37717182015814,
+   "rss_med_mib": 1700.2,
+   "rtf": 0.9966101682133148,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.12231940705400324,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R4_M1_V_r00",
+   "class": "valid",
+   "scenario": "R4",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "FAILED",
+   "mission_reason": "PERMANENT_FAULT",
+   "attempts": 1,
+   "goal_statuses": [
+    "aborted"
+   ],
+   "completion_s": null,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    null
+   ],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "aborted",
+     "class": "safety",
+     "attribution": "immediate:supervisor_not_normal",
+     "error_code": 102,
+     "error_msg": "",
+     "safety_interruptions": 1
+    }
+   ],
+   "abort_log": [
+    [
+     1.18,
+     "controller_server",
+     "Exception in transformPose: Lookup would require extrapolation into the future.  Requested time 15.804000 but the latest data is at time 15.802000, when looking"
+    ],
+    [
+     1.18,
+     "controller_server",
+     "Unable to transform goal pose into costmap frame"
+    ],
+    [
+     1.22,
+     "bt_navigator",
+     "Goal failed"
+    ]
+   ],
+   "cpu_cores": 5.488693641896345,
+   "rss_med_mib": 1714.2,
+   "rtf": 0.9969915664323389,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.37567622999995365,
+   "exposure_m": 0.06639716107572896,
+   "stop_time_s": 0.5393254315616858,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.2352332372012176,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R8_M1_V_r00",
+   "class": "valid",
+   "scenario": "R8",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 58.941,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.5994353310015867
+   ],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [
+    8.19,
+    18.37
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 1
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.205187678042063,
+   "rss_med_mib": 1741.3,
+   "rtf": 0.9960526984864627,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.14447121500052162,
+   "exposure_m": 0.03788224814928458,
+   "stop_time_s": 0.3347179314354456,
+   "motion_recovery_s": 5.4590128832415346,
+   "contact": false,
+   "min_clearance_m": 0.17760418705828335,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R0_M2_P_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "proposed",
+   "mission_state": null,
+   "mission_reason": null,
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 37.143,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [],
+   "progress_failures": [],
+   "attempt_details": [],
+   "abort_log": [],
+   "cpu_cores": 4.875324270779561,
+   "rss_med_mib": 1622.2,
+   "rtf": 0.9963289262986794,
+   "clock_mode": null,
+   "attribution": null,
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.1764052898150849,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R8_M2_V_r00",
+   "class": "valid",
+   "scenario": "R8",
+   "mission": "M2",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 57.087,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.6407778870016045
+   ],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [
+    8.37,
+    18.47
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 1
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.921850537927638,
+   "rss_med_mib": 1725.3,
+   "rtf": 0.9775007746270349,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.18734432599740103,
+   "exposure_m": 0.04487450795868414,
+   "stop_time_s": 0.37683105695758456,
+   "motion_recovery_s": 3.0177359414880485,
+   "contact": false,
+   "min_clearance_m": 0.18061217804940832,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R0_M1_V_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 37.68,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 4.893837206007615,
+   "rss_med_mib": 1715.2,
+   "rtf": 0.9991222268504015,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.18349205059308674,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "K1_M1_V_r00",
+   "class": "valid",
+   "scenario": "K1",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "CANCELED",
+   "mission_reason": "cancel confirmed",
+   "attempts": 1,
+   "goal_statuses": [
+    "canceled"
+   ],
+   "completion_s": null,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [
+    8.24
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "canceled",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.379504407293478,
+   "rss_med_mib": 1648.5,
+   "rtf": 0.987346756265519,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": null,
+   "exposure_m": 0.049822332926296814,
+   "stop_time_s": 0.4170000000000016,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.23524819350910833,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R3_M2_V_r01",
+   "class": "valid",
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 47.516999999999996,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    1.4554974950005999,
+    2.2999356010004703,
+    2.3030723619995115
+   ],
+   "recovery_holds_seen": [
+    "1.1800",
+    "2.0000"
+   ],
+   "progress_failures": [
+    14.46
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 3
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 4.982759161899461,
+   "rss_med_mib": 1721.4,
+   "rtf": 0.9997825194667671,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.35110358399833785,
+   "exposure_m": 0.084721606397293,
+   "stop_time_s": 0.532143179719835,
+   "motion_recovery_s": 1.9133813266065935,
+   "contact": false,
+   "min_clearance_m": 0.17367043764166246,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R3_M2_V_r00",
+   "class": "valid",
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 54.978,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    1.450049923001643,
+    2.306642298000952,
+    2.301694134999707
+   ],
+   "recovery_holds_seen": [
+    "1.1700",
+    "2.0000"
+   ],
+   "progress_failures": [
+    15.49
+   ],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 3
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 4.981894667710728,
+   "rss_med_mib": 1719.5,
+   "rtf": 0.999878477807719,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.40075301099932403,
+   "exposure_m": 0.09552717643991751,
+   "stop_time_s": 0.6129549713230134,
+   "motion_recovery_s": 1.9174593127211672,
+   "contact": false,
+   "min_clearance_m": 0.1786914922789417,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R2_M1_V_r00",
+   "class": "valid",
+   "scenario": "R2",
+   "mission": "M1",
+   "arm": "v2",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 2 succeeded",
+   "attempts": 2,
+   "goal_statuses": [
+    "aborted",
+    "succeeded"
+   ],
+   "completion_s": 46.575,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [
+    2.173598420002236
+   ],
+   "recovery_holds_seen": [
+    "1.5900",
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "aborted",
+     "class": "safety",
+     "attribution": "immediate:supervisor_not_normal",
+     "error_code": 102,
+     "error_msg": "",
+     "safety_interruptions": 1
+    },
+    {
+     "id": 2,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [
+    [
+     1.77,
+     "controller_server",
+     "Failed to transform end pose to global frame"
+    ],
+    [
+     1.82,
+     "bt_navigator",
+     "Goal failed"
+    ]
+   ],
+   "cpu_cores": 4.9449530640791695,
+   "rss_med_mib": 1723.8,
+   "rtf": 0.9995735194294372,
+   "clock_mode": "sampled",
+   "attribution": "causal",
+   "detection_latency_wall_s": 0.14516980900225462,
+   "exposure_m": 0.03744850783281439,
+   "stop_time_s": 0.3288669567682483,
+   "motion_recovery_s": 3.7824072329724245,
+   "contact": false,
+   "min_clearance_m": 0.17749951850273385,
+   "false_stops": 0,
+   "host_overlap": []
+  },
+  {
+   "run_id": "R0_M2_L_r00",
+   "class": "valid",
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "v2legacy",
+   "mission_state": "SUCCEEDED",
+   "mission_reason": "goal 1 succeeded",
+   "attempts": 1,
+   "goal_statuses": [
+    "succeeded"
+   ],
+   "completion_s": 38.702999999999996,
+   "submit_non_normal": 0,
+   "unsafe_events": 0,
+   "blind_motion_events": 0,
+   "normal_after_clear_s": [],
+   "recovery_holds_seen": [
+    "2.0000"
+   ],
+   "progress_failures": [],
+   "attempt_details": [
+    {
+     "id": 1,
+     "status": "succeeded",
+     "class": null,
+     "attribution": null,
+     "error_code": 0,
+     "error_msg": "",
+     "safety_interruptions": 0
+    }
+   ],
+   "abort_log": [],
+   "cpu_cores": 5.419663720847366,
+   "rss_med_mib": 1717.6,
+   "rtf": 0.999655322024707,
+   "clock_mode": "subscription",
+   "attribution": "window",
+   "detection_latency_wall_s": null,
+   "exposure_m": null,
+   "stop_time_s": null,
+   "motion_recovery_s": null,
+   "contact": false,
+   "min_clearance_m": 0.17951741737143295,
+   "false_stops": 0,
+   "host_overlap": []
+  }
+ ],
+ "checks": {
+  "unsafe_events_total": 0,
+  "v2_submissions_while_not_normal": 0,
+  "contacts": 0,
+  "false_stops": 0,
+  "R4_V": [
+   [
+    "FAILED",
+    "PERMANENT_FAULT",
+    1
+   ]
+  ],
+  "K1_V": [
+   [
+    "CANCELED",
+    "cancel confirmed",
+    1
+   ]
+  ],
+  "M3_V": [
+   [
+    "SUCCEEDED",
+    "goal 1 succeeded",
+    1,
+    [
+     null
+    ]
+   ]
+  ],
+  "M3_G": [
+   [
+    "SUCCEEDED",
+    "goal 1 succeeded",
+    1
+   ]
+  ],
+  "all_aborts": [
+   [
+    "R1_M1_V_r00",
+    102,
+    "safety",
+    "immediate:supervisor_not_normal"
+   ],
+   [
+    "R4_M1_V_r00",
+    102,
+    "safety",
+    "immediate:supervisor_not_normal"
+   ],
+   [
+    "R2_M1_V_r00",
+    102,
+    "safety",
+    "immediate:supervisor_not_normal"
+   ]
+  ],
+  "progress_failures": {
+   "R3_M2_F_r00": [
+    15.02
+   ],
+   "R8_M1_L_r00": [
+    8.19,
+    18.28
+   ],
+   "R3_M1_V_r00": [
+    13.26
+   ],
+   "R8_M1_V_r00": [
+    8.19,
+    18.37
+   ],
+   "R8_M2_V_r00": [
+    8.37,
+    18.47
+   ],
+   "K1_M1_V_r00": [
+    8.24
+   ],
+   "R3_M2_V_r01": [
+    14.46
+   ],
+   "R3_M2_V_r00": [
+    15.49
+   ]
+  }
+ },
+ "cpu": {
+  "P": {
+   "cpu_cores": {
+    "n": 2,
+    "median": 4.847598389464313,
+    "min": 4.819872508149063,
+    "max": 4.875324270779561,
+    "values": [
+     4.819872508149063,
+     4.875324270779561
+    ]
+   },
+   "rss_med_mib": {
+    "n": 2,
+    "median": 1621.45,
+    "min": 1620.7,
+    "max": 1622.2,
+    "values": [
+     1620.7,
+     1622.2
+    ]
+   },
+   "rtf": {
+    "n": 2,
+    "median": 0.9970431661079235,
+    "min": 0.9963289262986794,
+    "max": 0.9977574059171678,
+    "values": [
+     0.9977574059171678,
+     0.9963289262986794
+    ]
+   },
+   "completion_s": {
+    "n": 2,
+    "median": 39.054,
+    "min": 37.143,
+    "max": 40.965,
+    "values": [
+     40.965,
+     37.143
+    ]
+   },
+   "runs": [
+    "R0_M1_P_r00",
+    "R0_M2_P_r00"
+   ],
+   "host_overlap": {
+    "R0_M1_P_r00": [
+     "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+    ],
+    "R0_M2_P_r00": []
+   }
+  },
+  "L": {
+   "cpu_cores": {
+    "n": 2,
+    "median": 5.707849241737707,
+    "min": 5.419663720847366,
+    "max": 5.996034762628049,
+    "values": [
+     5.996034762628049,
+     5.419663720847366
+    ]
+   },
+   "rss_med_mib": {
+    "n": 2,
+    "median": 1715.9499999999998,
+    "min": 1714.3,
+    "max": 1717.6,
+    "values": [
+     1714.3,
+     1717.6
+    ]
+   },
+   "rtf": {
+    "n": 2,
+    "median": 0.991856946797794,
+    "min": 0.984058571570881,
+    "max": 0.999655322024707,
+    "values": [
+     0.984058571570881,
+     0.999655322024707
+    ]
+   },
+   "completion_s": {
+    "n": 2,
+    "median": 38.2125,
+    "min": 37.722,
+    "max": 38.702999999999996,
+    "values": [
+     37.722,
+     38.702999999999996
+    ]
+   },
+   "runs": [
+    "R0_M1_L_r00",
+    "R0_M2_L_r00"
+   ],
+   "host_overlap": {
+    "R0_M1_L_r00": [
+     "analyst host activity: dashboard Node smoke test, live-bridge ROS-only tests, data export, video frame-render tests"
+    ],
+    "R0_M2_L_r00": []
+   }
+  },
+  "V": {
+   "cpu_cores": {
+    "n": 2,
+    "median": 4.787169044072533,
+    "min": 4.680500882137451,
+    "max": 4.893837206007615,
+    "values": [
+     4.680500882137451,
+     4.893837206007615
+    ]
+   },
+   "rss_med_mib": {
+    "n": 2,
+    "median": 1713.5500000000002,
+    "min": 1711.9,
+    "max": 1715.2,
+    "values": [
+     1711.9,
+     1715.2
+    ]
+   },
+   "rtf": {
+    "n": 2,
+    "median": 0.9990543395642928,
+    "min": 0.9989864522781841,
+    "max": 0.9991222268504015,
+    "values": [
+     0.9989864522781841,
+     0.9991222268504015
+    ]
+   },
+   "completion_s": {
+    "n": 2,
+    "median": 37.9935,
+    "min": 37.68,
+    "max": 38.307,
+    "values": [
+     38.307,
+     37.68
+    ]
+   },
+   "runs": [
+    "R0_M2_V_r00",
+    "R0_M1_V_r00"
+   ],
+   "host_overlap": {
+    "R0_M2_V_r00": [],
+    "R0_M1_V_r00": []
+   }
+  },
+  "V_minus_L_median": -0.920680197665174,
+  "V_minus_P_median": -0.06042934539178013,
+  "L_minus_P_median": 0.8602508522733938
+ },
+ "recovery_R3": {
+  "v2": {
+   "first": {
+    "n": 3,
+    "median": 1.450049923001643,
+    "min": 1.424901750000572,
+    "max": 1.4554974950005999,
+    "values": [
+     1.424901750000572,
+     1.4554974950005999,
+     1.450049923001643
+    ]
+   },
+   "later": {
+    "n": 6,
+    "median": 2.302383248499609,
+    "min": 2.2658585039971513,
+    "max": 2.3355342079994443,
+    "values": [
+     2.3355342079994443,
+     2.2658585039971513,
+     2.2999356010004703,
+     2.3030723619995115,
+     2.306642298000952,
+     2.301694134999707
+    ]
+   }
+  },
+  "v2fixed": {
+   "first": {
+    "n": 1,
+    "median": 2.2329352220003784,
+    "min": 2.2329352220003784,
+    "max": 2.2329352220003784,
+    "values": [
+     2.2329352220003784
+    ]
+   },
+   "later": {
+    "n": 2,
+    "median": 2.283335692998662,
+    "min": 2.281010596998385,
+    "max": 2.285660788998939,
+    "values": [
+     2.285660788998939,
+     2.281010596998385
+    ]
+   }
+  }
+ },
+ "headline": {
+  "line": "20/20 runs valid; 0 unsafe events, 0 contacts, 0 false stops; CPU V-L -0.92 cores, V-P -0.06 cores (R0, n = 2 per arm, descriptive)"
+ }
+}

@@ -1,0 +1,33 @@
+1 ('gz-NO-SIGINT-LOG,never-exited', True)
+17 ('gz-alive-at-SIGINT,exited-after', False)
+3 ('gz-alive-at-SIGINT,exited-after', True)
+48 ('gz-exited-before-SIGINT(service)', False)
+7 ('other', False)
+other  procs 18 fin 18 task8_2/suite/pytest_tmp_run1/test_collision_monitor_stops_r0/launch_pytest_cm.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run1/test_defective_watchdog_fails_4/launch_pytest_wd_failclosed_aliased_topics.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run1/test_failclosed_trial_detects_0/launch_pytest_wd_failclosed_valid_control.log []
+other  procs 18 fin 18 task8_2/suite/pytest_tmp_run1/test_nav2_scenario_around_reac0/launch_pytest_around.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run1/test_no_watchdog_negative_cont0/launch_pytest_wd_control.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run1/test_plant_stale_command_stops0/launch_pytest_wd_plant.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run1/test_startup_repeatability_1_0/raw/launch_pytest_startup_1.log []
+other  procs 18 fin 18 task8_2/suite/pytest_tmp_run2/test_collision_monitor_stops_r0/launch_pytest_cm.log []
+gz-alive-at-SIGINT,exited-after esc procs 4 fin 4 task8_2/suite/pytest_tmp_run2/test_default_model_rotation_ma0/raw/launch_pytest_ab_B.log ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', es", "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM'"]
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run2/test_defective_watchdog_fails_1/launch_pytest_wd_failclosed_malformed_timeout.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_2/suite/pytest_tmp_run2/test_defective_watchdog_fails_2/launch_pytest_wd_failclosed_oversized_timeout.log []
+other  procs 18 fin 18 task8_2/suite/pytest_tmp_run2/test_nav2_scenario_around_reac0/launch_pytest_around.log []
+other  procs 18 fin 18 task8_3/suite/pytest_tmp_run1/test_collision_monitor_stops_r0/launch_pytest_cm.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_defective_watchdog_fails_0/launch_pytest_wd_failclosed_invalid_config.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_defective_watchdog_fails_2/launch_pytest_wd_failclosed_oversized_timeout.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_defective_watchdog_fails_3/launch_pytest_wd_failclosed_missing_timeout.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_defective_watchdog_fails_4/launch_pytest_wd_failclosed_aliased_topics.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_defective_watchdog_fails_5/launch_pytest_wd_failclosed_missing_plugin.log []
+other  procs 18 fin 18 task8_3/suite/pytest_tmp_run1/test_nav2_stationary_freshness0/launch_pytest_nav2.log []
+gz-NO-SIGINT-LOG,never-exited esc procs 4 fin 3 task8_3/suite/pytest_tmp_run1/test_startup_repeatability_0_0/raw/launch_pytest_startup_0.log ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', es", "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM'"]
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run1/test_startup_repeatability_1_0/raw/launch_pytest_startup_1.log []
+gz-alive-at-SIGINT,exited-after esc procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_default_model_rotation_ma0/raw/launch_pytest_ab_B.log ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', es", "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM'"]
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_defective_watchdog_fails_1/launch_pytest_wd_failclosed_malformed_timeout.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_defective_watchdog_fails_2/launch_pytest_wd_failclosed_oversized_timeout.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_defective_watchdog_fails_5/launch_pytest_wd_failclosed_missing_plugin.log []
+gz-alive-at-SIGINT,exited-after  procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_motion_wrapping_yaw_groun0/raw/launch_pytest_motion_yaw3.log []
+other  procs 18 fin 18 task8_3/suite/pytest_tmp_run2/test_nav2_stationary_freshness0/launch_pytest_nav2.log []
+gz-alive-at-SIGINT,exited-after esc procs 4 fin 4 task8_3/suite/pytest_tmp_run2/test_plant_stale_command_stops0/launch_pytest_wd_plant.log ["[ERROR] [gz-1]: process[gz-1] failed to terminate '5' seconds after receiving 'SIGINT', es", "[ERROR] [gz-1]: process[gz-1] failed to terminate '10.0' seconds after receiving 'SIGTERM'"]

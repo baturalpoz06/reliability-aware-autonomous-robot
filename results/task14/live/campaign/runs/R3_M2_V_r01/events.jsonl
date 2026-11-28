@@ -1,0 +1,16 @@
+{"name": "streams_ready", "wall": 23067.806499021, "sim": 0.18300000000000002}
+{"name": "nav2_active", "wall": 23071.846018272, "sim": 4.194}
+{"name": "decision_normal", "wall": 23071.846209829, "sim": 4.194}
+{"name": "mission_manager_idle", "wall": 23071.846240164, "sim": 4.194}
+{"name": "graph_ok", "wall": 23072.852101815, "sim": 5.196}
+{"name": "mission_started", "wall": 23073.369474009, "sim": 5.712, "state": "ACTIVE"}
+{"name": "goal_accepted", "wall": 23073.369734757, "sim": 5.712}
+{"name": "fault_onset", "wall": 23085.913570533, "sim": 18.255, "progress_m": 0.8008555655461546}
+{"name": "gate", "wall": 23085.914361445, "sim": 18.255, "group": "lidar", "mode": "drop"}
+{"name": "gate", "wall": 23086.903582284, "sim": 19.245, "group": "lidar", "mode": null}
+{"name": "gate", "wall": 23090.911595712, "sim": 23.253, "group": "lidar", "mode": "drop"}
+{"name": "gate", "wall": 23091.904031717, "sim": 24.246, "group": "lidar", "mode": null}
+{"name": "gate", "wall": 23095.919249318, "sim": 28.257, "group": "lidar", "mode": "drop"}
+{"name": "gate", "wall": 23096.908921909, "sim": 29.247, "group": "lidar", "mode": null}
+{"name": "goal_result", "wall": 23120.579286821, "sim": 52.911, "status": 4, "mission_state": "SUCCEEDED", "reason": "goal 1 succeeded", "attempts": 1}
+{"name": "gates_cleared", "wall": 23120.579587474, "sim": 52.911}

@@ -1,0 +1,116 @@
+{
+ "note": "gap = recorder wall time between two retained /clock samples with different values (every 5th message retained, so short gaps are overstated by up to 4 messages)",
+ "t10b1_r01": {
+  "all": {
+   "n": 5892,
+   "p50": 0.016076068501206464,
+   "p99": 0.045615572860406364,
+   "p99.9": 0.12150841577214389,
+   "max": 1.508197769000617
+  },
+  "outside_recorder_blocks": {
+   "n": 5880,
+   "p50": 0.01606168600028468,
+   "p99": 0.04553816023077161,
+   "p99.9": 0.11429537452774476,
+   "max": 0.5595889340002032
+  },
+  "gaps_over_0.2s": [
+   {
+    "wall_start": 11084.87,
+    "gap_s": 0.419,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11084.868,
+     0.417
+    ]
+   },
+   {
+    "wall_start": 11095.112,
+    "gap_s": 0.56,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11095.134,
+     0.533
+    ]
+   },
+   {
+    "wall_start": 11177.445,
+    "gap_s": 0.259,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11177.467,
+     0.238
+    ]
+   },
+   {
+    "wall_start": 11184.603,
+    "gap_s": 1.508,
+    "in_recorder_block": true,
+    "imu_receipt_gap_covers_it": [
+     11184.602,
+     1.49
+    ]
+   }
+  ]
+ },
+ "t10b1_r02": {
+  "all": {
+   "n": 4707,
+   "p50": 0.016022972000428126,
+   "p99": 0.0524585928390661,
+   "p99.9": 0.14637955931901636,
+   "max": 2.3047884039988276
+  },
+  "outside_recorder_blocks": {
+   "n": 4698,
+   "p50": 0.016013011999348237,
+   "p99": 0.05242762007886994,
+   "p99.9": 0.120550204054387,
+   "max": 1.1133816999990813
+  },
+  "gaps_over_0.2s": [
+   {
+    "wall_start": 11313.483,
+    "gap_s": 1.113,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11313.515,
+     1.074
+    ]
+   },
+   {
+    "wall_start": 11318.796,
+    "gap_s": 0.586,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11318.797,
+     0.579
+    ]
+   },
+   {
+    "wall_start": 11329.164,
+    "gap_s": 0.673,
+    "in_recorder_block": false,
+    "imu_receipt_gap_covers_it": [
+     11329.198,
+     0.643
+    ]
+   },
+   {
+    "wall_start": 11399.503,
+    "gap_s": 2.305,
+    "in_recorder_block": true,
+    "imu_receipt_gap_covers_it": [
+     11399.501,
+     2.291
+    ]
+   }
+  ]
+ },
+ "t10c_p01_clock_step_sim_s": {
+  "median": 0.0030000000000001137,
+  "min": 0.002999999999996561,
+  "max": 0.0030000000000001137
+ }
+}

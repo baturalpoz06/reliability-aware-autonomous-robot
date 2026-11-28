@@ -3,6 +3,7 @@
 import ctypes
 import glob
 import os
+import re
 import shutil
 import signal
 import subprocess
@@ -72,13 +73,32 @@ def capture_group_state(pgid, out_path, gdb=True, gdb_timeout=20.0):
 
 
 def _running(pid):
-    """True if the process exists and is not a zombie. It may exit between the checks (Task 8 suite: ProcessLookupError
-    from /proc/<pid>/stat), which counts as not running."""
+    """True until the process has fully exited. A zombie thread-group leader whose other threads still run is still
+    exiting (Task 9: the gz server spends ~50-100 ms in that state at the end of every /server_control stop; counting it
+    as exited made the harness signal gz, and ros2 launch, while gz was still exiting). A zombie leader without other
+    threads has exited and only awaits reaping. It may exit between the checks (Task 8 suite: ProcessLookupError from
+    /proc/<pid>/stat), which counts as not running."""
     try:
         with open('/proc/%s/stat' % pid) as f:
-            return f.read().rsplit(')', 1)[1].split()[0] != 'Z'
+            if f.read().rsplit(')', 1)[1].split()[0] != 'Z':
+                return True
+        return any(tid != str(pid) for tid in os.listdir('/proc/%s/task' % pid))
     except OSError:
         return False
+
+
+ESCALATION = re.compile(r"escalating to '|sending signal '(SIGTERM|SIGKILL)'")
+
+
+def launch_escalations(log_path, offset):
+    """Lines written to the launch log after `offset` in which ros2 launch escalated a child or sent it SIGTERM/SIGKILL.
+    Task 9: such a stop used to be reported as 'sigint' although launch had SIGKILLed gz."""
+    try:
+        with open(log_path, errors='replace') as f:
+            f.seek(offset)
+            return [ln.strip()[:200] for ln in f if ESCALATION.search(ln)]
+    except OSError:
+        return []
 
 
 def stop_gz_server(pgid, env, timeout=GZ_STOP_TIMEOUT):
@@ -149,6 +169,7 @@ class SimSession:
         self.log_path = log_path
         self.proc = None
         self.gz_stop = None
+        self.escalations = []
 
     def start(self):
         self._log = open(self.log_path, 'w')
@@ -167,7 +188,10 @@ class SimSession:
             return False
 
     def stop(self, sigint_timeout=15.0, sigterm_timeout=5.0):
-        """SIGINT (lets ros2 launch shut down cleanly), then SIGTERM, then SIGKILL. Returns how it ended.
+        """SIGINT (lets ros2 launch shut down cleanly), then SIGTERM, then SIGKILL. Returns how it ended: 'sigint',
+        'sigterm', 'sigkill' (the harness's last signal), 'still_alive', or 'escalated' when the group ended within the
+        SIGINT window but ros2 launch itself escalated a child to SIGTERM/SIGKILL (Task 9; the lines are kept in
+        self.escalations). Only 'sigint' is a shutdown without forced termination.
 
         Diagnostics (opt-in, Task 6.2): if RAR_HANG_DIAG_DIR is set, the state of every process still alive
         RAR_HANG_DIAG_DELAY s (default 2.5) after SIGINT is written there before any escalation."""
@@ -177,6 +201,7 @@ class SimSession:
             self.proc.poll()
             self._log.close()
             return 'already_exited'
+        log_offset = os.path.getsize(self.log_path)
         # Gazebo first, through its service (see stop_gz_server); everything else, and Gazebo if that failed, by SIGINT.
         self.gz_stop = stop_gz_server(self.proc.pid, self.env)
         result = 'sigint'
@@ -210,7 +235,10 @@ class SimSession:
         self._log.close()
         if getattr(self, 'diag_thread', None) is not None:
             self.diag_thread.join(timeout=60.0)
-        return result if not self.group_alive() else 'still_alive'
+        if self.group_alive():
+            return 'still_alive'
+        self.escalations = launch_escalations(self.log_path, log_offset)
+        return 'escalated' if result == 'sigint' and self.escalations else result
 
 
 def leftover_sim_processes():

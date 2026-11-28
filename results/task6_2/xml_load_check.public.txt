@@ -1,0 +1,9 @@
+# Publication-safe copy of results/task6_2/xml_load_check.txt (prepared for publication, 2026-11-28). Names of local development tools and review roles were replaced by neutral descriptions, local paths were shortened and lines about local development-tool files were omitted; scientific content, data and decisions are unchanged. Original SHA-256 43c668accc140428a2e5f9b43c7330ddbf39efa6058f6682d3e8a3a21cd458b9, kept in the local evidence archive.
+1) parameter_bridge env FASTRTPS_DEFAULT_PROFILES_FILE=~/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/config/fastdds_service_reply.xml
+1) robot_state_publisher env FASTRTPS_DEFAULT_PROFILES_FILE=~/projects/reliability-aware-autonomous-robot/install/rar_sim_bringup/share/rar_sim_bringup/config/fastdds_service_reply.xml
+stop: sigint {'attempted': True, 'reply': 'data: true', 'exited': True, 'seconds': 1.47}
+2) malformed copy -> ros2 (Fast DDS) parser output:
+[37;1m2026-10-17 11:52:52.433 [31;1m[[37;1mXMLPARSER[31;1m Error] [37mError opening '/tmp/<temp>/scratchpad/broken.xml'[34;1m -> Function [36mloadXML[m
+[37;1m2026-10-17 11:52:52.433 [31;1m[[37;1mXMLPARSER[31;1m Error] [37mError parsing '/tmp/<temp>/scratchpad/broken.xml'[34;1m -> Function [36mloadXMLFile[m
+3) installed profile -> parser output (expect none):
+(end)

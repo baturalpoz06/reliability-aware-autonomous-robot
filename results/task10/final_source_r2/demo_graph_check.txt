@@ -1,0 +1,6 @@
+sensor_health_live ['/diagnostics', '/parameter_events', '/rosout']
+sensor_health_faulted ['/parameter_events', '/rar_fault/diagnostics', '/rosout']
+fault_injector_lidar ['/parameter_events', '/rar_fault/scan', '/rosout']
+fault_injector_imu ['/parameter_events', '/rar_fault/imu', '/rosout']
+fault_injector_odom ['/parameter_events', '/rar_fault/odom', '/rosout']
+/diagnostics publishers: 1 | /rar_fault/diagnostics publishers: 1 | /cmd_vel publishers: 0

@@ -1,0 +1,103 @@
+{
+ "run_id": "R1_M1_P_r00",
+ "scenario": "R1",
+ "category": "real",
+ "arm": "proposed",
+ "mission": "M1",
+ "valid": true,
+ "failures": [],
+ "graph_ok": true,
+ "status": 6,
+ "success": false,
+ "completion_time_s": null,
+ "path_length_m": 0.8810333397699933,
+ "clearance": {
+  "evaluable": true,
+  "min_pillar_clearance_m": 0.5454822951090069,
+  "min_map_clearance_m": 0.23525926354702117,
+  "min_clearance_m": 0.23525926354702117,
+  "contact": false,
+  "near_contact": false
+ },
+ "onset_sim": 15.543,
+ "pre_fault_failure": false,
+ "observation_end_sim": 16.668,
+ "fault_windows_actual": [
+  [
+   15.624716496588045,
+   16.81941013454359,
+   "drop"
+  ]
+ ],
+ "fault_windows_source": "relay_edges",
+ "schedule_deviation": {
+  "windows": [
+   {
+    "window": 0,
+    "applied": true,
+    "start_offset_s": 0.08171649658804547,
+    "planned_s": 3.0,
+    "actual_s": 1.1946936379555435,
+    "duration_deviation_s": -1.8053063620444565
+   }
+  ],
+  "extra_actual_windows": 0
+ },
+ "fault_ended_before_schedule": true,
+ "fault": {
+  "evaluable": true,
+  "exposure_horizon_s": 3.0,
+  "fault_exposed_travel_m": 0.0656347910147866,
+  "exposure_complete": true,
+  "rest_onset": 16.152,
+  "stopping_time_s": 0.5272835034119563,
+  "stopping_distance_m": 0.06499210189540697,
+  "stopped_before_clear": true
+ },
+ "masking": [
+  {
+   "stream": "scan",
+   "in_window": 0,
+   "ok": true
+  }
+ ],
+ "fault_confirmed": true,
+ "masking_ok": true,
+ "detection_latency_wall_s": 0.39435023500027455,
+ "detected_state": "STOP_REQUIRED",
+ "stops": {
+  "arm": "proposed",
+  "time_base": "wall_monotonic",
+  "evaluable": true,
+  "reason": "",
+  "healthy_s": 10.881619,
+  "healthy_observed_s": 10.881619,
+  "windows": [
+   [
+    7028.59251,
+    7029.641465,
+    "lidar",
+    "stop"
+   ]
+  ],
+  "intended_stop_count": 1,
+  "intended_stop_duration_s": 0.600095,
+  "over_response_count": 0,
+  "over_response_duration_s": 0,
+  "false_stop_count": 0,
+  "false_stop_duration_s": 0,
+  "cm_stop_count": 0,
+  "cm_stop_duration_s": 0,
+  "unattributed_halt_count": 0,
+  "unattributed_halt_duration_s": 0,
+  "startup_wait_count": 1,
+  "startup_wait_duration_s": 0.0,
+  "intended_overrun_s": 0.0,
+  "false_stops_per_min": 0.0,
+  "healthy_halts_per_min": 0.0,
+  "false_stop_structural_zero": false
+ },
+ "watchdog_timeouts": 0,
+ "cm_interventions": 1,
+ "rtf": 1.001127919680658
+}

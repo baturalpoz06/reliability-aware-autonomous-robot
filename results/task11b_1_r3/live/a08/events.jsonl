@@ -1,0 +1,39 @@
+{"name": "launch_started", "wall": 4019.19885, "epoch": 1795678309.889, "sim": null, "pid": 153440, "cmd": ["ros2", "launch", "rar_sim_bringup", "nav2_enforced.launch.py", "start_reliability_nodes:=true", "x_pose:=-2.0", "y_pose:=0.0", "yaw:=0.0", "monitored_imu_topic:=/rar_fault/imu", "monitored_odom_topic:=/rar_fault/odom"]}
+{"name": "relay_started", "wall": 4019.20699, "epoch": 1795678309.897, "sim": null, "relay": "imu", "pid": 153441, "source": "/imu", "target": "/rar_fault/imu"}
+{"name": "relay_started", "wall": 4019.21321, "epoch": 1795678309.903, "sim": null, "relay": "odom", "pid": 153442, "source": "/odom", "target": "/rar_fault/odom"}
+{"name": "sensors_ready", "wall": 4027.16458, "epoch": 1795678317.855, "sim": 0.21}
+{"name": "nav2_active", "wall": 4031.17707, "epoch": 1795678324.79, "sim": 4.215}
+{"name": "action_server_ready", "wall": 4031.54513, "epoch": 1795678325.158, "sim": 4.215}
+{"name": "supervisor_normal", "wall": 4033.54781, "epoch": 1795678327.161, "sim": 6.594}
+{"name": "graph_pre_motion", "wall": 4033.55196, "epoch": 1795678327.165, "sim": 6.594, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_pre_motion", "wall": 4033.58535, "epoch": 1795678327.198, "sim": 6.594, "ok": true, "problems": [], "pids": {"monitor": [153532], "supervisor": [153539], "limiter": [153553]}}
+{"name": "premotion_gate", "wall": 4033.58637, "epoch": 1795678327.199, "sim": 6.597, "ok": true, "snapshot": {"wall": 4033.586, "sim": 6.597, "clock_progress": true, "watchdog_recent": true, "actuator_recent": true, "guarded_zero": true, "watchdog_ok": true, "limiter_fresh": true, "limiter_normal": true, "decision_publishers": "1", "enforcement": "active", "watchdog_last": "state=STALE t=6.519 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0", "single_decision_publisher": true, "enforcement_active": true}}
+{"name": "nav_idle_confirmed", "wall": 4033.59222, "epoch": 1795678327.205, "sim": 6.597, "messages_last_3s": 0}
+{"name": "nav_publisher_created", "wall": 4033.5958, "epoch": 1795678327.209, "sim": 6.597, "topic": "/cmd_vel_nav"}
+{"name": "drive_start", "wall": 4033.59637, "epoch": 1795678327.209, "sim": 6.597, "label": "initial_rest", "v": 0.0, "w": 0.0, "max_sim_s": 2.0}
+{"name": "drive_end", "wall": 4035.54932, "epoch": 1795678329.162, "sim": 8.598, "label": "initial_rest", "reason": "sim_limit", "gt": [8.586, -2.000514209586123, -1.2463838181420315e-07, -6.230966717637109e-06, 0.0, -1.0318532188844423e-08, -0.005692338904764332], "clearance": 0.6775142095678651}
+{"name": "rest_proof", "wall": 4035.54988, "epoch": 1795678329.163, "sim": 8.598, "label": "before_rotation", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [8.574, 0.0, 0.0]}
+{"name": "drive_start", "wall": 4035.55008, "epoch": 1795678329.163, "sim": 8.598, "label": "rotation_normal", "v": 0.0, "w": 0.5, "max_sim_s": 40.0}
+{"name": "drive_end", "wall": 4037.55033, "epoch": 1795678331.163, "sim": 10.599, "label": "rotation_normal", "reason": "until", "gt": [10.584, -2.007617871403565, 0.0008586233876160428, 0.8418231964084758, 3.469446951953614e-18, -1.0381916660528271e-08, -0.005692474288453024], "clearance": 0.6140266909833837}
+{"name": "drive_start", "wall": 4037.55048, "epoch": 1795678331.163, "sim": 10.599, "label": "rest_after_rotation", "v": 0.0, "w": 0.0, "max_sim_s": 3.0}
+{"name": "drive_end", "wall": 4040.558, "epoch": 1795678334.171, "sim": 13.599, "label": "rest_after_rotation", "reason": "sim_limit", "gt": [13.596, -2.0056226049660344, -0.002185215167859246, 0.9985437788321522, 0.0, -1.0257927040222124e-08, -0.005692474204380562], "clearance": 0.6073139928440471}
+{"name": "rest_proof", "wall": 4040.55816, "epoch": 1795678334.171, "sim": 13.599, "label": "after_rotation", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [13.5, 0.0, 0.0]}
+{"name": "align_start", "wall": 4040.5582, "epoch": 1795678334.171, "sim": 13.599}
+{"name": "align_end", "wall": 4044.89039, "epoch": 1795678338.503, "sim": 17.931, "aligned": true, "gt": [17.919, -1.9961279496493327, 0.00301567618967715, 0.005425884487483962, 6.938893903907228e-18, -1.0390345014527655e-08, -0.005692474147271392]}
+{"name": "drive_start", "wall": 4044.89059, "epoch": 1795678338.503, "sim": 17.931, "label": "rest_after_align", "v": 0.0, "w": 0.0, "max_sim_s": 2.0}
+{"name": "drive_end", "wall": 4046.8906, "epoch": 1795678340.503, "sim": 19.932, "label": "rest_after_align", "reason": "sim_limit", "gt": [19.92, -1.9961241199109592, 0.0030886241428331306, 0.004958660392114386, 6.938893903907228e-18, -1.0378600985629562e-08, -0.005692474144411561], "clearance": 0.6730977874679718}
+{"name": "rest_proof", "wall": 4046.89089, "epoch": 1795678340.504, "sim": 19.932, "label": "after_align", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [19.917, 0.0, 0.0]}
+{"name": "drive_start", "wall": 4046.89099, "epoch": 1795678340.504, "sim": 19.932, "label": "forward_normal", "v": 0.1, "w": 0.0, "max_sim_s": 10.0}
+{"name": "drive_end", "wall": 4048.89257, "epoch": 1795678342.505, "sim": 21.933, "label": "forward_normal", "reason": "until", "gt": [21.921, -1.8139303719579456, 0.003993039501385562, 0.004958663094677813, 0.0, -1.0361044869230342e-08, -0.005692474302194765], "clearance": 0.49090179473821194}
+{"name": "drive_start", "wall": 4048.89275, "epoch": 1795678342.506, "sim": 21.933, "label": "rest_after_forward", "v": 0.0, "w": 0.0, "max_sim_s": 3.0}
+{"name": "drive_end", "wall": 4051.89557, "epoch": 1795678345.508, "sim": 24.933, "label": "rest_after_forward", "reason": "sim_limit", "gt": [24.927, -1.7971515716781334, 0.0040763166128935545, 0.004958660538499858, -3.469446951953614e-18, -1.0456261262561698e-08, -0.005692470062206605], "clearance": 0.4741227878172065}
+{"name": "rest_proof", "wall": 4051.89572, "epoch": 1795678345.509, "sim": 24.933, "label": "after_forward", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [24.858, 0.0, 0.0]}
+{"name": "graph_pre_cm", "wall": 4051.89982, "epoch": 1795678345.513, "sim": 24.933, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_pre_cm", "wall": 4051.92485, "epoch": 1795678345.538, "sim": 24.933, "ok": true, "problems": [], "pids": {"monitor": [153532], "supervisor": [153539], "limiter": [153553]}}
+{"name": "drive_start", "wall": 4051.92499, "epoch": 1795678345.538, "sim": 24.933, "label": "cm_approach", "v": 0.1, "w": 0.0, "max_sim_s": 25.0}
+{"name": "drive_end", "wall": 4057.22673, "epoch": 1795678350.84, "sim": 30.261, "label": "cm_approach", "reason": "until", "gt": [30.261, -1.5630074562227427, 0.005238429570917112, 0.0049586607658694245, 3.469446951953614e-18, -1.0367561668037362e-08, -0.005692474012548969], "clearance": 0.23997578845870862}
+{"name": "cm_drive_end", "wall": 4057.22685, "epoch": 1795678350.84, "sim": 30.261, "reason": "until", "min_clearance": 0.23997578845870862, "cm_state": [[26.289, 3, "FootprintApproach"]]}
+{"name": "drive_start", "wall": 4057.22693, "epoch": 1795678350.84, "sim": 30.261, "label": "rest_after_cm", "v": 0.0, "w": 0.0, "max_sim_s": 2.0}
+{"name": "drive_end", "wall": 4059.22523, "epoch": 1795678352.838, "sim": 32.262, "label": "rest_after_cm", "reason": "sim_limit", "gt": [32.259, -1.562544961856329, 0.005240725055077229, 0.00495866074254671, 0.0, -1.0365629355325242e-08, -0.005692474081937511], "clearance": 0.23951328839595729}
+{"name": "graph_end", "wall": 4059.22901, "epoch": 1795678352.842, "sim": 32.262, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "end", "wall": 4059.22933, "epoch": 1795678352.842, "sim": 32.262}

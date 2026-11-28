@@ -1,0 +1,2 @@
+1a1b224c3062dec2cae828acd7f21460011c4d2059e97caf47ae522ce703f4b4  results/task10b/PREREGISTRATION.md  2026-10-30T08:59:37Z written before any Task 10B simulation run
+637ae43d3fae07c8d20b118b7c3960202df91ef8501e43fe9136ece2007548a2  results/task10b/PREREGISTRATION.md  2026-10-30T09:01:47Z amendment 1 (offline scenarios), before t10b_i01 data was inspected

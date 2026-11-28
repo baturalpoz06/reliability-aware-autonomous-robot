@@ -1,0 +1,87 @@
+--- ../../src/rar_sim_bringup/rar_sim_bringup/enforcement_analysis.py	2026-11-25 12:06:05.626254238 +0300
++++ tools/enforcement_analysis_r3.py	2026-11-26 10:27:53.960760795 +0300
+@@ -3,6 +3,18 @@
+ 
+ Frozen criteria: results/task11b_1/PREREGISTRATION.md (A1-A5, B1-B3 and common rules).
+ 
++Revision r3 (26 November 2026) of the frozen scorer (SHA-256 f5e18db4...af724f4, which produced every earlier verdict;
++those verdicts stand). Thresholds P and analysis choices C are unchanged. Only:
++  * A5 pairing is causal: a Collision Monitor output is never compared with a limiter sample received after it. The
++    frozen scorer used latest_wall('limited', t_cm + align_tol), i.e. up to 0.01 s into the future; during the a06
++    restoration ramp that paired CM 0.050 with the next limiter sample 0.075 and counted a "reduction" 0.9 s before
++    the reported CM action. Now an output counts as reduced only when it is below EVERY limiter sample that could
++    explain it: those received in the preceding C['pair_max_age_wall'] (0.20 s, the existing pairing age) and, for
++    receipt reordering, within P['align_tol'] after it. A later sample can only excuse a reduction, never create one.
++    An output with no limiter sample in the preceding 0.20 s is unpaired (counted, never scored).
++  * A1 tracks the targeted no-fault segments 'rotation_normal' / 'forward_normal' when present (r3 harness targeted
++    mode), otherwise the original 'rotation_imu_fault' / 'forward_odom_fault' segments, with the same window rule.
++
+     python3 enforcement_analysis.py RUN_DIR            # full JSON report (summary first)
+     python3 enforcement_analysis.py RUN_DIR --compact  # chief summary only
+     python3 enforcement_analysis.py --smoke            # deterministic synthetic self-check, no files
+@@ -640,8 +652,10 @@
+ 
+ 
+ def gate_a1(R):
+-    parts = {'rotation_tracking': _track(R, 'rotation_imu_fault', 'w', P['target_w'], P['track_w_tol']),
+-             'forward_tracking': _track(R, 'forward_odom_fault', 'v', P['target_v'], P['track_v_tol'])}
++    rot = 'rotation_normal' if R.ev1('drive_start', label='rotation_normal') else 'rotation_imu_fault'
++    fwd = 'forward_normal' if R.ev1('drive_start', label='forward_normal') else 'forward_odom_fault'
++    parts = {'rotation_tracking': _track(R, rot, 'w', P['target_w'], P['track_w_tol']),
++             'forward_tracking': _track(R, fwd, 'v', P['target_v'], P['track_v_tol'])}
+     lim = R.tw['limited']
+     if not lim:
+         parts['normal_caps'] = gate(NE, ['no limiter output samples'])
+@@ -944,6 +958,16 @@
+     return s not in ('', '0', 'DO_NOTHING', 'NONE', 'NO_ACTION', 'NULL')
+ 
+ 
++def a5_reference(R, t):
++    """(latest limiter sample received at or before t within C['pair_max_age_wall'], the smallest-|v| limiter sample
++    that could explain an output received at t) or (None, None) when no causal sample exists."""
++    cause = R.rows_wall('limited', t - C['pair_max_age_wall'], t + EPS)
++    if not cause:
++        return None, None
++    near = cause + R.rows_wall('limited', t + EPS, t + P['align_tol'] + EPS)
++    return cause[-1], min(near, key=lambda r: abs(r[2]))
++
++
+ def gate_a5(R):
+     ds = R.ev1('drive_start', label='cm_approach')
+     if ds is None:
+@@ -964,15 +988,20 @@
+                                         {'limited_max_v': r6(lmax), 'stop_decisions': len(stops)})
+     else:
+         parts['limiter_permits'] = gate(PASS, [], {'limited_max_v': r6(lmax), 'samples': len(lim)})
+-    red, paired = [], 0
++    red, paired, unpaired = [], 0, 0
+     for c in R.rows_wall('cmd_vel', w0, w1):
+-        l = R.latest_wall('limited', c[0] + P['align_tol'])
+-        if l is None or abs(l[2]) <= C['demand_v']:
++        l, ref = a5_reference(R, c[0])
++        if l is None:
++            unpaired += 1
++            continue
++        if abs(l[2]) <= C['demand_v']:
+             continue
+         paired += 1
+-        if abs(c[2]) < abs(l[2]) - P['round_allow']:
+-            red.append((c, l))
+-    rk = {'paired_with_demand': paired, 'reduced_samples': len(red),
++        if abs(c[2]) < abs(ref[2]) - P['round_allow']:
++            red.append((c, ref))
++    rk = {'pairing': 'causal r3: below every limiter sample in [t-%.2f, t+%.2f] wall; latest causal sample needed'
++                     % (C['pair_max_age_wall'], P['align_tol']),
++          'unpaired_outputs': unpaired, 'paired_with_demand': paired, 'reduced_samples': len(red),
+           'first_reduction': red and {'wall': r6(red[0][0][0]), 'sim': r6(red[0][0][1]),
+                                       'cmd_v': r6(red[0][0][2]), 'limited_v': r6(red[0][1][2])},
+           'min_ratio': r6(min(abs(c[2]) / abs(l[2]) for c, l in red)) if red else None,
+@@ -1327,7 +1356,7 @@
+         summary['G0_note'] = 'essential graph gate not PASS; motion results are reported but movement should have stopped'
+     rel = {k: v for k, v in R.res.items() if 'relay' in str(k).lower()}
+     return {
+-        'analyzer': 'task11b_1 enforcement_analysis', 'run_dir': run_dir, 'session': R.res.get('session'),
++        'analyzer': 'task11b_1 enforcement_analysis r3', 'run_dir': run_dir, 'session': R.res.get('session'),
+         'verdicts': {n: g['verdict'] for n, g in gates.items()},
+         'summary': summary,
+         'failures': _clip(R.res.get('failures'), 2000), 'error': _clip(R.res.get('error'), 600),

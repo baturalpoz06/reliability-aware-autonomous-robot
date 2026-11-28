@@ -33,6 +33,13 @@ setup(
             'rar_wheelsep_ab = rar_sim_bringup.wheel_separation_ab:main',
             'rar_nav2_experiment = rar_sim_bringup.nav2_experiment:main',
             'rar_watchdog_experiment = rar_sim_bringup.watchdog_experiment:main',
+            'rar_sensor_health = rar_sim_bringup.sensor_health_monitor:main',
+            'rar_sensor_fault_injector = rar_sim_bringup.sensor_fault_injector:main',
+            'rar_safety_supervisor = rar_sim_bringup.safety_supervisor_node:main',
+            'rar_velocity_limiter = rar_sim_bringup.velocity_limiter_node:main',
+            'rar_benchmark = rar_sim_bringup.benchmark_harness:main',
+            'rar_benchmark_campaign = rar_sim_bringup.benchmark_campaign:main',
+            'rar_mission_manager = rar_sim_bringup.mission_manager_node:main',
         ],
     },
 )

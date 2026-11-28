@@ -217,6 +217,7 @@ def run_one(config, domain_id, out_dir, raw_dir, run_id, prereg):
     result.update({'error': error, 'phases': phases, 'stationary': stationary, 'stop_result': stop_result,
                    'shutdown_ok': stop_result == 'sigint' and not sim.group_alive() and not left and not strays,
                    'leftover_processes': len(left), 'stray_world_files': strays,
+                   'gz_stop': sim.gz_stop, 'launch_escalations': sim.escalations,
                    'log_errors': len(errs), 'log_error_first': errs[:5], 'launch_log': log})
     path = os.path.join(out_dir, '%s.json' % run_id)
     with open(path, 'w') as f:

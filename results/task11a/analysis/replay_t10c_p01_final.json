@@ -1,0 +1,92 @@
+{
+ "source": {
+  "git_head": "0dcb6f07c95530745688752ef39df1b550129fce",
+  "dirty": true,
+  "src_fingerprint": "f8bebe4855cd2fb9787ad4dc11681595e56e6effe009dc13eecdf7028c6b314d",
+  "src_files": 72,
+  "watchdog_plugin_sha256": "29b3378bfc242c52bf13c1e7e8f6515684211f3868e410ed82bb34648ea651f6"
+ },
+ "config": {
+  "diag_timeout_s": 0.5,
+  "unknown_grace_s": 0.25,
+  "unknown_window_s": 1.0,
+  "unknown_duty_max": 0.3,
+  "consistency_grace_s": 1.0,
+  "recovery_s": 2.0,
+  "recovery_min_reports": 20,
+  "recovery_sim_s": 1.0,
+  "v_normal": 0.15,
+  "w_normal": 0.5,
+  "v_degraded": 0.075,
+  "w_degraded": 0.25
+ },
+ "arrays": 542,
+ "R1_first_normal_after_first_clean_s": 2.049170000000231,
+ "R1_pass": true,
+ "R2_non_normal_before_pause": 0,
+ "R2_pass": true,
+ "R3_stop_after_A1_s": 0.5178699999996752,
+ "R3_reasons": [
+  "DIAGNOSTICS_STALE"
+ ],
+ "R3_all_stop_until_resume": true,
+ "R3_pass": true,
+ "R4_normal_after_resume_s": 2.668050000000221,
+ "R4_pass": true,
+ "R5_normal_on_unclean_report": 0,
+ "R5_transitions_to_normal": 2,
+ "R5_pass": true,
+ "transitions": [
+  [
+   15552.937,
+   "STOP_REQUIRED",
+   "RECOVERY_PENDING",
+   [
+    "CONSISTENCY_UNAVAILABLE"
+   ]
+  ],
+  [
+   15555.287,
+   "RECOVERY_PENDING",
+   "NORMAL",
+   []
+  ],
+  [
+   15568.537,
+   "NORMAL",
+   "STOP_REQUIRED",
+   [
+    "DIAGNOSTICS_STALE"
+   ]
+  ],
+  [
+   15572.437,
+   "STOP_REQUIRED",
+   "RECOVERY_PENDING",
+   [
+    "CONSISTENCY_UNAVAILABLE"
+   ]
+  ],
+  [
+   15574.687,
+   "RECOVERY_PENDING",
+   "NORMAL",
+   []
+  ],
+  [
+   15578.487,
+   "NORMAL",
+   "STOP_REQUIRED",
+   [
+    "DIAGNOSTICS_STALE"
+   ]
+  ]
+ ],
+ "counters": {
+  "accepted": 529,
+  "duplicates": 13,
+  "out_of_order": 0,
+  "discontinuities": 0,
+  "monitor_restarts": 0
+ }
+}

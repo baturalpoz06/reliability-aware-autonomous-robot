@@ -1,0 +1,2 @@
+dff7cb15b044eb0b330c531c85f09224a58d178c13cfe6ca37dd533f9e013b80  results/task10b_1/PREREGISTRATION.md  2026-10-30T10:48:27Z written before the measured session t10b1_r01
+6e3d003915450b9051da118ee4c08bbd36d6071528468ab79f17b54a929649c6  results/task10b_1/PREREGISTRATION.md  2026-10-30T10:52:40Z amendment 1 (r02 Nav2-only retry), written before t10b1_r02

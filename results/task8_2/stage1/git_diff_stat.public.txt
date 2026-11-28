@@ -1,0 +1,12 @@
+# Publication-safe copy of results/task8_2/stage1/git_diff_stat.txt (prepared for publication, 2026-11-28). Names of local development tools and review roles were replaced by neutral descriptions, local paths were shortened and lines about local development-tool files were omitted; scientific content, data and decisions are unchanged. Original SHA-256 54c9e341c1a5ec6b74f27dcae51ac039190ae9cdfff7f5eeb693afbac0bc2496, kept in the local evidence archive.
+[line concerning a local development-tool file omitted in this publication copy]
+ docs/NAV2_BRINGUP.md                               |  13 +-
+ docs/STABILITY.md                                  |   7 +
+ src/rar_sim_bringup/launch/nav2_headless.launch.py |  46 +-
+ src/rar_sim_bringup/params/nav2_params.yaml        |  26 +-
+ src/rar_sim_bringup/rar_sim_bringup/nav2_checks.py | 409 +++++++++++++++++-
+ .../rar_sim_bringup/nav2_experiment.py             | 481 ++++++++++++++++++++-
+ src/rar_sim_bringup/rar_sim_bringup/sim_process.py |  17 +-
+ src/rar_sim_bringup/setup.py                       |   1 +
+ src/rar_sim_bringup/test/test_nav2_config.py       |  65 ++-
+ 10 files changed, 1031 insertions(+), 43 deletions(-)

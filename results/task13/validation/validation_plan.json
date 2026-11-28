@@ -1,0 +1,138 @@
+{
+ "purpose": "Task 13 Phase F live validation (12 runs max)",
+ "sha256": "504b9f1e9c02506639e09504c2802f876430f1c98e58062e27a106018a6be6bd",
+ "runs": [
+  {
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R0_M1_V_r00",
+   "seed": 12000,
+   "order": 0,
+   "block": 0,
+   "domain_id": 150
+  },
+  {
+   "scenario": "R1",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R1_M1_V_r00",
+   "seed": 12000,
+   "order": 1,
+   "block": 0,
+   "domain_id": 151
+  },
+  {
+   "scenario": "R2",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R2_M1_V_r00",
+   "seed": 12000,
+   "order": 2,
+   "block": 0,
+   "domain_id": 152
+  },
+  {
+   "scenario": "R3",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R3_M1_V_r00",
+   "seed": 12000,
+   "order": 3,
+   "block": 0,
+   "domain_id": 153
+  },
+  {
+   "scenario": "R5",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R5_M1_V_r00",
+   "seed": 12000,
+   "order": 4,
+   "block": 0,
+   "domain_id": 154
+  },
+  {
+   "scenario": "R4",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R4_M1_V_r00",
+   "seed": 12000,
+   "order": 5,
+   "block": 0,
+   "domain_id": 155
+  },
+  {
+   "scenario": "R1",
+   "mission": "M1",
+   "arm": "retry",
+   "rep": 0,
+   "run_id": "R1_M1_G_r00",
+   "seed": 12000,
+   "order": 6,
+   "block": 0,
+   "domain_id": 156
+  },
+  {
+   "scenario": "R4",
+   "mission": "M1",
+   "arm": "retry",
+   "rep": 0,
+   "run_id": "R4_M1_G_r00",
+   "seed": 12000,
+   "order": 7,
+   "block": 0,
+   "domain_id": 157
+  },
+  {
+   "scenario": "R1",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R1_M2_V_r00",
+   "seed": 12000,
+   "order": 8,
+   "block": 0,
+   "domain_id": 158
+  },
+  {
+   "scenario": "R2",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R2_M2_V_r00",
+   "seed": 12000,
+   "order": 9,
+   "block": 0,
+   "domain_id": 159
+  },
+  {
+   "scenario": "K1",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "K1_M1_V_r00",
+   "seed": 12000,
+   "order": 10,
+   "block": 0,
+   "domain_id": 160
+  },
+  {
+   "scenario": "R5",
+   "mission": "M1",
+   "arm": "v2fixed",
+   "rep": 0,
+   "run_id": "R5_M1_F_r00",
+   "seed": 12000,
+   "order": 11,
+   "block": 0,
+   "domain_id": 161
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+run t11b_b01: error=None stops={'supervisor': 'sigint', 'limiter': 'sigint', 'monitor': 'sigint', 'killed_groups_alive': [True, True, True], 'sim': 'sigint'} counts={'smoothed': 1167, 'limited': 1022, 'cmd_vel': 686, 'nav': 1034, 'decision': 1216, 'decision_live': 0, 'limiter': 1175, 'monitor': 6367}

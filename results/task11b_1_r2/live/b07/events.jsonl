@@ -1,0 +1,28 @@
+{"name": "launch_started", "wall": 3354.34519, "epoch": 1795677584.996, "sim": null, "pid": 149099, "cmd": ["ros2", "launch", "rar_sim_bringup", "nav2_enforced.launch.py", "start_reliability_nodes:=true"]}
+{"name": "sensors_ready", "wall": 3362.78054, "epoch": 1795677593.432, "sim": 0.171}
+{"name": "nav2_active", "wall": 3366.78946, "epoch": 1795677597.441, "sim": 4.173}
+{"name": "action_server_ready", "wall": 3367.15966, "epoch": 1795677597.811, "sim": 4.173}
+{"name": "supervisor_normal", "wall": 3369.16081, "epoch": 1795677599.812, "sim": 6.552}
+{"name": "graph_pre_motion", "wall": 3369.16461, "epoch": 1795677599.816, "sim": 6.552, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_pre_motion", "wall": 3369.18922, "epoch": 1795677599.841, "sim": 6.552, "ok": true, "problems": [], "pids": {"monitor": [149170], "supervisor": [149174], "limiter": [149188]}}
+{"name": "premotion_gate", "wall": 3369.19053, "epoch": 1795677599.842, "sim": 6.555, "ok": true, "snapshot": {"wall": 3369.191, "sim": 6.555, "clock_progress": true, "watchdog_recent": true, "actuator_recent": true, "guarded_zero": true, "watchdog_ok": true, "limiter_fresh": true, "limiter_normal": true, "decision_publishers": "1", "enforcement": "active", "watchdog_last": "state=STALE t=6.519 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0", "single_decision_publisher": true, "enforcement_active": true}}
+{"name": "leg_selected", "wall": 3369.19596, "epoch": 1795677599.847, "sim": 6.555, "label": "goal1", "goal": [-1.0, -0.5, 0.0], "pose": [-2.000514209586123, -0.5000001246383823], "candidates": [[-1.0, -0.5, 0.0], [-2.0, -0.5, 0.0]], "lengths_m": [1.0005, 0.0005], "min_leg_m": 0.6, "chosen": 0}
+{"name": "goal1_goal_sent", "wall": 3369.19626, "epoch": 1795677599.848, "sim": 6.555, "label": "goal1", "target": "limiter", "goal": [-1.0, -0.5, 0.0], "gt": [6.585, -2.000514209586123, -0.5000001246383823, -6.230966717646288e-06, 0.0, -1.0318532186475565e-08, -0.005692338904764626]}
+{"name": "goal1_goal_accepted", "wall": 3369.19928, "epoch": 1795677599.851, "sim": 6.555, "label": "goal1", "target": "limiter"}
+{"name": "goal1_movement_verified", "wall": 3371.78428, "epoch": 1795677605.366, "sim": 9.174, "label": "goal1", "target": "limiter", "displacement": 0.20059723613288108, "speed": 0.127731317100361, "yaw_rate": -0.04903643988977225, "progress_m": 0.2003998364570594, "toward": true}
+{"name": "goal1_prefault_ok", "wall": 3371.78454, "epoch": 1795677605.367, "sim": 9.177, "label": "goal1", "target": "limiter", "gt_span_sim_s": 2.61, "gt_age_sim_s": 0.0, "gt_ok": true, "actuator_nonzero_fresh": true, "actuator_last": [9.147, 0.1369202584028244, -0.045933134853839874]}
+{"name": "graph_prefault_goal1", "wall": 3371.78853, "epoch": 1795677605.371, "sim": 9.177, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "fault_gate", "wall": 3371.78881, "epoch": 1795677605.371, "sim": 9.177, "label": "goal1", "ok": true, "healthy": true, "graph_ok": true, "gt_span_sim_s": 2.61, "gt_age_sim_s": 0.0, "gt_ok": true, "actuator_nonzero_fresh": true, "actuator_last": [9.147, 0.1369202584028244, -0.045933134853839874]}
+{"name": "prefault_target_gid", "wall": 3371.78902, "epoch": 1795677605.371, "sim": 9.177, "label": "goal1", "target": "limiter", "gids": ["010fa576c44639cb0000000000001403"]}
+{"name": "kill_pre_check", "wall": 3371.80279, "epoch": 1795677605.385, "sim": 9.177, "target": "limiter", "label": "goal1", "pid": 149188, "same_process": true, "problems": [], "state": "S", "method": "pidfd"}
+{"name": "kill_sent", "wall": 3371.83155, "epoch": 1795677605.414, "sim": 9.177, "target": "limiter", "label": "goal1", "fault_label": "goal1_fault", "pid": 149188, "gt": [9.213, -1.7950958451738979, -0.5083397663857941, -0.08221918960022781, -3.469446951953614e-18, -1.0388082977453786e-08, -0.005692475424877836], "decision": "NORMAL", "others_before": {"monitor": [149170], "supervisor": [149174], "limiter": [149188]}, "method": "pidfd"}
+{"name": "process_gone", "wall": 3371.83187, "epoch": 1795677605.414, "sim": 9.177, "target": "limiter", "label": "goal1", "gone": true, "seconds": 0.0}
+{"name": "others_after_kill", "wall": 3371.86507, "epoch": 1795677605.447, "sim": 9.177, "label": "goal1", "target": "limiter", "after": {"monitor": [149170], "supervisor": [149174], "limiter": []}, "others_unchanged": true}
+{"name": "goal1_fault_window_end", "wall": 3379.78524, "epoch": 1795677613.367, "sim": 17.154, "label": "goal1", "target": "limiter", "fault_label": "goal1_fault"}
+{"name": "goal1_goal_cancel_sent", "wall": 3379.78552, "epoch": 1795677613.368, "sim": 17.154, "label": "goal1"}
+{"name": "goal1_goal_result", "wall": 3379.81216, "epoch": 1795677613.394, "sim": 17.181, "label": "goal1", "status": 5, "cancelled": true}
+{"name": "graph_after_kill", "wall": 3380.81773, "epoch": 1795677614.4, "sim": 18.183, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_after_kill", "wall": 3380.84893, "epoch": 1795677614.431, "sim": 18.183, "ok": false, "problems": ["limiter owned matches=0"], "pids": {"monitor": [149170], "supervisor": [149174], "limiter": []}}
+{"name": "rest_proof", "wall": 3380.84912, "epoch": 1795677614.431, "sim": 18.183, "label": "goal1", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [18.18, 0.0, 0.0]}
+{"name": "graph_end", "wall": 3380.85322, "epoch": 1795677614.435, "sim": 18.183, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "end", "wall": 3380.85354, "epoch": 1795677614.436, "sim": 18.183}

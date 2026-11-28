@@ -1,0 +1,170 @@
+{
+ "run_id": "t11b_a01",
+ "session": "A",
+ "error": null,
+ "T0": 19.2,
+ "fingerprint": "30e0da9803ad",
+ "A1": {
+  "gt_speed_1_2": 0.10000000001047465,
+  "gt_yaw_rate_before_degraded": 0.5000000002670244,
+  "pass": true
+ },
+ "A2": {
+  "degraded_decision_sim": 29.751,
+  "gt_yaw_rate_degraded": 0.2500000235112197,
+  "normal_after_bias_sim": 35.751,
+  "limiter_max_abs_w_degraded_or_recovery": 0.25,
+  "gt_max_yaw_rate_recovery": 0.49999999530527484,
+  "pass": false
+ },
+ "stop_odom": {
+  "decision_wall": 2702.8771,
+  "decision_sim": 21.264,
+  "reasons": "ODOM_INVALID",
+  "limiter_zero_after_decision_wall_s": 0.04061999999976251,
+  "actuator_zero_after_limiter_sim_s": 0.012000000000000455,
+  "rest_after_decision_sim_s": 0.33999999999999275,
+  "stopping_distance_m": 0.010851006947972324,
+  "stopping_angle_rad": 2.5571763499383917e-09,
+  "speed_at_decision": [
+   0.10000000000288055,
+   -1.1260763683706945e-13
+  ],
+  "A3_pass": true,
+  "normal_after_fault_end_sim": 24.759,
+  "act_nonzero_during_recovery": 0,
+  "gt_max_during_recovery": [
+   0.0,
+   0.0
+  ],
+  "resumed_within_1s_after_normal": null,
+  "A4_pass": true
+ },
+ "stop_lidar": {
+  "decision_wall": 2727.33022,
+  "decision_sim": 45.579,
+  "reasons": "LIDAR_STALE",
+  "limiter_zero_after_decision_wall_s": 0.03797000000031403,
+  "actuator_zero_after_limiter_sim_s": 0.041999999999994486,
+  "rest_after_decision_sim_s": 0.5000000000000782,
+  "stopping_distance_m": 0.0032791206961003388,
+  "stopping_angle_rad": 0.1037525798652079,
+  "speed_at_decision": [
+   0.004488292642491467,
+   0.5000000001177884
+  ],
+  "A3_pass": true,
+  "normal_after_fault_end_sim": 49.518,
+  "act_nonzero_during_recovery": 0,
+  "gt_max_during_recovery": [
+   0.0,
+   0.0
+  ],
+  "resumed_within_1s_after_normal": true,
+  "A4_pass": true
+ },
+ "A3_pass": true,
+ "A4_pass": true,
+ "A5": {
+  "graph": {
+   "/cmd_vel_nav": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "controller_server",
+     "docking_server"
+    ],
+    "subscribers": [
+     "velocity_smoother"
+    ]
+   },
+   "/cmd_vel_smoothed": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "velocity_smoother"
+    ],
+    "subscribers": [
+     "rar_velocity_limiter"
+    ]
+   },
+   "/cmd_vel_limited": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "rar_velocity_limiter"
+    ],
+    "subscribers": [
+     "collision_monitor"
+    ]
+   },
+   "/cmd_vel": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "collision_monitor"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   }
+  },
+  "pass": true
+ },
+ "A6": {
+  "odom": {
+   "fault_start_sim": 21.2,
+   "first_nonhealthy_monitor_sim": 21.252,
+   "monitor_detection_sim_s": 0.0519999999999996,
+   "monitor_wall": 2702.86601,
+   "monitor_to_decision_wall_s": 0.011089999999967404
+  },
+  "imu": {
+   "fault_start_sim": 29.2,
+   "first_nonhealthy_monitor_sim": null,
+   "monitor_detection_sim_s": null,
+   "monitor_wall": null
+  },
+  "lidar": {
+   "fault_start_sim": 45.2,
+   "first_nonhealthy_monitor_sim": 45.564,
+   "monitor_detection_sim_s": 0.3639999999999972,
+   "monitor_wall": 2727.31568,
+   "monitor_to_decision_wall_s": 0.014539999999669817
+  }
+ },
+ "A7": {
+  "live_records": 972,
+  "live_first_normal_wall": 2690.52766,
+  "live_non_normal_after_first_normal": [],
+  "live_non_normal_count": 0
+ },
+ "shutdown": {
+  "stops": {
+   "demo": "sigint",
+   "supervisor": "sigint",
+   "supervisor_live": "sigint",
+   "limiter": "sigint",
+   "killed_groups_alive": [],
+   "sim": "sigint"
+  },
+  "sim_gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.74
+  },
+  "sim_escalations": [],
+  "leftover_gz_servers": [],
+  "new_world_files": []
+ }
+}

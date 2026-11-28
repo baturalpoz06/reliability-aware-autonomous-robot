@@ -1,0 +1,50 @@
+{
+ "R5": {
+  "baseline": "R5_M1_B_r00",
+  "proposed": "R5_M1_P_r00",
+  "selection_cost": 0.0071352530667054105,
+  "exposure_m": [
+   0.45032539894317386,
+   0.043076330725051196
+  ],
+  "status": [
+   4,
+   4
+  ]
+ },
+ "R1": {
+  "baseline": "R1_M1_B_r03",
+  "proposed": "R1_M1_P_r03",
+  "selection_cost": 0.015622909534026955,
+  "exposure_m": [
+   0.13030802279941578,
+   0.06991681967082711
+  ],
+  "status": [
+   6,
+   6
+  ]
+ },
+ "R3": {
+  "baseline": "R3_M2_B_r00",
+  "proposed": "R3_M2_P_r00",
+  "selection_cost": 0.05844461399917676,
+  "exposure_m": [
+   0.3637276924574501,
+   0.0707294233184596
+  ],
+  "status": [
+   4,
+   4
+  ]
+ },
+ "R0": {
+  "baseline": "R0_M2_B_r04",
+  "proposed": "R0_M2_P_r07",
+  "rule": "closest to cell median completion"
+ },
+ "K1": {
+  "proposed": "K1_M2_P_r00",
+  "rule": "closest to cell median exposure"
+ }
+}

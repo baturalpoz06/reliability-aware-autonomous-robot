@@ -28,7 +28,8 @@ log/
 .DS_Store
 Thumbs.db
 
-# Experiment evidence is tracked, including raw series and launch logs under results/ (about 6 MB for Tasks 3-4).
+# Experiment evidence of Tasks 3-8.3 is tracked in full. Later raw recordings (series, launch logs) are kept in a
+# separate evidence archive (docs/PUBLICATION.md).
 # Bag recordings stay ignored (*.bag, *.db3 above).
 rosbags/
 

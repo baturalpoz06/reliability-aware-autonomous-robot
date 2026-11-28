@@ -1,0 +1,1 @@
+59ecd8305cfec285b498b7bdd3295c6606c5260b5f4c2ddd5f20f50c68db67dc  results/task10c/PREREGISTRATION.md  2026-10-30T12:08:58Z written before any Task 10C simulation run

@@ -1,0 +1,9 @@
+{"name": "streams_ready", "wall": 20106.613132776, "sim": 1.026}
+{"name": "nav2_active", "wall": 20110.142752939, "sim": 4.551}
+{"name": "graph_ok", "wall": 20111.140113853, "sim": 5.553}
+{"name": "goal_accepted", "wall": 20111.160587595, "sim": 5.553}
+{"name": "fault_onset", "wall": 20124.770762822, "sim": 19.113, "progress_m": 0.8000793387010807}
+{"name": "gate", "wall": 20124.771515129, "sim": 19.113, "group": "odom", "mode": "bias=0.10"}
+{"name": "gate", "wall": 20130.851883307, "sim": 25.131, "group": "odom", "mode": null}
+{"name": "goal_result", "wall": 20160.535069784, "sim": 54.804, "status": 4}
+{"name": "gates_cleared", "wall": 20160.54504536, "sim": 54.813}

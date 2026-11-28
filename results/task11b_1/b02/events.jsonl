@@ -1,0 +1,7 @@
+{"name": "launch_started", "wall": 8461.10114, "epoch": 1795600255.525, "sim": null, "pid": 46829, "cmd": ["ros2", "launch", "rar_sim_bringup", "nav2_enforced.launch.py", "start_reliability_nodes:=true"]}
+{"name": "sensors_ready", "wall": 8467.30021, "epoch": 1795600261.724, "sim": 0.06}
+{"name": "nav2_active", "wall": 8471.31275, "epoch": 1795600268.668, "sim": 4.065}
+{"name": "action_server_ready", "wall": 8471.70169, "epoch": 1795600269.057, "sim": 4.065}
+{"name": "supervisor_normal", "wall": 8473.70225, "epoch": 1795600271.057, "sim": 6.459}
+{"name": "graph_pre_motion", "wall": 8473.70722, "epoch": 1795600271.062, "sim": 6.459, "ok": false, "failed": ["monitor_diag_sole_pub"], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "exception", "wall": 8473.70756, "epoch": 1795600271.063, "sim": 6.459, "error": "RuntimeError(\"graph check failed (pre_motion): ['monitor_diag_sole_pub']\")"}

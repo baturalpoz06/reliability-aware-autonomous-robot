@@ -1,0 +1,6 @@
+1d499a20e979e4a163a8e9522e32c80b22a75230e8fa2423166a2a05f7c728d8  results/task9/PREREGISTRATION.md  2026-10-29T07:51:17Z v1 written before any Task 9 measurement
+1273431b190bd521067d3377e1a0b4ae5c452f10e532033b87165b44b083b024  results/task9/PREREGISTRATION.md  2026-10-29T07:59:05Z amendment 1 (A/B pause-before-stop), before any A/B run
+df8b04c222627882b5efd088a43de896f6329bfacf6e67634470a0191a82ffce  results/task9/PREREGISTRATION.md  2026-10-29T08:42:19Z amendment 2 (no-watchdog exclusion test), before any t9d_nowd run
+53424731cd32c1a15059a5ca257ce910975825cb91623635d4be8d3b94d9ea8c  results/task9/PREREGISTRATION.md  2026-10-29T09:12:17Z amendment 3 (launch SIGINT race micro-experiment), before any t9r run
+3b7ab3fc7e0829e003f4957e63f66350b722f8eee3532707166e883770baea89  results/task9/PREREGISTRATION.md  2026-10-29T09:30:55Z amendment 4 (fixes adopted, final validation plan), before freeze and any t9f run
+604e77c9b4affa4763e731ed7e5e09a1d81a488690c331c0ecfaa6867c27aa9b  results/task9/PREREGISTRATION.md  2026-10-29T09:39:26Z amendment 5 (rerun after aborted final attempt 1), before any t9f2 run

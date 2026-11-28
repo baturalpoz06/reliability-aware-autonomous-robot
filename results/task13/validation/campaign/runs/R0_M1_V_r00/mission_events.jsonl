@@ -1,0 +1,4 @@
+{"wall": 13928.635625622, "sim": 5.229, "old": "IDLE", "new": "WAITING", "reason": "mission started", "attempts": 1}
+{"wall": 13928.70675566, "sim": 5.331, "old": "WAITING", "new": "SUBMITTING", "reason": "submit goal 1", "attempts": 1}
+{"wall": 13928.718180328, "sim": 5.331, "old": "SUBMITTING", "new": "ACTIVE", "reason": "goal 1 accepted", "attempts": 1}
+{"wall": 13967.171580319, "sim": 43.377, "old": "ACTIVE", "new": "SUCCEEDED", "reason": "goal 1 succeeded", "attempts": 1}

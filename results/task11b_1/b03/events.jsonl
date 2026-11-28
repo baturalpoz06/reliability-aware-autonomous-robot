@@ -1,0 +1,31 @@
+{"name": "launch_started", "wall": 8531.41896, "epoch": 1795600331.706, "sim": null, "pid": 47618, "cmd": ["ros2", "launch", "rar_sim_bringup", "nav2_enforced.launch.py", "start_reliability_nodes:=true"]}
+{"name": "sensors_ready", "wall": 8536.46389, "epoch": 1795600339.682, "sim": 0.189}
+{"name": "nav2_active", "wall": 8540.47334, "epoch": 1795600343.691, "sim": 4.194}
+{"name": "action_server_ready", "wall": 8540.80416, "epoch": 1795600344.022, "sim": 4.194}
+{"name": "supervisor_normal", "wall": 8542.80477, "epoch": 1795600346.023, "sim": 6.528}
+{"name": "graph_pre_motion", "wall": 8542.80851, "epoch": 1795600346.027, "sim": 6.528, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_pre_motion", "wall": 8542.83344, "epoch": 1795600346.052, "sim": 6.528, "ok": true, "problems": [], "pids": {"monitor": [47673], "supervisor": [47677], "limiter": [47680]}}
+{"name": "premotion_gate", "wall": 8542.83497, "epoch": 1795600346.053, "sim": 6.531, "ok": true, "snapshot": {"wall": 8542.835, "sim": 6.531, "clock_progress": true, "watchdog_recent": true, "actuator_recent": true, "guarded_zero": true, "watchdog_ok": true, "limiter_fresh": true, "limiter_normal": true, "decision_publishers": "1", "enforcement": "active", "watchdog_last": "state=STALE t=6.519 t_last_input=none timeout=0.25 inputs=0 timeouts=0 invalid=0 clock_resets=0", "single_decision_publisher": true, "enforcement_active": true}}
+{"name": "goal1_goal_sent", "wall": 8542.84128, "epoch": 1795600346.059, "sim": 6.531, "label": "goal1", "target": "monitor", "goal": [-1.0, -0.5, 0.0], "gt": [6.564, -2.000514209586123, -0.5000001246383823, -6.230966717646288e-06, 0.0, -1.0318532186475565e-08, -0.005692338904764626]}
+{"name": "goal1_goal_accepted", "wall": 8542.84404, "epoch": 1795600346.062, "sim": 6.531, "label": "goal1", "target": "monitor"}
+{"name": "goal1_movement_verified", "wall": 8545.47281, "epoch": 1795600348.691, "sim": 9.195, "label": "goal1", "target": "monitor", "displacement": 0.20117954157821855, "speed": 0.12854254598739506, "yaw_rate": -0.04416485205193519, "alternate": null}
+{"name": "goal1_prefault_ok", "wall": 8545.47298, "epoch": 1795600348.691, "sim": 9.198, "label": "goal1", "target": "monitor", "gt_span_sim_s": 2.652, "gt_age_sim_s": 0.0, "gt_ok": true, "actuator_nonzero_fresh": true, "actuator_last": [9.186, 0.13756631314754486, -0.04434003308415413]}
+{"name": "kill_pre_check", "wall": 8545.49113, "epoch": 1795600348.709, "sim": 9.198, "target": "monitor", "label": "goal1", "pid": 47673, "same_process": true, "problems": [], "state": "S", "method": "pidfd"}
+{"name": "kill_sent", "wall": 8545.5197, "epoch": 1795600348.738, "sim": 9.198, "target": "monitor", "label": "goal1", "fault_label": "goal1_fault", "pid": 47673, "gt": [9.234, -1.7945137907297564, -0.5076694070463416, -0.07546473275585146, -3.469446951953614e-18, -1.0388501457342813e-08, -0.005692475277574617], "decision": "NORMAL", "others_before": {"monitor": [47673], "supervisor": [47677], "limiter": [47680]}, "method": "pidfd"}
+{"name": "process_gone", "wall": 8545.52105, "epoch": 1795600348.739, "sim": 9.198, "target": "monitor", "label": "goal1", "gone": true, "seconds": 0.001}
+{"name": "others_after_kill", "wall": 8545.54917, "epoch": 1795600348.767, "sim": 9.198, "label": "goal1", "target": "monitor", "after": {"monitor": [], "supervisor": [47677], "limiter": [47680]}, "others_unchanged": true}
+{"name": "goal1_fault_window_end", "wall": 8553.47534, "epoch": 1795600356.693, "sim": 17.178, "label": "goal1", "target": "monitor", "fault_label": "goal1_fault"}
+{"name": "goal1_goal_cancel_sent", "wall": 8553.47578, "epoch": 1795600356.694, "sim": 17.178, "label": "goal1"}
+{"name": "goal1_goal_result", "wall": 8553.50854, "epoch": 1795600356.727, "sim": 17.211, "label": "goal1", "status": 5, "cancelled": true}
+{"name": "graph_after_kill", "wall": 8554.51435, "epoch": 1795600357.732, "sim": 18.213, "ok": true, "failed": [], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "identity_after_kill", "wall": 8554.53306, "epoch": 1795600357.751, "sim": 18.213, "ok": false, "problems": ["monitor owned matches=0"], "pids": {"monitor": [], "supervisor": [47677], "limiter": [47680]}}
+{"name": "rest_proof", "wall": 8554.53332, "epoch": 1795600357.751, "sim": 18.213, "label": "goal1", "ok": true, "fresh_gt": true, "at_rest": true, "guarded_zero": true, "motion": [0.0, 0.0], "actuator_last": [18.153, 0.0, 0.0]}
+{"name": "restart_started", "wall": 8554.54945, "epoch": 1795600357.768, "sim": 18.213, "target": "monitor", "label": "goal1", "pid": 48207, "log": "restart_monitor.log"}
+{"name": "restart_identity", "wall": 8554.89262, "epoch": 1795600358.111, "sim": 18.246, "target": "monitor", "label": "goal1", "ok": true, "identities": [{"pid": 48210, "ppid": 48207, "pgid": 48207, "start_ticks": 855487, "exe": "/usr/bin/python3.12", "cmdline": ["/usr/bin/python3", "/tmp/rar-task11b1-build.gtUzWSLN/install/rar_sim_bringup/lib/rar_sim_bringup/rar_sensor_health", "--ros-args", "-r", "__node:=sensor_health_monitor", "-p", "use_sim_time:=true"], "env": {"ROS_DOMAIN_ID": "224", "GZ_PARTITION": "rar_t11b1_b03_47608"}}], "all_matching_pids": [48210]}
+{"name": "restart_normal", "wall": 8559.31552, "epoch": 1795600362.534, "sim": 22.983, "target": "monitor", "label": "goal1", "seconds": 4.78}
+{"name": "graph_after_restart", "wall": 8559.32164, "epoch": 1795600362.54, "sim": 22.983, "ok": false, "failed": ["monitor_diag_one_pub", "expected_nodes_once"], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "failure", "wall": 8559.3219, "epoch": 1795600362.54, "sim": 22.983, "message": "goal1: graph not clean after restart of monitor"}
+{"name": "failure", "wall": 8559.32196, "epoch": 1795600362.54, "sim": 22.983, "message": "goal1: restart not verified"}
+{"name": "sequence_skipped", "wall": 8559.322, "epoch": 1795600362.54, "sim": 22.983, "label": "goal1", "remaining": ["supervisor", "limiter"], "reason": "restart not verified"}
+{"name": "graph_end", "wall": 8559.32609, "epoch": 1795600362.544, "sim": 22.983, "ok": false, "failed": ["monitor_diag_one_pub", "expected_nodes_once"], "cmd_vel_subscribers": ["ros_gz_bridge"]}
+{"name": "end", "wall": 8559.32635, "epoch": 1795600362.544, "sim": 22.983}

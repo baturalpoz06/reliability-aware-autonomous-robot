@@ -1,0 +1,20 @@
+--- results/task11b_1_r3/tools/enforcement_validation_r3.py	2026-11-26 10:29:36.461142302 +0300
++++ results/task11b_2/tools/enforcement_validation_r4.py	2026-11-26 10:43:41.515745984 +0300
+@@ -17,6 +17,7 @@
+   * --a-mode normal_cm (Session A only): same launch, relays, graph/identity/pre-motion gates and rest proofs, but no
+     fault injection: NORMAL rotation and NORMAL forward segments ('rotation_normal', 'forward_normal'), each ended once
+     the window rule holds, then the unchanged Collision Monitor approach. For the targeted A1/A5 session.
++Revision r4 (Task 11B.2) of r3: records the supervisor's `reception_unknown` counter; nothing else changed.
+ All other gates, thresholds, signals and recordings are unchanged. The usage lines below are historical.
+ 
+ One session per invocation, one launch, no retries. Run it directly from a sourced workspace:
+@@ -106,7 +107,8 @@
+              'decision_publishers', 'recovering', 'last_reason', 'last_factor', 'wall_s', 'topic',
+              # r2: attributable limiter revocations (b05 false stop) and counters the limiter already publishes
+              'revoke_problem', 'realtime_steps', 'last_realtime_step_s', 'malformed', 'accepted', 'duplicate',
+-             'out_of_order', 'zero_on_decision', 'zero_on_transition', 'stale_commands')
++             'out_of_order', 'zero_on_decision', 'zero_on_transition', 'stale_commands',
++             'reception_unknown')                    # r4: supervisor reports with an inconsistent reception time
+ CLK = os.sysconf('SC_CLK_TCK')
+ PAGE = os.sysconf('SC_PAGE_SIZE')
+ 

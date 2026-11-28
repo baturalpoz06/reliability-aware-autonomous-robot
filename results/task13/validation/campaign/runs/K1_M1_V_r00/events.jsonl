@@ -1,0 +1,12 @@
+{"name": "streams_ready", "wall": 14534.000796648, "sim": 0.192}
+{"name": "nav2_active", "wall": 14538.034040392, "sim": 4.224}
+{"name": "decision_normal", "wall": 14538.034184211, "sim": 4.224}
+{"name": "mission_manager_idle", "wall": 14538.034225428, "sim": 4.224}
+{"name": "graph_ok", "wall": 14539.03905528, "sim": 5.226}
+{"name": "mission_started", "wall": 14539.552704273, "sim": 5.736, "state": "ACTIVE"}
+{"name": "goal_accepted", "wall": 14539.552821358, "sim": 5.736}
+{"name": "fault_onset", "wall": 14550.139865469, "sim": 16.26, "progress_m": 0.8016861757304923}
+{"name": "kill_sent", "wall": 14550.145812835, "sim": 16.26, "target": "supervisor", "pids": [116992]}
+{"name": "goal_cancel_sent", "wall": 14565.397810383, "sim": 31.263, "reason": "schedule rule", "via": "rar_mission/cancel"}
+{"name": "goal_result", "wall": 14565.524364887, "sim": 31.389, "status": 5, "mission_state": "CANCELED", "reason": "cancel confirmed", "attempts": 1}
+{"name": "gates_cleared", "wall": 14567.407300477, "sim": 33.273}

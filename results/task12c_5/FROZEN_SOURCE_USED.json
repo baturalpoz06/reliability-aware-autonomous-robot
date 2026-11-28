@@ -1,0 +1,28 @@
+{
+ "purpose": "Task 12C.4 evidence-preserving benchmark harness freeze (no live run yet)",
+ "source": {
+  "git_head": "0dcb6f07c95530745688752ef39df1b550129fce",
+  "dirty": true,
+  "src_fingerprint": "6746a569bdfd37429794b3b4a2375e29ba267543d3be9ffbf24720400c5e825b",
+  "src_files": 94,
+  "watchdog_plugin_sha256": "unavailable: ModuleNotFoundError(\"No module named 'ament_index_python'\")"
+ },
+ "files": {
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_harness.py": "26c07f89cfcd82a20d2c5553c91472f20be202c1f779b6c0b59496931d61686e",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_core.py": "f4ea8c40c81b20e07180799af353f9d6311610711671ebc5afe6edeb2e777319",
+  "src/rar_sim_bringup/rar_sim_bringup/benchmark_scoring.py": "0254d1ca4379910a0509682c2a721b19f0d59f89aa498020f34fe257c30d7ae8",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_relay.py": "43cdd3906340fbca22d7e1cbdcd59202da6bb24378382ad158dcb840dc206e9f",
+  "src/rar_sim_bringup/rar_sim_bringup/stream_faults.py": "edcd8a181785d1a7843d4fcf60228ff0ee86918ae0635b468fbd1c207b7c8dfe",
+  "src/rar_sim_bringup/rar_sim_bringup/fault_relay.py": "6317faf245de1eaef36c1238782b7c9e2da6b3516babc49c4c29ab62e054a5e2",
+  "src/rar_sim_bringup/rar_sim_bringup/sim_process.py": "a26768c6823b02e9056a45299e7d986df24ad9e11b2dc885e96c041848ad6a7d",
+  "src/rar_sim_bringup/launch/nav2_benchmark.launch.py": "23805249048f965ded8e6076959977dd3fc9574887bd27a4080a6f23b8e65a94",
+  "src/rar_sim_bringup/params/nav2_params.yaml": "2c7e0551c565f8b30dff9ee02a719fbcf9ddfde9282d9f5fd87ff48bfb54716e",
+  "docs/BENCHMARK_DESIGN.md": "821975ebe805cd2eaf20163e3b2ce13bb4997e5bcd203ab68b4ad6161205eeec",
+  "src/rar_sim_bringup/test/test_benchmark_evidence.py": "80bd915d39ef135ab7b7a558ce4544cf061f7f3f66f23cd5b157178e32b0f98d",
+  "src/rar_sim_bringup/test/test_benchmark_corrections.py": "08ce6a406ecbc9ee8b3f02f43cd799929ca780f0a9fc687679a56ec8c4924270",
+  "src/rar_sim_bringup/test/test_benchmark_core.py": "f9d091d5e23e8de8a427f2767781571946928ad9b2a304506967873548e6ad34",
+  "src/rar_sim_bringup/test/test_benchmark_scoring.py": "265f9c3ebdcb222b106f4366f62bdf15de9cae92a7550401f03d3edf6df081d6",
+  "src/rar_sim_bringup/test/test_stream_relay.py": "69cf25cc4813a3320fb198db9ec649a32d4e858c187d371e03e0c4cb621fdd3f"
+ },
+ "supersedes_for_future_runs": "results/task12c_2/FROZEN_SOURCE.json"
+}

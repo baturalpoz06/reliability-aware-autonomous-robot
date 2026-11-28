@@ -1,0 +1,9 @@
+{"name": "streams_ready", "wall": 14791.922747352, "sim": 0.063}
+{"name": "nav2_active", "wall": 14795.961009566, "sim": 4.101}
+{"name": "decision_normal", "wall": 14795.961140115, "sim": 4.101}
+{"name": "mission_manager_idle", "wall": 14795.961181213, "sim": 4.101}
+{"name": "graph_ok", "wall": 14796.964461234, "sim": 5.103}
+{"name": "mission_started", "wall": 14797.479492046, "sim": 5.6129999999999995, "state": "ACTIVE"}
+{"name": "goal_accepted", "wall": 14797.479702054, "sim": 5.6129999999999995}
+{"name": "goal_result", "wall": 14835.455671675, "sim": 43.443, "status": 4, "mission_state": "SUCCEEDED", "reason": "goal 1 succeeded", "attempts": 1}
+{"name": "gates_cleared", "wall": 14835.455830685, "sim": 43.443}

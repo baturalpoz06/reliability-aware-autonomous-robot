@@ -1,0 +1,236 @@
+{
+ "run_id": "t11b_b01",
+ "session": "B",
+ "error": null,
+ "T0": 11.8,
+ "fingerprint": "30e0da9803ad",
+ "B1": {
+  "limiter_zero_after_kill_wall_s": 0.2587399999997615,
+  "actuator_zero_after_limiter_sim_s": 0.03599999999999959,
+  "rest_after_first_zero_sim_s": 0.4599999999999902,
+  "nonzero_act_before_normal": 0,
+  "normal_after_restart_sim": 22.821,
+  "first_motion_after_kill_sim": 22.911,
+  "pass": true
+ },
+ "B2": {
+  "limited_msgs_after_kill": 0,
+  "cmd_vel_nonzero_after_kill": 0,
+  "cmd_vel_msgs_after_kill": 0,
+  "last_cmd_vel_sim": 27.795,
+  "watchdog_timeout_after_last_cmd_vel_sim_s": 0.2579999999999991,
+  "last_nonzero_act_after_last_cmd_vel_sim_s": 0.005999999999996675,
+  "rest_after_watchdog_sim_s": 0.4399999999999906,
+  "pass": true
+ },
+ "B3_motion_at_kill": [
+  0.0,
+  0.0
+ ],
+ "B3": {
+  "stop_after_kill_wall_s": 0.5238699999999881,
+  "reasons": "DIAGNOSTICS_STALE",
+  "limiter_zero_after_kill_wall_s": 0.4172200000002704,
+  "rest_after_kill_wall_s": -0.006171871999868017,
+  "pass": true
+ },
+ "B4": {
+  "stop_after_last_clock_change_wall_s": 0.559665632999895,
+  "reasons": "CLOCK_STALLED,LIDAR_UNKNOWN_TRANSIENT,ODOM_UNKNOWN_TRANSIENT,IMU_UNKNOWN_TRANSIENT",
+  "normal_after_resume_wall_s": 2.5626417769999534,
+  "nonzero_act_before_normal": 0,
+  "pass": true
+ },
+ "B5": {
+  "min_clearance_m": 0.24111236421135437,
+  "limiter_max_v": 0.1,
+  "act_max_v": 0.1,
+  "act_zero_while_limiter_forwarded_0.10": 61,
+  "cm_action_types": [
+   3
+  ],
+  "guard_tripped": false,
+  "final_act_v": 0.0,
+  "pass": true
+ },
+ "graph": {
+  "enforced_ready": {
+   "/cmd_vel_nav": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "controller_server",
+     "docking_server"
+    ],
+    "subscribers": [
+     "velocity_smoother"
+    ]
+   },
+   "/cmd_vel_smoothed": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "velocity_smoother"
+    ],
+    "subscribers": [
+     "rar_velocity_limiter"
+    ]
+   },
+   "/cmd_vel_limited": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "rar_velocity_limiter"
+    ],
+    "subscribers": [
+     "collision_monitor"
+    ]
+   },
+   "/cmd_vel": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "collision_monitor"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   }
+  },
+  "before_cm_test": {
+   "/cmd_vel_nav": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "controller_server",
+     "docking_server"
+    ],
+    "subscribers": [
+     "velocity_smoother"
+    ]
+   },
+   "/cmd_vel_smoothed": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "velocity_smoother"
+    ],
+    "subscribers": [
+     "rar_velocity_limiter"
+    ]
+   },
+   "/cmd_vel_limited": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "rar_velocity_limiter"
+    ],
+    "subscribers": [
+     "collision_monitor"
+    ]
+   },
+   "/cmd_vel": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "collision_monitor"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   }
+  },
+  "end": {
+   "/cmd_vel_nav": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "behavior_server",
+     "controller_server",
+     "docking_server"
+    ],
+    "subscribers": [
+     "velocity_smoother"
+    ]
+   },
+   "/cmd_vel_smoothed": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "velocity_smoother"
+    ],
+    "subscribers": [
+     "rar_velocity_limiter"
+    ]
+   },
+   "/cmd_vel_limited": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "rar_velocity_limiter"
+    ],
+    "subscribers": [
+     "collision_monitor"
+    ]
+   },
+   "/cmd_vel": {
+    "types": [
+     "geometry_msgs/msg/Twist"
+    ],
+    "publishers": [
+     "collision_monitor"
+    ],
+    "subscribers": [
+     "ros_gz_bridge"
+    ]
+   }
+  }
+ },
+ "shutdown": {
+  "stops": {
+   "supervisor": "sigint",
+   "limiter": "sigint",
+   "monitor": "sigint",
+   "killed_groups_alive": [
+    true,
+    true,
+    true
+   ],
+   "sim": "sigint"
+  },
+  "sim_gz_stop": {
+   "attempted": true,
+   "reply": "data: true",
+   "exited": true,
+   "seconds": 0.58
+  },
+  "sim_escalations": [],
+  "leftover_gz_servers": [],
+  "new_world_files": []
+ }
+}

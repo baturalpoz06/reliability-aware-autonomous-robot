@@ -1,0 +1,230 @@
+{
+ "purpose": "Task 14 targeted validation and comparison (frozen)",
+ "sha256": "8322b16fdbf18d2b6db8c8ad0bdfbb56b40279ce4701901012e0c6b98660d39b",
+ "n": 20,
+ "seed": 14,
+ "runs": [
+  {
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R0_M2_V_r00",
+   "seed": 12000,
+   "order": 0,
+   "block": 0,
+   "domain_id": 100
+  },
+  {
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2fixed",
+   "rep": 0,
+   "run_id": "R3_M2_F_r00",
+   "seed": 12000,
+   "order": 1,
+   "block": 0,
+   "domain_id": 101
+  },
+  {
+   "scenario": "R1",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R1_M1_V_r00",
+   "seed": 12000,
+   "order": 2,
+   "block": 0,
+   "domain_id": 102
+  },
+  {
+   "scenario": "R8",
+   "mission": "M1",
+   "arm": "v2legacy",
+   "rep": 0,
+   "run_id": "R8_M1_L_r00",
+   "seed": 12000,
+   "order": 3,
+   "block": 0,
+   "domain_id": 103
+  },
+  {
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "v2legacy",
+   "rep": 0,
+   "run_id": "R0_M1_L_r00",
+   "seed": 12000,
+   "order": 4,
+   "block": 0,
+   "domain_id": 104
+  },
+  {
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "proposed",
+   "rep": 0,
+   "run_id": "R0_M1_P_r00",
+   "seed": 12000,
+   "order": 5,
+   "block": 0,
+   "domain_id": 105
+  },
+  {
+   "scenario": "R5",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R5_M1_V_r00",
+   "seed": 12000,
+   "order": 6,
+   "block": 0,
+   "domain_id": 106
+  },
+  {
+   "scenario": "R3",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R3_M1_V_r00",
+   "seed": 12000,
+   "order": 7,
+   "block": 0,
+   "domain_id": 107
+  },
+  {
+   "scenario": "R0",
+   "mission": "M3",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R0_M3_V_r00",
+   "seed": 12000,
+   "order": 8,
+   "block": 0,
+   "domain_id": 108
+  },
+  {
+   "scenario": "R0",
+   "mission": "M3",
+   "arm": "retry",
+   "rep": 0,
+   "run_id": "R0_M3_G_r00",
+   "seed": 12000,
+   "order": 9,
+   "block": 0,
+   "domain_id": 109
+  },
+  {
+   "scenario": "R4",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R4_M1_V_r00",
+   "seed": 12000,
+   "order": 10,
+   "block": 0,
+   "domain_id": 110
+  },
+  {
+   "scenario": "R8",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R8_M1_V_r00",
+   "seed": 12000,
+   "order": 11,
+   "block": 0,
+   "domain_id": 111
+  },
+  {
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "proposed",
+   "rep": 0,
+   "run_id": "R0_M2_P_r00",
+   "seed": 12000,
+   "order": 12,
+   "block": 0,
+   "domain_id": 112
+  },
+  {
+   "scenario": "R8",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R8_M2_V_r00",
+   "seed": 12000,
+   "order": 13,
+   "block": 0,
+   "domain_id": 113
+  },
+  {
+   "scenario": "R0",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R0_M1_V_r00",
+   "seed": 12000,
+   "order": 14,
+   "block": 0,
+   "domain_id": 114
+  },
+  {
+   "scenario": "K1",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "K1_M1_V_r00",
+   "seed": 12000,
+   "order": 15,
+   "block": 0,
+   "domain_id": 115
+  },
+  {
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 1,
+   "run_id": "R3_M2_V_r01",
+   "seed": 12001,
+   "order": 16,
+   "block": 0,
+   "domain_id": 116
+  },
+  {
+   "scenario": "R3",
+   "mission": "M2",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R3_M2_V_r00",
+   "seed": 12000,
+   "order": 17,
+   "block": 0,
+   "domain_id": 117
+  },
+  {
+   "scenario": "R2",
+   "mission": "M1",
+   "arm": "v2",
+   "rep": 0,
+   "run_id": "R2_M1_V_r00",
+   "seed": 12000,
+   "order": 18,
+   "block": 0,
+   "domain_id": 118
+  },
+  {
+   "scenario": "R0",
+   "mission": "M2",
+   "arm": "v2legacy",
+   "rep": 0,
+   "run_id": "R0_M2_L_r00",
+   "seed": 12000,
+   "order": 19,
+   "block": 0,
+   "domain_id": 119
+  }
+ ],
+ "reserve_runs": 4,
+ "reserve_rule": "reserve runs only re-attempt runs classified infrastructure_failure/incomplete, same spec with rep+10; never to replace a valid run"
+}

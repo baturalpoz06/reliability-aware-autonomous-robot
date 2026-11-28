@@ -1,0 +1,14 @@
+{"wall": 15889.128306586, "sim": 5.088, "old": "IDLE", "new": "WAITING", "reason": "mission started", "attempts": 1}
+{"wall": 15889.158789175, "sim": 5.187, "old": "WAITING", "new": "SUBMITTING", "reason": "submit goal 1", "attempts": 1}
+{"wall": 15889.170297674, "sim": 5.187, "old": "SUBMITTING", "new": "ACTIVE", "reason": "goal 1 accepted", "attempts": 1}
+{"wall": 15904.165555851, "sim": 20.115000000000002, "old": "ACTIVE", "new": "WAITING", "reason": "goal 1 aborted (safety)", "attempts": 2}
+{"wall": 15904.258868279, "sim": 20.211000000000002, "old": "WAITING", "new": "SUBMITTING", "reason": "submit goal 2", "attempts": 2}
+{"wall": 15904.273534248, "sim": 20.211000000000002, "old": "SUBMITTING", "new": "ACTIVE", "reason": "goal 2 accepted", "attempts": 2}
+{"wall": 15904.366519181, "sim": 20.313000000000002, "old": "ACTIVE", "new": "WAITING", "reason": "goal 2 aborted (safety)", "attempts": 2}
+{"wall": 15907.259377122, "sim": 23.214000000000002, "old": "WAITING", "new": "SUBMITTING", "reason": "submit goal 3", "attempts": 3}
+{"wall": 15907.275713092, "sim": 23.214000000000002, "old": "SUBMITTING", "new": "ACTIVE", "reason": "goal 3 accepted", "attempts": 3}
+{"wall": 15907.313757144, "sim": 23.214000000000002, "old": "ACTIVE", "new": "WAITING", "reason": "goal 3 aborted (safety)", "attempts": 3}
+{"wall": 15910.35912415, "sim": 26.298000000000002, "old": "WAITING", "new": "SUBMITTING", "reason": "submit goal 4", "attempts": 4}
+{"wall": 15910.372167991, "sim": 26.298000000000002, "old": "SUBMITTING", "new": "ACTIVE", "reason": "goal 4 accepted", "attempts": 4}
+{"wall": 15910.413726596, "sim": 26.298000000000002, "old": "ACTIVE", "new": "WAITING", "reason": "goal 4 aborted (safety)", "attempts": 4}
+{"wall": 15910.459346165, "sim": 26.397000000000002, "old": "WAITING", "new": "FAILED", "reason": "RETRY_BUDGET_EXHAUSTED", "attempts": 4}

@@ -1,0 +1,10 @@
+{"name": "streams_ready", "wall": 21413.212442215, "sim": 0.222}
+{"name": "nav2_active", "wall": 21416.746313602, "sim": 3.75}
+{"name": "decision_normal", "wall": 21416.746495482, "sim": 3.75}
+{"name": "graph_ok", "wall": 21417.744377576, "sim": 4.752}
+{"name": "goal_accepted", "wall": 21417.766201414, "sim": 4.752}
+{"name": "fault_onset", "wall": 21428.810315367, "sim": 15.816, "progress_m": 0.8018111765073773}
+{"name": "kill_sent", "wall": 21428.817147879, "sim": 15.816, "target": "supervisor", "pids": [282942]}
+{"name": "goal_cancel_sent", "wall": 21443.844796992, "sim": 30.831, "reason": "schedule rule"}
+{"name": "goal_result", "wall": 21443.85478424, "sim": 30.843, "status": 5}
+{"name": "gates_cleared", "wall": 21445.836225128, "sim": 32.823}

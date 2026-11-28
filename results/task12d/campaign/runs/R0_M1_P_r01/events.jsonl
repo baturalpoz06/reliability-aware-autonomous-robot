@@ -1,0 +1,7 @@
+{"name": "streams_ready", "wall": 20618.500274228, "sim": 0.49800000000000005}
+{"name": "nav2_active", "wall": 20622.032083043, "sim": 4.02}
+{"name": "decision_normal", "wall": 20622.032455986, "sim": 4.02}
+{"name": "graph_ok", "wall": 20623.029755472, "sim": 5.022}
+{"name": "goal_accepted", "wall": 20623.054536524, "sim": 5.022}
+{"name": "gates_cleared", "wall": 20659.976837721, "sim": 41.949}
+{"name": "goal_result", "wall": 20659.977961344, "sim": 41.949, "status": 4}
